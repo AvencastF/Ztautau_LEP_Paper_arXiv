@@ -1,0 +1,128 @@
+[
+  {
+    "key": "atlas_entanglement",
+    "doi": "10.1038/s41586-024-07824-z",
+    "source": "https://api.crossref.org/works/10.1038/s41586-024-07824-z",
+    "checked": "2026-12-01",
+    "title": "Observation of quantum entanglement with top quarks at the ATLAS detector"
+  },
+  {
+    "key": "belle_feasibility",
+    "doi": "10.1103/physrevd.109.032005",
+    "source": "https://api.crossref.org/works/10.1103/physrevd.109.032005",
+    "checked": "2026-12-01",
+    "title": "Probing entanglement and testing {Bell} inequality violation with $e^+e^-\\to\\tau^+\\tau^-$ at {Belle II}"
+  },
+  {
+    "key": "delphi_branching",
+    "doi": "10.1007/s100529900110",
+    "source": "https://api.crossref.org/works/10.1007/s100529900110",
+    "checked": "2026-12-01",
+    "title": "Measurements of the leptonic branching fractions of the tau"
+  },
+  {
+    "key": "delphi_pol",
+    "doi": "10.1007/s100520000363",
+    "source": "https://api.crossref.org/works/10.1007/s100520000363",
+    "checked": "2026-12-01",
+    "title": "A precise measurement of the $\\tau$ polarisation at {LEP-1}"
+  },
+  {
+    "key": "discord_collider",
+    "doi": "10.1007/jhep05(2025)081",
+    "source": "https://api.crossref.org/works/10.1007/jhep05(2025)081",
+    "checked": "2026-12-01",
+    "title": "Measuring quantum discord at the LHC"
+  },
+  {
+    "key": "discord_steering",
+    "doi": "10.1103/physrevlett.130.221801",
+    "source": "https://api.crossref.org/works/10.1103/physrevlett.130.221801",
+    "checked": "2026-12-01",
+    "title": "Quantum Discord and Steering in Top Quarks at the LHC"
+  },
+  {
+    "key": "fcc_tomography",
+    "doi": "10.1103/physrevd.110.076004",
+    "source": "https://api.crossref.org/works/10.1103/physrevd.110.076004",
+    "checked": "2026-12-01",
+    "title": "Quantum tomography with $\\tau$ leptons at the {FCC-ee}: Entanglement, {Bell} inequality violation, $\\sin\\theta_W$, and anomalous couplings"
+  },
+  {
+    "key": "horodecki_chsh",
+    "doi": "10.1016/0375-9601(95)00214-n",
+    "source": "https://api.crossref.org/works/10.1016/0375-9601(95)00214-n",
+    "checked": "2026-12-01",
+    "title": "Violating Bell inequality by mixed states: necessary and sufficient condition"
+  },
+  {
+    "key": "ollivier_zurek",
+    "doi": "10.1103/physrevlett.88.017901",
+    "source": "https://api.crossref.org/works/10.1103/physrevlett.88.017901",
+    "checked": "2026-12-01",
+    "title": "Quantum Discord: A Measure of the Quantumness of Correlations"
+  },
+  {
+    "key": "peres",
+    "doi": "10.1103/physrevlett.77.1413",
+    "source": "https://api.crossref.org/works/10.1103/physrevlett.77.1413",
+    "checked": "2026-12-01",
+    "title": "Separability Criterion for Density Matrices"
+  },
+  {
+    "key": "tau_ml",
+    "doi": "10.1007/jhep04(2026)190",
+    "source": "https://api.crossref.org/works/10.1007/jhep04(2026)190",
+    "checked": "2026-12-01",
+    "title": "Entanglement and {Bell} nonlocality in $\\tau^+\\tau^-$ at the {LHC} using machine learning for neutrino reconstruction"
+  },
+  {
+    "key": "top_hierarchy",
+    "doi": "10.1103/qqvz-87d2",
+    "source": "https://api.crossref.org/works/10.1103/qqvz-87d2",
+    "checked": "2026-12-01",
+    "title": "Experimental characterization of the hierarchy of quantum correlations in top quark pairs"
+  },
+  {
+    "key": "wiseman_steering",
+    "doi": "10.1103/physrevlett.98.140402",
+    "source": "https://api.crossref.org/works/10.1103/physrevlett.98.140402",
+    "checked": "2026-12-01",
+    "title": "Steering, Entanglement, Nonlocality, and the Einstein-Podolsky-Rosen Paradox"
+  },
+  {
+    "key": "wootters",
+    "doi": "10.1103/physrevlett.80.2245",
+    "source": "https://api.crossref.org/works/10.1103/physrevlett.80.2245",
+    "checked": "2026-12-01",
+    "title": "Entanglement of Formation of an Arbitrary State of Two Qubits"
+  },
+  {
+    "key": "delphi_detector",
+    "doi": "10.1016/0168-9002(96)00463-9",
+    "source": "https://inspirehep.net/api/literature/404811?format=bibtex",
+    "checked": "2026-12-01",
+    "title": "Performance of the DELPHI detector"
+  },
+  {
+    "key": "delphi_transverse",
+    "doi": "10.1016/S0370-2693(97)00586-8",
+    "source": "https://inspirehep.net/api/literature/442224?format=bibtex",
+    "checked": "2026-12-01",
+    "title": "Measurement of the transverse spin correlation in $Z\\to\\tau^+\\tau^-$ decays"
+  },
+  {
+    "key": "aleph_transverse",
+    "doi": "10.1016/S0370-2693(97)00664-3",
+    "source": "https://inspirehep.net/api/literature/443356?format=bibtex",
+    "checked": "2026-12-01",
+    "title": "Measurement of the transverse spin correlations in the decay $Z\\to\\tau^+\\tau^-$"
+  },
+  {
+    "key": "cms_full_spin",
+    "doi": "10.1103/PhysRevD.110.112016",
+    "source": "https://inspirehep.net/api/literature/2829523?format=bibtex",
+    "checked": "2026-12-01",
+    "title": "Measurements of polarization and spin correlation and observation of entanglement in top quark pairs using lepton+jets events from proton-proton collisions at $\\sqrt{s}=13$ TeV"
+  }
+]

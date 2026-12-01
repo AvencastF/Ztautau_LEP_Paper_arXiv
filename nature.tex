@@ -1,0 +1,46 @@
+% Narrative preview for initial review, not an official Nature Physics template.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\input{preamble}
+\begin{document}
+\input{metadata}
+\maketitle
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\input{sections/status}
+% Nature Physics discourages generic Introduction/Results/Discussion headings.
+\label{sec:introduction}
+\input{sections/introduction}
+\section*{Reading the spins of tau pairs}\label{sec:strategy}
+\input{sections/strategy}
+\section*{The full spin structure}\label{sec:results}
+\input{sections/results_sdm}
+\section*{Quantum correlations at the Z pole}
+\input{sections/results_quantum}
+\section*{Angular structure of the quantum correlations}
+\input{sections/results_differential}
+\section*{Implications for collider quantum measurements}\label{sec:discussion}
+\input{sections/discussion}
+\section*{Methods}
+\subsection*{Spin density matrix and quantum observables}\label{sec:framework}
+\input{methods/framework}
+\subsection*{DELPHI data and simulation}\label{sec:data}
+\input{methods/data}
+\subsection*{Event selection and reconstruction}\label{sec:selection}
+\input{methods/selection}
+\subsection*{Statistical inference}\label{sec:inference}
+\input{methods/inference}
+\subsection*{Systematic uncertainties and validation}\label{sec:validation}
+\input{methods/validation}
+\input{sections/declarations}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage
+\section*{Supplementary planning material}
+\subsection*{Conventions and reproducibility}\label{app:conventions}
+\input{appendices/conventions}
+\subsection*{Additional validation and numerical results}\label{app:validation}
+\input{appendices/validation}
+\end{document}

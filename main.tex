@@ -1,0 +1,38 @@
+\documentclass[reprint,superscriptaddress,nofootinbib,amsmath,amssymb,aps,floatfix,prx]{revtex4-2}
+\input{preamble}
+\begin{document}
+\input{metadata}
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\maketitle
+\input{sections/status}
+\section{Introduction}\label{sec:introduction}
+\input{sections/introduction}
+\section{Measurement strategy}\label{sec:strategy}
+\input{sections/strategy}
+\section{Spin density matrix and quantum observables}\label{sec:framework}
+\input{methods/framework}
+\section{DELPHI data and simulation}\label{sec:data}
+\input{methods/data}
+\section{Event selection and reconstruction}\label{sec:selection}
+\input{methods/selection}
+\section{Statistical inference}\label{sec:inference}
+\input{methods/inference}
+\section{Systematic uncertainties and validation}\label{sec:validation}
+\input{methods/validation}
+\section{Results}\label{sec:results}
+\subsection{Full spin information}\input{sections/results_sdm}
+\subsection{Quantum correlations}\input{sections/results_quantum}
+\subsection{Angular dependence}\input{sections/results_differential}
+\section{Discussion}\label{sec:discussion}
+\input{sections/discussion}
+\input{sections/declarations}
+\appendix
+\section{Conventions and reproducibility}\label{app:conventions}
+\input{appendices/conventions}
+\section{Additional validation and numerical results}\label{app:validation}
+\input{appendices/validation}
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+\end{document}

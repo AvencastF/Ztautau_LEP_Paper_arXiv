@@ -1,0 +1,34 @@
+\todo{Write the objective actually used by the frozen analysis. The current
+development direction is a simultaneous fit of 15 coefficients with detector
+and background factors, using a correlated Gaussian objective for overlapping
+histogram projections. Confirm the final configuration before converting this
+description into past-tense manuscript prose.}
+
+For a vector of retained histogram cells $\bm y$, prediction
+$\bm\mu(\bm c,\bm\eta)$, spin coefficients $\bm c$ and nuisance parameters
+$\bm\eta$, a schematic correlated objective is
+\begin{equation}
+ Q=(\bm y-\bm\mu)^{\mathsf T}V^{-1}(\bm y-\bm\mu)
+   + Q_{\mathrm{aux}}.
+\end{equation}
+The term $Q_{\mathrm{aux}}$ denotes auxiliary constraints only if they are used.
+The covariance $V$ must account for cells populated by the same events and for
+the chosen treatment of finite simulation. This expression is a scaffold,
+not a complete specification of a parameter-dependent Gaussian likelihood.
+\todo{Specify normalization, removed redundant bins, rank handling, covariance
+evaluation and updates, template-noise corrections, and whether a determinant
+term is included. Distinguish control cells in the joint vector from independent
+auxiliary constraints. Do not count the same information twice.}
+
+\todo{State whether the coefficient estimator is unconstrained or constrained
+to positive semidefinite matrices. An unconstrained estimate can be useful for
+coefficients and linear witnesses while lying outside the physical state space.
+Specify a validated inference prescription for concurrence, entropy-based
+discord and other nonlinear state properties. Do not silently project the
+estimate onto the physical domain or take entropies of negative eigenvalues.}
+\todo{For every significance specify the composite null, profiling procedure,
+test statistic, nuisance treatment, pseudo-experiment generation and tail
+calibration. Separate expected sensitivity from observed evidence. If no null
+toy exceeds the data statistic, quote the finite-toy probability bound; a large
+significance inferred by tail extrapolation must be explicitly justified and
+labelled. Include possible bin or observable selection in the inference.}

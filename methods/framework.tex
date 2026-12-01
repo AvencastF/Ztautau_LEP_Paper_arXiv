@@ -1,0 +1,46 @@
+For a specified phase-space domain and spin basis, the two-spin density matrix
+can be written as
+\begin{equation}
+\begin{split}
+\rho=\frac14\bigg[\id\otimes\id
+ &+\sum_i B_i^{+}\sigma_i\otimes\id
+ +\sum_j B_j^{-}\id\otimes\sigma_j\\
+ &+\sum_{ij}C_{ij}\sigma_i\otimes\sigma_j\bigg].
+\end{split}
+\end{equation}
+Here the first tensor factor denotes $\tau^+$ and the second $\tau^-$;
+$B^{+}$ and $B^{-}$ are polarization vectors and $C$ is the spin correlation
+tensor. All 15 real coefficients remain in scope. A physical state is Hermitian,
+has unit trace and is positive semidefinite.
+\todo{Define the beam direction, boosts and axes $(n,r,k)$, their handedness,
+the corresponding Pauli matrices and the charge signs of the decay analysers.
+Distinguish the event-aligned ensemble from a fixed laboratory-axis ensemble.
+Give the transformation to each historical convention used for comparison.}
+
+Entanglement can be tested using an appropriate witness or the partial
+transpose~\cite{peres}; concurrence is a quantitative two-qubit measure for a
+physical density matrix~\cite{wootters}. In the convention proposed for this
+draft, one candidate linear witness is
+\begin{equation}
+ W=C_{nn}-C_{rr}+C_{kk}-1,
+\end{equation}
+with $W\leq0$ for separable states. This is a sufficient test for entanglement,
+not a necessary one for arbitrary states.
+
+The maximal CHSH value associated with a physical two-qubit state is
+\begin{equation}
+ S_{\max}=2\sqrt{u_1+u_2},\qquad
+ u_1\geq u_2\geq u_3,
+\end{equation}
+where $u_i$ are the eigenvalues of $C^{\mathsf T}C$~\cite{horodecki_chsh}.
+The CHSH bound is $S_{\max}\leq2$ for correlations admitting a local
+hidden-variable description in the corresponding measurement scenario.
+A fixed-axis sufficient criterion such as
+$|C_{kk}-C_{rr}|>\sqrt{2}$ is a different statistic and must be labelled
+separately.
+
+\todo{Choose and define the discord and steering observables before writing
+their results. Cite their exact derivations and assumptions. Tau polarization
+need not vanish at the $Z$ pole: formulas restricted to unpolarized,
+Bell-diagonal or other special states must not be applied without justification.
+Discuss the relevant distinctions in Refs.~\cite{discord_steering,discord_collider,top_hierarchy}.}

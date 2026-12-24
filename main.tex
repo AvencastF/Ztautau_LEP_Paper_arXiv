@@ -96,13 +96,18 @@ so that $\hat{r}$ lies in the production plane and $\hat{n}$ is normal to it. Th
 
 For $m_\tau\ll\sqrt{s}$ the vector and axial-vector couplings produce the two $\tau$ leptons with opposite helicities, which gives $\Cij{kk}\simeq1$. The correlations along the two transverse axes have opposite signs, $\Cij{nn}\simeq-\Cij{rr}$, and at the $Z$ pole, where the axial-vector coupling dominates, $\Cij{nn}$ is positive. Their size depends on the scattering angle as $\sin^{2}\Theta/(1+\cos^{2}\Theta)$. At $\Theta=90^{\circ}$ the state is close to a maximally entangled state, and the entanglement decreases towards the beam direction. Parity violation in the $Z$ couplings gives the longitudinal polarizations \Bp{k} and \Bm{k}, and all the other coefficients are small.
 
-The axes are defined event by event, and the coefficients that we measure are averages over the scattering angle. The matrix of Eq.~(\ref{eq:rho}) is therefore an angle-averaged state~\cite{fictitious_states}. The criteria that we use in the following are convex functions of the correlation matrix. If the averaged matrix satisfies one of them, the state does so at some scattering angle.
+The axes are defined event by event, and the coefficients that we measure are averages over the scattering angle~\cite{fictitious_states}. The criteria that we use in the following are sufficient conditions: if the averaged correlation matrix satisfies one of them, the state does so at some scattering angle.
 
 \subsection{Entanglement, steering, and Bell nonlocality}
 
-Quantum correlations appear in different forms. We consider three of them, entanglement, steering, and Bell nonlocality, which form a hierarchy~\cite{wiseman_steering}: all Bell nonlocal states are steerable, and all steerable states are entangled, while for mixed states the converse statements do not hold. For each of them we use a sufficient condition that depends only on the spin correlation matrix $C$.
+Quantum correlations appear in different forms. We consider three of them, entanglement, steering, and Bell nonlocality, which form a hierarchy~\cite{wiseman_steering},
+\begin{equation}
+\text{Bell nonlocality}\subset\text{steering}\subset\text{entanglement}.
+\label{eq:hierarchy}
+\end{equation}
+All Bell nonlocal states are steerable, and all steerable states are entangled, while for mixed states the converse statements do not hold. For each of them we use a sufficient condition that depends only on the spin correlation matrix $C$.
 
-Quantum entanglement is the phenomenon of two subsystems that cannot be described independently. A state is separable if it can be written as a mixture of product states of the two $\tau$ leptons, and it is entangled otherwise. For a product state $\Cij{ij}=\Bp{i}\Bm{j}$, and since the two polarization vectors have at most unit length, every separable state satisfies $\Cij{kk}+\Cij{nn}-\Cij{rr}\le1$. We therefore define the entanglement witness
+Quantum entanglement is the phenomenon of two subsystems that cannot be described independently. A state is separable if it can be written as a mixture of product states of the two $\tau$ leptons, and it is entangled otherwise. For a product state $\Cij{ij}=\Bp{i}\Bm{j}$, and since the two polarization vectors have at most unit length, every separable state satisfies $\Cij{kk}+\Cij{nn}-\Cij{rr}\le1$. This is one of the conditions that follow from the Peres-Horodecki criterion~\cite{peres,horodecki_ppt,aguilar_improved}. We therefore define the entanglement witness
 \begin{equation}
 \witness=\Cij{kk}+\Cij{nn}-\Cij{rr}-1,
 \label{eq:witness}
@@ -116,7 +121,7 @@ where
 \end{equation}
 The signs in Eq.~(\ref{eq:witness}) are chosen for the state expected at the $Z$ pole. We choose the witness because it is linear in the coefficients and gives a direct test of entanglement.
 
-Steering is a stronger form of correlation than entanglement. A state is steerable if the measurements on one $\tau$ lepton and the resulting states of the other cannot be described by a model in which the second lepton has a quantum state of its own, independent of the first measurement~\cite{wiseman_steering}. For three spin measurements on each lepton, with those on one of them along orthogonal axes, all unsteerable states obey a linear inequality~\cite{cavalcanti_steering}. With the measurement axes that maximize the inequality, it is given by~\cite{costa_angelo}
+Steering lies between entanglement and Bell nonlocality. It is the ability to steer the quantum state of one $\tau$ lepton by a measurement on the other: a state is steerable if the results cannot be described by a model in which the second lepton has a quantum state of its own, independent of the first measurement~\cite{wiseman_steering}. For unpolarized states a necessary and sufficient condition for steerability is known~\cite{jevtic_steering,nguyen_steering}, and it was used for top quark pairs~\cite{discord_steering,top_hierarchy}. The $\tau$ leptons from $Z$ decays are polarized, and we therefore use a condition that holds for any two-qubit state. For three spin measurements on each lepton, with those on one of them along orthogonal axes, all unsteerable states obey a linear inequality~\cite{cavalcanti_steering}. With the measurement axes that maximize the inequality, it is given by~\cite{costa_angelo}
 \begin{equation}
 \steering=\Big(\sum_{i,j}\Cij{ij}^{2}\Big)^{1/2}\le1 ,
 \label{eq:steering}
@@ -136,7 +141,7 @@ Bell nonlocality is the strongest of the three and is measured by whether or not
 \end{equation}
 where $\hat{a}_1$ and $\hat{a}_2$ are measurement axes for the first qubit, $\hat{b}_1$ and $\hat{b}_2$ are measurement axes for the second qubit, and $E(\hat{a},\hat{b})$ is the correlation of the two results. For the state of Eq.~(\ref{eq:rho}), $E(\hat{a},\hat{b})=\sum_{i,j}a_i\Cij{ij}b_j$.
 
-We evaluate Eq.~(\ref{eq:chsh}) in two ways. In the first the axes are fixed in advance. With $\hat{a}_1$ and $\hat{a}_2$ along two of the helicity axes, $\hat{e}_i$ and $\hat{e}_j$, and $\hat{b}_{1,2}=(\pm\hat{e}_i+\hat{e}_j)/\sqrt{2}$, the left-hand side of Eq.~(\ref{eq:chsh}) becomes $\sqrt{2}\,|\Cij{ii}+\Cij{jj}|$, and a reversed $\hat{b}_1$ gives $\sqrt{2}\,|\Cij{ii}-\Cij{jj}|$. Dividing by $\sqrt{2}$, as in Refs.~\cite{severi_quantum_tops,tau_ml}, we use
+We evaluate Eq.~(\ref{eq:chsh}) in two ways. In the first the axes are fixed in advance. With $\hat{a}_1$ and $\hat{a}_2$ along two of the helicity axes, $\hat{e}_i$ and $\hat{e}_j$, and $\hat{b}_{1,2}=(\pm\hat{e}_i+\hat{e}_j)/\sqrt{2}$, the left-hand side of Eq.~(\ref{eq:chsh}) becomes $\sqrt{2}\,|\Cij{ii}+\Cij{jj}|$, and a reversed $\hat{b}_1$ gives $\sqrt{2}\,|\Cij{ii}-\Cij{jj}|$. Dividing by $\sqrt{2}$, as in Refs.~\cite{severi_quantum_tops,aguilar_improved,tau_ml}, we use
 \begin{equation}
 \Bellx{kn}=|\Cij{kk}+\Cij{nn}|,\qquad \Bellx{kr}=|\Cij{kk}-\Cij{rr}| ,
 \label{eq:bell-fixed}
@@ -154,6 +159,8 @@ In the second the axes are those that maximize the left-hand side of Eq.~(\ref{e
 \label{eq:chsh-opt}
 \end{equation}
 where $m_1$ and $m_2$ are the two largest eigenvalues of $C^{\mathsf T}C$. A state violates the CHSH inequality if and only if $\Bellx{\max}>2$, and the largest possible value is $2\sqrt{2}$. The three conditions are ordered in the same way as the three properties: $\Bellx{\max}>2$ means $m_1+m_2>1$, which implies $\steering^{2}=m_1+m_2+m_3>1$.
+
+In a collider experiment the spins are not measured along axes chosen by the experimenter. The spin correlations are obtained from the momenta of the decay products, with the decays described by quantum mechanics. The three criteria are therefore statements about the quantum state of the \tautau{} pair, and they do not constitute a test of local hidden-variable theories~\cite{abel_bell,abel_interpretation}.
 
 \subsection{The decay method}
 

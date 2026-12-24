@@ -1,7 +1,40 @@
 \documentclass[reprint,superscriptaddress,nofootinbib,amsmath,amssymb,aps,floatfix,prx]{revtex4-2}
 \usepackage[T1]{fontenc}
 \usepackage{graphicx,bm}
+\usepackage{siunitx}
 \usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Notation. One definition per symbol or name, used everywhere in the text,
+% so that a change of notation is made here only.
+% Conventions: \ensuremath, so the macros work in text and in math;
+% write "\tautau{} pairs" (braces) when a space must follow in text.
+% ---------------------------------------------------------------------------
+% Particles and processes
+\newcommand{\ee}{\ensuremath{e^{+}e^{-}}}
+\newcommand{\tautau}{\ensuremath{\tau^{+}\tau^{-}}}
+\newcommand{\Ztautau}{\ensuremath{Z\to\tau^{+}\tau^{-}}}
+\newcommand{\eetautau}{\ensuremath{e^{+}e^{-}\to\tau^{+}\tau^{-}}}
+\newcommand{\sqrts}{\ensuremath{\sqrt{s}}}
+% Spin density matrix: polarisations B^{+}_{i}, B^{-}_{i} and correlations C_{ij}
+\newcommand{\Bp}[1]{\ensuremath{B^{+}_{#1}}}
+\newcommand{\Bm}[1]{\ensuremath{B^{-}_{#1}}}
+\newcommand{\Cij}[1]{\ensuremath{C_{#1}}}
+\newcommand{\CTT}{\ensuremath{C_{TT}}}
+\newcommand{\CTN}{\ensuremath{C_{TN}}}
+% Units (siunitx): \qty{91.2}{\GeV}, \qty{132}{\invpb}
+\DeclareSIUnit{\GeV}{GeV}
+\DeclareSIUnit{\MeV}{MeV}
+\DeclareSIUnit{\invpb}{pb^{-1}}
+% Software and model names
+\newcommand{\KKMC}{\textsc{kkmc}}
+\newcommand{\PYTHIA}{\textsc{pythia}}
+\newcommand{\TAUOLA}{\textsc{tauola}}
+\newcommand{\BHWIDE}{\textsc{bhwide}}
+\newcommand{\DELSIM}{\textsc{delsim}}
+\newcommand{\GEANT}{\textsc{geant}}
+\newcommand{\EveNet}{EveNet}
+% ---------------------------------------------------------------------------
 
 \begin{document}
 \title{The hierarchy of quantum correlations in $\tau^+\tau^-$ pairs from DELPHI open data}
@@ -32,7 +65,38 @@
 \date{\today}
 \maketitle
 
-\input{intro}
+\section{Introduction}
+\label{sec:intro}
+
+\section{Spin density matrix and quantum correlations}
+\label{sec:formalism}
+
+\section{DELPHI detector and open data}
+\label{sec:data}
+
+\section{Simulated samples}
+\label{sec:simulation}
+
+\section{Event selection and calibration}
+\label{sec:selection}
+
+\section{Reconstruction with the foundation model}
+\label{sec:reconstruction}
+
+\section{Extraction of the spin density matrix}
+\label{sec:extraction}
+
+\section{Systematic uncertainties}
+\label{sec:systematics}
+
+\section{Results}
+\label{sec:results}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\section{Summary}
+\label{sec:summary}
 
 \bibliographystyle{apsrev4-2}
 \bibliography{references}

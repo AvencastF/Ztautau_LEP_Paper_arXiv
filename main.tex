@@ -90,7 +90,7 @@
 \item Abstract and Sec.~I (introduction): owner.
 \item Sec.~V\,C (calibration): calibration team. Sec.~IX relies on it for the sizes of the calibration and lepton-identification uncertainties.
 \item Sec.~VI: reason for the 1992 region requirement.
-\item Sec.~X (results): drafted and reviewed. Secs.~XI (discussion), XII (summary).
+\item Sec.~XI (summary).
 \item Authors: order, departments, and addresses.
 \item Citation of the released version of the EDM4hep converter (Sec.~IV).
 \end{itemize}
@@ -803,7 +803,7 @@ Statistical & 0.095 & 0.055 & 0.110 & 0.067 \\
 \section{Results}
 \label{sec:results}
 
-The results are the 15 coefficients of Eq.~(\ref{eq:rho}), the quantities of Sec.~\ref{sec:quantum} calculated from them, and the significances with which these quantities exceed their thresholds.
+The results are the 15 coefficients of Eq.~(\ref{eq:rho}), and the quantities calculated from them: the transverse spin correlations, the quantities of Sec.~\ref{sec:quantum}, and the significances with which the latter exceed their thresholds.
 
 \subsection{Spin density matrix}
 \label{sec:results-coefficients}
@@ -843,14 +843,18 @@ Coefficient & Value & Stat. & Syst. & SM \\
 \end{figure}
 % TODO (owner): redraw and restyle for the journal. Review 2027-01-01: the Obs. column of the figure prints the systematic of the expected fit (B+-k 0.011, C_rr 0.012; Table tab:coefficients 0.012, 0.011); the gray band is config.reference_uncertainties (generator scheme, absorptive term, ISR/FSR, mixing angle), which the paper does not describe; 'polarisation' spelling; decide whether the expected points stay. Source: final_results/pruned_28_sources_bell_20261210/plots-observed-calibsyst/summary_5_spin_coefficients.{pdf,json} (observed fit, pruned 28 sources, main-dev 069e53c; fit record equal to fit-observed-calibsyst to 1e-10).
 
-The transverse-transverse and transverse-normal correlations of Eq.~(\ref{eq:ctt}) are
+\subsection{Transverse spin correlations}
+\label{sec:results-transverse}
+
+The transverse-transverse and transverse-normal correlations are calculated from the measured \Cij{nn}, \Cij{rr}, \Cij{nr}, and \Cij{rn} with Eq.~(\ref{eq:ctt}), and their uncertainties are propagated from the covariance of the coefficients. They are
 \begin{equation}
 \begin{aligned}
 \CTT&=0.895\pm0.049\,\text{(stat)}\pm0.011\,\text{(syst)} ,\\
 \CTN&=0.005\pm0.050\,\text{(stat)}\pm0.008\,\text{(syst)} ,
 \end{aligned}
 \end{equation}
-where $D=0.794$ is obtained from the simulation. The values of the standard model are 0.968 and 0.013.
+where $D=0.794$ is obtained from the simulation. The values of the standard model are 0.968 and 0.013. ALEPH measured $\CTT=1.06\pm0.13\,\text{(stat)}\pm0.05\,\text{(syst)}$ and $\CTN=0.08\pm0.13\,\text{(stat)}\pm0.04\,\text{(syst)}$~\cite{aleph_transverse}, and DELPHI measured $\CTT=0.87\pm0.20\,\text{(stat)}\,^{+0.10}_{-0.12}\,\text{(syst)}$~\cite{delphi_transverse}. Our results agree with these measurements, with total uncertainties smaller by a factor of 2.8 than those of ALEPH.
+% ALEPH PLB 405 (1997) 191, Eq. after Table 2 of the full text (Zotero SZJMZIUP): C_TT = 1.06 +- 0.13 (stat) +- 0.05 (syst), C_TN = 0.08 +- 0.13 (stat) +- 0.04 (syst); the systematic digits are read from an OCR text ('O.OS', 'O.OLt') and agree with the totals 0.14 used in the project's plots. DELPHI PLB 404 (1997) 194, abstract and Eq. (16) (Zotero BUS7MRBP): C_TT = 0.87 +- 0.20 (stat) +0.10 -0.12 (syst). Ratio of total uncertainties to ALEPH: C_TT 0.139/0.0500 = 2.8, C_TN 0.136/0.0508 = 2.7.
 % results.json quantities C_TT: 0.8954, stat 0.0488, syst 0.0109, reference 0.9684; C_TN: 0.0051, stat 0.0502, syst 0.0076, reference 0.0133 (reference.transverse_dilution 0.7936).
 
 \subsection{Entanglement, steering, and Bell nonlocality}
@@ -909,9 +913,6 @@ The distributions are shown in Fig.~\ref{fig:null}, and the significances are gi
 \caption{\label{fig:null}Fraction of the pseudo-experiments generated at the threshold with a value of $\sqrt{q_{0}}$ at least as large as the one on the horizontal axis, for \witness{}, \Bellx{kr}, \Bellx{\mathrm{avg}}, and \Bellx{\max} (from left to right). The points with the vertical lines show the values of the data, which for \witness{} is beyond the range shown, and the scale on the right gives the significance. The dashed lines are a model of the tail, and the thin lines are the asymptotic distribution and the pseudo-experiments generated at two other states at the threshold.}
 \end{figure*}
 % TODO (owner): redraw and restyle: label W (the figure says W - 1), reduce the curves. Source: final_results/pruned_28_sources_bell_20261210/plots-observed-calibsyst/validation_4_null.{pdf,json}; the version with all 5e7 CHSH null toys and without B_avg is final_results/standard_toys_20261209/plots-observed-calibsyst-chsh5e7/validation_4_null.pdf.
-
-\section{Discussion}
-\label{sec:discussion}
 
 \section{Summary}
 \label{sec:summary}

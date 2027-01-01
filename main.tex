@@ -46,6 +46,9 @@
 \newcommand{\EveNet}{EveNet}
 % ---------------------------------------------------------------------------
 
+% Draft to-do list printed after the title: set \showtodofalse to hide it.
+\newif\ifshowtodo
+\showtodotrue
 \begin{document}
 \title{The hierarchy of quantum correlations in $\tau^+\tau^-$ pairs from DELPHI open data}
 
@@ -74,6 +77,44 @@
 \affiliation{University of Washington}
 \date{\today}
 \maketitle
+
+\ifshowtodo
+% ---------------------------------------------------------------------------
+% DRAFT TO-DO LIST. Keep it up to date with every change; hide it with \showtodofalse in the preamble.
+\begingroup\small
+\noindent\textbf{To do (draft only, updated 2027-01-01)}
+
+\noindent\textit{Text}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item Abstract and Sec.~I (introduction): owner.
+\item Sec.~V\,C (calibration): calibration team. Sec.~IX relies on it for the sizes of the calibration and lepton-identification uncertainties.
+\item Sec.~VI: reason for the 1992 region requirement.
+\item Secs.~X (results), XI (discussion), XII (summary).
+\item Authors: order, departments, and addresses.
+\item Citation of the released version of the EDM4hep converter (Sec.~IV).
+\end{itemize}
+\noindent\textit{Figures}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item Restyle for the journal: the selection figures of Sec.~VI and Figs.~\ref{fig:class-yields}, \ref{fig:fit-single}, and \ref{fig:fit-observables} of Sec.~VIII.
+\item Nuisance-parameter pulls and impacts (Sec.~IX): redraw with the values of the full fit; the existing plots show the fit of the control regions.
+\item Results: the 15 coefficients against the SM reference; \witness{}, \steering{}, and \Bellx{\max} against their thresholds; distributions of the pseudo-experiments for the significances.
+\item Optional for Sec.~VII: confusion matrix of the classifier, resolution of the $\tau$ directions.
+\end{itemize}
+\noindent\textit{Tables}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item Results: the 15 coefficients with statistical and systematic uncertainties, and their correlation matrix.
+\item Results: \witness{}, \steering{}, \Bellx{\max}, \CTT{}, and \CTN{} with significances.
+\item Numbers of events used in the training and in the fit (Sec.~IV or VII).
+\end{itemize}
+\noindent\textit{Checks}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item Beam energy and interaction point of the simulation (Secs.~V, VI).
+\item Figure axes of the $\tau^{+}$ observables: sign convention of Sec.~II.
+\end{itemize}
+\endgroup
+\hrule\vspace{1em}
+% ---------------------------------------------------------------------------
+\fi
 
 \section{Introduction}
 \label{sec:intro}
@@ -191,10 +232,10 @@ where $\Omega^{\pm}$ are the directions of $\mathbf{h}^{\pm}$, and $h^{\pm}_{i}=
 
 The polarimeter vector depends on the decay channel. For $\tau^{\mp}\to\pi^{\mp}\nu$ it is the direction of the pion in the $\tau$ rest frame, $\mathbf{h}^{\mp}=\pm\hat{p}_{\pi}$. For $\tau^{\mp}\to\rho^{\mp}\nu\to\pi^{\mp}\pi^{0}\nu$ it is $\mathbf{h}^{\mp}=\pm\mathbf{H}$, where $\mathbf{H}$ is the spatial part, in the $\tau$ rest frame, of~\cite{tauola,opal_cp}
 \begin{equation}
-H^{\mu}=m_{\tau}\,\frac{2(q\cdot N)\,q^{\mu}-q^{2}N^{\mu}}{2(q\cdot N)(q\cdot P)-q^{2}(N\cdot P)} .
+H^{\mu}=m_{\tau}\,\frac{2(q\cdot p_{\nu})\,q^{\mu}-q^{2}p_{\nu}^{\mu}}{2(q\cdot p_{\nu})(q\cdot p_{\tau})-q^{2}(p_{\nu}\cdot p_{\tau})} .
 \label{eq:rho-polarimeter}
 \end{equation}
-Here $P$ and $N$ are the four-momenta of the $\tau$ lepton and of the neutrino, and $q=p_{\pi}-p_{\pi^{0}}$; the mass difference of the two pions is neglected. In both channels the polarimeter vector has unit length, so that the spin analyzing power is maximal~\cite{davier_optimal}. In the leptonic decays, $\tau\to e\nu\bar{\nu}$ and $\tau\to\mu\nu\bar{\nu}$, the two neutrinos are not observed. Averaging over them gives $\mathbf{h}^{\mp}=\pm g(x)\,\hat{p}_{\ell}$, where $\hat{p}_{\ell}$ is the direction of the charged lepton and $x$ is its energy in the $\tau$ rest frame divided by the maximum energy. For a massless lepton $g(x)=(1-2x)/(3-2x)$, with an average of $-1/3$, and the sensitivity of the leptonic decays is correspondingly smaller.
+Here $p_{\tau}$ and $p_{\nu}$ are the four-momenta of the $\tau$ lepton and of the neutrino, and $q=p_{\pi}-p_{\pi^{0}}$; the mass difference of the two pions is neglected. In both channels the polarimeter vector has unit length, so that the spin analyzing power is maximal~\cite{davier_optimal}. In the leptonic decays, $\tau\to e\nu\bar{\nu}$ and $\tau\to\mu\nu\bar{\nu}$, the two neutrinos are not observed. Averaging over them gives $\mathbf{h}^{\mp}=\pm g(x)\,\hat{p}_{\ell}$, where $\hat{p}_{\ell}$ is the direction of the charged lepton and $x$ is its energy in the $\tau$ rest frame divided by the maximum energy. For a massless lepton $g(x)=(1-2x)/(3-2x)$, with an average of $-1/3$, and the sensitivity of the leptonic decays is correspondingly smaller.
 
 In all channels the polarimeter vectors are defined in the $\tau$ rest frames, and therefore the momenta of the $\tau$ leptons are needed. Their reconstruction is described in Sec.~\ref{sec:reconstruction}, and the extraction of the coefficients from the measured distributions in Sec.~\ref{sec:extraction}.
 
@@ -458,7 +499,7 @@ The simulated events of the $\tau^{+}\tau^{-}$, $\mu^{+}\mu^{-}$, Bhabha, and $\
 The classifier assigns each event to one of 18 classes. Sixteen classes are the ordered pairs of the decay modes of the $\tau^{+}$ and of the $\tau^{-}$, with the four modes $e\nu\bar{\nu}$, $\mu\nu\bar{\nu}$, $\pi\nu$, and $\rho\nu$, where $\rho\nu$ denotes the decay to one charged pion, one $\pi^{0}$, and a neutrino. One class contains the $\tau^{+}\tau^{-}$ events in which at least one $\tau$ lepton decays to another final state, and one class the $\mu^{+}\mu^{-}$, Bhabha, and two-photon events. The classes are defined from the generated decays. The model is trained with a cross-entropy loss with class weights.
 % 18 classes (converter.yaml:203-221); truth label from generator ancestry (tau_analysis analysis/truth.py, converter/targets.py); class-balanced cross-entropy with unit event weights.
 
-An event is assigned to the class with the highest score. The efficiency and the purity of this assignment are given in Table~\ref{tab:classifier}. For the sixteen pair classes the efficiency is between 71\% and 93\%. It is the same for the two charge orderings of a pair within 3\%, and at most 0.2\% of the events of a class are assigned to the class with the two charges exchanged. The purity is above 90\% for the $e\mu$ and $\mu\mu$ classes and between 57\% and 85\% for the other classes, with the exception of the $\pi\pi$ class. This class has the smallest branching fraction and receives events of the $\pi\rho$ classes and of other $\tau$ decays, and its purity is 36\%. Events assigned to one of the sixteen pair classes with a score of at least 0.5 enter the signal categories of the measurement, and the other events enter control categories (Sec.~\ref{sec:extraction}).
+An event is assigned to the class with the highest score. The efficiency and the purity of this assignment are given in Table~\ref{tab:classifier}. For the sixteen pair classes the efficiency is between 71\% and 93\%. It is the same for the two charge orderings of a pair within 3\%, and at most 0.2\% of the events of a class are assigned to the class with the two charges exchanged. The purity is above 90\% for the $e\mu$ and $\mu\mu$ classes and between 57\% and 85\% for the other classes, with the exception of the $\pi\pi$ class. This class has the smallest branching fraction and receives events of the $\pi\rho$ classes and of other $\tau$ decays, and its purity is 36\%. Events assigned to one of the sixteen pair classes with a score of at least 0.5 belong to the signal regions of the measurement, and the other events to control regions (Sec.~\ref{sec:extraction}).
 % eval-ordered/classes.csv, symmetry.csv, mirror.csv (held-out half, simulation weighted to the data luminosity, prediction nominal_predictions_20261204). Use in the fit: spinfit/convert/skim.py, configs/fit/nominal.yaml (score >= 0.5).
 
 \begin{table}
@@ -521,15 +562,21 @@ The model of the $\tau$ directions is trained on simulated events with the spin 
 \section{Extraction of the spin density matrix}
 \label{sec:extraction}
 
-The 15 coefficients of Eq.~(\ref{eq:rho}) are extracted with a binned fit to the distributions of the reconstructed polarimeter vectors. The prediction for these distributions is obtained from the simulated events after the full reconstruction, as a function of the coefficients, and is compared with the data. Detector effects are therefore applied to the prediction and not removed from the data. The factors that correct the response of the classifier and the reconstruction of the $\pi^{0}$ in the simulation are parameters of the same fit and are determined mainly by the numbers of events in control regions.
+The 15 coefficients of Eq.~(\ref{eq:rho}) are extracted with a binned fit to the distributions of the reconstructed polarimeter vectors. The prediction for these distributions is obtained from the simulated events after the full reconstruction, as a function of the coefficients, and is compared with the data. Detector effects are therefore applied to the prediction and not removed from the data.
+
+This section follows the steps of the measurement. The observables and the signal regions in which they are measured are defined in Sec.~\ref{sec:fit-observables}, and the prediction as a function of the coefficients in Sec.~\ref{sec:fit-prediction}. The prediction takes the response of the classifier and the reconstruction of the $\pi^{0}$ from the simulation. The factors that correct them are parameters of the same fit and are determined mainly by the numbers of events in control regions (Sec.~\ref{sec:fit-factors}). The fit and the content of its uncertainties are described in Sec.~\ref{sec:fit-model}, and its description of the data and its validation in Sec.~\ref{sec:fit-validation}. The systematic uncertainties enter the same fit as additional parameters and are the subject of Sec.~\ref{sec:systematics}.
 
 \subsection{Observables and signal regions}
 \label{sec:fit-observables}
 
-For each simulated sample used in the training, the fit uses the half of the events that is not used in the training (Sec.~\ref{sec:simulation}). An event assigned to one of the 16 pair classes with a score of at least 0.5 belongs to the signal region of that class. The model of Sec.~\ref{sec:ml-neutrino} gives 16 solutions for the directions of the two $\tau$ leptons of an event. For each solution the two $\tau$ rest frames and the helicity basis are constructed, and the solution is used if the mass of the reconstructed pair is above \qty{80}{\GeV}. The solutions with $|\cos\Theta|<0.588$ form the signal angular range, and the other solutions are used in the control regions. The coefficients are measured for the $\tau$ pairs generated with the same requirements on the mass and on $\cos\Theta$.
+The measured distributions are built from the two results of Sec.~\ref{sec:reconstruction}: the class of the event, which defines its signal region and the polarimeter vectors to be used, and the directions of the two $\tau$ leptons, which define the frames in which the vectors are calculated.
+
+An event assigned by the classifier to one of the 16 pair classes with a score of at least 0.5 belongs to the signal region of that class. The class gives each of the two $\tau$ leptons its assigned mode, which is $e\nu\bar{\nu}$, $\mu\nu\bar{\nu}$, $\pi\nu$, or $\rho\nu$. The events of the two other classes and the events with a lower score are used in the control regions of Sec.~\ref{sec:fit-factors}.
+
+The model of Sec.~\ref{sec:ml-neutrino} gives 16 solutions for the directions of the two $\tau$ leptons of an event. For each solution the two $\tau$ rest frames and the helicity basis are constructed, and the solution is used if the mass of the reconstructed pair is above \qty{80}{\GeV}. The solutions with $|\cos\Theta|<0.588$ form the signal angular range, and the other solutions are used in the control regions. The coefficients are measured for the $\tau$ pairs generated with the same requirements on the mass and on $\cos\Theta$.
 % spinfit/constants.py M_TAUTAU_MIN = 80; selection.theta_cm_min = 0.6, cos(0.3 pi) = 0.5878 (results.json cos_theta_max); fiducial definition rows.py (t_qi and generated theta_cm); held-out events convert/skim.py; score_threshold 0.5.
 
-The polarimeter vector of each $\tau$ lepton is reconstructed from the visible decay products. For a $\tau$ lepton classified as $\pi\nu$ or as a leptonic decay we use the direction of the charged particle in the $\tau$ rest frame. For a $\tau$ lepton classified as $\rho\nu$ we use the vector $\mathbf{H}$ of Eq.~(\ref{eq:rho-polarimeter}), calculated with the charged particle and the reconstructed $\pi^{0}$. The $\pi^{0}$ is built from the photons with an energy above \qty{0.5}{\GeV}, between $2^{\circ}$ and $20^{\circ}$ from the track, that satisfy the isolation requirement of Ref.~\cite{delphi_photon_note}: a shower identified as a merged $\pi^{0}$, otherwise the pair of photons with a mass compatible with the $\pi^{0}$, with the $\pi^{0}$ mass imposed, otherwise the most energetic photon. The direction of the $\tau$ lepton is moved, in the plane that contains it and the $\pi\pi^{0}$ system, to the direction for which the neutrino is massless, and Eq.~(\ref{eq:rho-polarimeter}) is evaluated with this direction. If no $\pi^{0}$ is built, the sum of the photons of the hemisphere takes its place. Events in which a $\tau$ lepton classified as $\rho\nu$ has no photon are counted in the control regions only.
+The polarimeter vector of each $\tau$ lepton is reconstructed from the visible decay products, according to its assigned mode. For a $\tau$ lepton assigned to $\pi\nu$ or to a leptonic mode we use the direction of the charged particle in the $\tau$ rest frame. For a $\tau$ lepton assigned to $\rho\nu$ we use the vector $\mathbf{H}$ of Eq.~(\ref{eq:rho-polarimeter}), calculated with the charged particle and the reconstructed $\pi^{0}$. The $\pi^{0}$ is built from the photons with an energy above \qty{0.5}{\GeV}, between $2^{\circ}$ and $20^{\circ}$ from the track, that satisfy the isolation requirement of Ref.~\cite{delphi_photon_note}. It is one of three kinds: a shower identified as a merged $\pi^{0}$, otherwise the pair of photons with a mass compatible with the $\pi^{0}$, with the $\pi^{0}$ mass imposed, otherwise the most energetic photon. The direction of the $\tau$ lepton is moved, in the plane that contains it and the $\pi\pi^{0}$ system, to the direction for which the neutrino is massless, and Eq.~(\ref{eq:rho-polarimeter}) is evaluated with this direction. If no $\pi^{0}$ is built, the sum of the photons of the hemisphere takes its place. Events in which a $\tau$ lepton assigned to $\rho\nu$ has no photon are counted in the control regions only.
 % Reviewer 2027-01-01: pi0 options {DEFAULTS, DELPHI_98160} (analysis/pi0_builder.py): photons above 0.5 GeV, 2-20 degrees from the track, d^2 E >= 10 deg^2 GeV; merged shower first, then the pair with 0.002 < m^2 < 0.034 GeV^2 closest to the pi0 mass (mass imposed), then the most energetic photon. The 2-degree and isolation values are from the code comments, the note itself was not reopened. Sec. V says these two requirements are not applied to the particle list; they are applied to the pi0 here.
 % spinfit/convert/pi0.py (pi0 categories 0 two photons, 1 merged shower, 2 single photon, 3 none; options of DELPHI note 98-160), h_cone from the neutral particles within 20 degrees of the track (the list of Sec. V keeps only such neutrals); observables.lepton: direction; observables.drop_track_only_rho: true. The tau is moved onto the cone of a massless neutrino before Eq. (rho-polarimeter) is evaluated (kinematics.cone_projected_tau) and a vector longer than 1 is rescaled to 1.
 
@@ -539,7 +586,9 @@ The observables are the three components $\cos\theta^{+}_{i}$ and the three comp
 \subsection{Prediction of the distributions}
 \label{sec:fit-prediction}
 
-The distribution of Eq.~(\ref{eq:decay}) is linear in the coefficients, and so is the number of events expected in any bin of reconstructed quantities. The simulated events were generated with the coefficients of the standard model, which depend on $\Theta$ and on the center-of-mass energy. Their average $c^{\mathrm{ref}}$ over the generated pairs with a mass above \qty{80}{\GeV} and $|\cos\Theta|<0.588$, for the energies and luminosities of Table~\ref{tab:data}, is determined from the generated polarimeter vectors, and the measured coefficients are the corresponding averages. The simulated \tautau{} events describe a state with coefficients $c=(\Bp{i},\Bm{j},\Cij{ij})$ when each event $e$ is given the weight
+The fit needs the number of events expected in each bin of these histograms for any values of the 15 coefficients. It is obtained from the simulated events, which are given a weight that depends on the coefficients. For each simulated sample used in the training, the half of the events that is not used in the training enters the prediction (Sec.~\ref{sec:simulation}).
+
+The distribution of Eq.~(\ref{eq:decay}) is linear in the coefficients, and so is the number of events expected in any bin of reconstructed quantities. The simulated events were generated with the coefficients of the standard model, which depend on $\Theta$ and on the center-of-mass energy. Their average $c^{\mathrm{ref}}$ over the generated pairs that satisfy the requirements of Sec.~\ref{sec:fit-observables}, for the energies and luminosities of Table~\ref{tab:data}, is determined from the generated polarimeter vectors, and the measured coefficients are the corresponding averages. The simulated \tautau{} events describe a state with coefficients $c=(\Bp{i},\Bm{j},\Cij{ij})$ when each event $e$ is given the weight
 \begin{equation}
 \begin{aligned}
 a_{e}(c)&=\frac{f_{e}(c)}{f_{e}(c^{\mathrm{ref}})} ,\\
@@ -547,41 +596,45 @@ f_{e}(c)&=1+\sum_{i}\Bp{i}h^{+}_{i}+\sum_{j}\Bm{j}h^{-}_{j}+\sum_{i,j}\Cij{ij}h^
 \end{aligned}
 \label{eq:spin-weight}
 \end{equation}
-where $\mathbf{h}^{\pm}$ are the polarimeter vectors of the generated decays. Simulated events are reweighted with a ratio of decay densities in the study of spin effects in $\tau$ decays~\cite{tauspinner}, and the simulation was reweighted in the same way, as a linear function of the coefficients, in the measurement of the spin density matrix of top-quark pairs~\cite{cms_full_spin}. For the hadronic decays the vectors $\mathbf{h}^{\pm}$ are taken from the matrix element of the generator, and for the leptonic decays they are the vectors $\pm g(x)\hat{p}_{\ell}$ of Sec.~\ref{sec:decay-method}. The number of events in bin $j$ for the coefficients $c$ is
+where $\mathbf{h}^{\pm}$ are the polarimeter vectors of the generated decays. For the hadronic decays the vectors $\mathbf{h}^{\pm}$ are taken from the matrix element of the generator, and for the leptonic decays they are the vectors $\pm g(x)\hat{p}_{\ell}$ of Sec.~\ref{sec:decay-method}. Simulated events are reweighted with a ratio of decay densities in the study of spin effects in $\tau$ decays~\cite{tauspinner}, and the simulation was reweighted in the same way, as a linear function of the coefficients, in the measurement of the spin density matrix of top-quark pairs~\cite{cms_full_spin}.
+
+The number of events in bin $b$ for the coefficients $c$ is
 \begin{equation}
-R_{j}(c,\mu)=\sum_{e}w_{e}\,g_{e}(\mu)\,a_{e}(c)\,s_{ej} ,
+R_{b}(c,\mu)=\sum_{e}w_{e}\,\omega_{e}(\mu)\,a_{e}(c)\,s_{eb} ,
 \label{eq:prediction}
 \end{equation}
-where $w_{e}$ is the weight of the simulated event, $g_{e}(\mu)$ is the weight from the correction factors of Sec.~\ref{sec:fit-factors}, $s_{ej}$ is the fraction of the solutions of the event in bin $j$, and $a_{e}=1$ for the background events. The acceptance, the resolution of the $\tau$ directions, the events assigned to a wrong class, and the background are included in the prediction through the simulation. In each signal region the prediction $N_{j}$ is $R_{j}$ normalized to the number of events of the region for the coefficients $c^{\mathrm{ref}}$ (Appendix~\ref{app:fit}), so that the coefficients are determined by the shapes of the distributions and the numbers of events by the factors $\mu$.
+where $w_{e}$ is the weight of the simulated event, $\omega_{e}(\mu)$ is the weight from the correction factors of Sec.~\ref{sec:fit-factors}, $s_{eb}$ is the fraction of the solutions of the event in bin $b$, and $a_{e}=1$ for the background events. The acceptance, the resolution of the $\tau$ directions, the events assigned to a wrong class, and the background are included in the prediction through the simulation. In each signal region the prediction $N_{b}$ is $R_{b}$ normalized to the number of events of the region for the coefficients $c^{\mathrm{ref}}$ (Appendix~\ref{app:fit}), so that the coefficients are determined by the shapes of the distributions and the numbers of events by the factors $\mu$.
 % model.py (Prediction): a_i = 1 + X_i.delta / f_i with f_i = 1 + X_i.c_ref is the ratio of the decay densities (f_i is limited from below at 0.02); N_j = R_j(delta, mu) T_r(0, mu) / T_r(delta, mu). Reference state: reference.py, from 3 863 663 generated fiducial events (results.json reference.fiducial_events). Generator polarimeters: convert/truth.py; hybrid analysers (owner 2026-11-22). c_ref is a moment estimate per decay channel over the four years and eight energy points (reference.py); all tau-pair events are reweighted with it, including the 2.9% of the tau-pair events of the signal regions generated outside the fiducial range (results.json generated_outside_fiducial 0.0295).
 
 \subsection{Correction factors and control regions}
 \label{sec:fit-factors}
 
-The simulation is corrected with 30 factors $\mu$, which are free parameters of the fit without prior constraints. A factor of one corresponds to the simulation.
+The prediction of Eq.~(\ref{eq:prediction}) takes from the simulation the normalization of the samples, the response of the classifier, and the reconstruction of the $\pi^{0}$. They are corrected with 30 factors $\mu$, which are measured in the same fit as the coefficients. The factors are free parameters of the fit without prior constraints, and a factor of one corresponds to the simulation. We first define the factors, which give the weight $\omega_{e}(\mu)$ of a simulated event, and then the control regions that determine them.
 
 Two factors are normalizations, one for the \tautau{} events and one common to the $\mu^{+}\mu^{-}$, Bhabha, and $\gamma\gamma\to\ell^{+}\ell^{-}$ events. The contributions of the hadronic events are fixed to the simulation.
 
-Eight factors correct the response of the classifier. Each $\tau$ lepton of a simulated event has a true decay mode, which is $e\nu\bar{\nu}$, $\mu\nu\bar{\nu}$, $\pi\nu$, $\rho\nu$, or one of two groups of the other one-prong decays, those with a kaon and those without, and the latter are mostly $\tau\to\pi2\pi^{0}\nu$. If the event is assigned to a pair class with a score of at least 0.5, each $\tau$ lepton also has an assigned mode. A factor $F(l|t)$ multiplies the odds that a $\tau$ lepton of true mode $t$ is assigned the mode $l$, relative to the events that are in no signal region, and the number of events of each pair of true modes is kept fixed. The factors of the correct assignment of the four modes and of the assignments $\rho\to\pi$, $a_{1}\to\rho$, $e\to\pi$, and $\mu\to\pi$ are free, where $a_{1}$ denotes the group without kaons. The two factors of the other one-prong decays assigned to $\pi\nu$ are set equal to the factor of the correct assignment of $\pi\nu$. The remaining 14 factors are fixed to one, and those with a non-negligible effect are varied in the evaluation of the systematic uncertainties (Sec.~\ref{sec:systematics}).
+Eight factors correct the response of the classifier. Each $\tau$ lepton of a simulated event has a true decay mode, which is $e\nu\bar{\nu}$, $\mu\nu\bar{\nu}$, $\pi\nu$, $\rho\nu$, or one of two groups of the other one-prong decays, those with a kaon and those without, and the latter are mostly $\tau\to\pi2\pi^{0}\nu$. A factor $\mu_{t\to l}$ multiplies the odds that a $\tau$ lepton of true mode $t$ has the assigned mode $l$ (Sec.~\ref{sec:fit-observables}), relative to the events that are in no signal region, and the number of events of each pair of true modes is kept fixed. The factors of the correct assignment of the four modes and of the assignments $\rho\to\pi$, $a_{1}\to\rho$, $e\to\pi$, and $\mu\to\pi$ are free, where $a_{1}$ denotes the group without kaons. The two factors of the other one-prong decays assigned to $\pi\nu$ are set equal to the factor of the correct assignment of $\pi\nu$. The remaining 14 factors are fixed to one, and those with a non-negligible effect are varied in the evaluation of the systematic uncertainties (Sec.~\ref{sec:systematics}).
 % weight_model.py (migration matrix, 6 x 4 elements; s keeps the number of events of every true pair); fit-config-pruned.yaml factor_model.migration: free mu_label_{e,mu,pi,rho}, mu_mig_rho_to_pi, mu_mig_a1_to_rho, mu_mig_e_to_pi, mu_mig_mu_to_pi; tied mu_mig_a1_to_pi and mu_mig_kaon_to_pi to mu_label_pi. Groups: rows.py (kaon group: any decay with a charged or neutral kaon; a1 group: pi 2pi0, pi 3pi0, ... and the rare modes without kaons).
 
-Twenty factors correct the reconstruction of the $\pi^{0}$ of the $\tau$ leptons classified as $\rho\nu$. For each year, three factors multiply the odds of a merged $\pi^{0}$, of a $\pi^{0}$ from a single photon, and of no $\pi^{0}$, relative to a $\pi^{0}$ from two photons, and, for the $\tau$ leptons with a $\pi^{0}$, one factor multiplies the odds that the energy and the mass of the $\pi\pi^{0}$ system are not compatible with the decay of a $\tau$ lepton of the beam energy with a massless neutrino. Four further factors are common to the four years: two for the single-photon and the no-$\pi^{0}$ cases of $\tau$ leptons whose true decay is not $\rho\nu$, and two for the merged and the single-photon cases with a $\pi^{0}$ energy above \qty{8.67}{\GeV}.
+Twenty factors correct the reconstruction of the $\pi^{0}$ of the $\tau$ leptons assigned to $\rho\nu$. For each year, three factors multiply the odds of a merged $\pi^{0}$, of a $\pi^{0}$ from a single photon, and of no $\pi^{0}$, relative to a $\pi^{0}$ from two photons. For the $\tau$ leptons with a $\pi^{0}$, a fourth factor for each year multiplies the odds that the energy and the mass of the $\pi\pi^{0}$ system are not compatible with the decay of a $\tau$ lepton of the beam energy with a massless neutrino, in which case there is no massless-neutrino solution. Four further factors are common to the four years: two for the single-photon and the no-$\pi^{0}$ cases of $\tau$ leptons whose true decay is not $\rho\nu$, and two for the merged and the single-photon cases with a $\pi^{0}$ energy above \qty{8.67}{\GeV}.
 % weight_model.py part 3; factor_model.pi0: per_year mu_pi0_merged, mu_pi0_single, mu_pi0_none, mu_cone_fail; all_years mu_pi0_single_nonrho, mu_pi0_none_nonrho, mu_pi0_merged_high, mu_pi0_single_high; energy_edge 8.67. Free parameters: 2 + 8 + 16 + 4 = 30 (results.json factor_values); 6 x 4 = 24 matrix elements: 8 free, 2 tied, 14 fixed, of which the pruned configuration varies pi->rho, K->rho, pi->mu, pi->e, rho->e, mu->rho (and the tied K->pi). Hadronic samples: no mu_qq in factor_model.normalisations. Cone status: kinematics.cone_projected_tau, |cos| > 1.
 
-The factors are determined mainly by the numbers of events in the control regions of Table~\ref{tab:control}, which are fitted together with the bins of the signal regions. Each solution is counted, with weight $1/16$, in exactly one bin of the control regions. The events of the signal regions are among them, and the correlation between the bins is included in the fit. The events of the signal regions with a $\tau$ lepton classified as $\rho\nu$ are counted by year, by the state of the $\pi^{0}$, and in bins of the score of the class of other \tautau{} decays, which is larger for $\tau$ leptons assigned to a wrong mode. The states of the $\pi^{0}$ are the three kinds of $\pi^{0}$, no $\pi^{0}$, and no massless-neutrino solution, and the events with a $\pi^{0}$ energy above \qty{8.67}{\GeV} are counted separately, with the years combined. The events of the signal regions without a $\rho\nu$, inside and outside the signal angular range, and the events of the class of other lepton pairs are counted by year, angular range, and class, the other events of the class of other \tautau{} decays by angular range, and the events with a score below 0.5 by angular range and pair of modes. The prediction for the control regions does not depend on the spin coefficients. The bins of the signal regions reduce the uncertainties of the factors of the wrong assignments by up to 20\%.
+The factors are determined mainly by the numbers of events in the control regions of Table~\ref{tab:control}, which are fitted together with the bins of the signal regions. Each solution is counted, with weight $1/16$, in exactly one bin of the control regions. The events of the signal regions are among them, and the correlation between the bins is included in the fit. The prediction for the control regions does not depend on the spin coefficients.
+
+The control regions divide the events by the quantities to which the factors apply. The events of the signal regions with a $\tau$ lepton assigned to $\rho\nu$ are counted by year, by the state of the $\pi^{0}$, and in bins of the score of the class of other \tautau{} decays, which is larger for $\tau$ leptons assigned to a wrong mode. The states of the $\pi^{0}$ are the three kinds of $\pi^{0}$, no $\pi^{0}$, and no massless-neutrino solution, and the events with a $\pi^{0}$ energy above \qty{8.67}{\GeV} are counted separately, with the years combined. The events of the signal regions without a $\rho\nu$, inside and outside the signal angular range, and the events of the class of other lepton pairs are counted by year, angular range, and class, the other events of the class of other \tautau{} decays by angular range, and the events with a score below 0.5 by angular range and pair of modes. The bins of the signal regions also contribute to the factors: they reduce the uncertainties of the factors of the wrong assignments by up to 20\%.
 % control_cells.py; control_cells.score_edges [0, 0.05, 0.1, 0.2, 1], merged pi0 [0, 0.1, 1]; cells kept per region from results.json chi2.regions: cr_rho_score_pi0 280, cr_theta_rho 64, cr_rej_rho 32, cr_counts 82, cr_low_score 20 (478). model.py: control cells are predicted at the reference. Reviewer 2027-01-01: 280 = 4 years x 4 groups x 15 (two photons 4 score bins, merged 2, single 4, none 4, failed 1) + 40 high-energy bins (years pooled); 82 = 9 classes x 4 x 2 + lepton pairs 4 x 2 + 2 (other tautau, years pooled); rows, not events, are the unit (rows.py). Control-only vs full fit (results.json control_fit): rho->pi 1.13+-0.19 -> 0.86+-0.15, mu->pi 0.59+-0.19 -> 0.77+-0.15, e->pi 1.01+-0.50 -> 1.17+-0.42; other factors move by less than 0.65 sigma, errors shrink 0-8%. Score edges 0, 0.05, 0.1, 0.2, 1 (merged: 0, 0.1, 1).
 
 \begin{table}
-\caption{\label{tab:control}Control regions of the fit. The bins of a region are the combinations of the listed quantities that contain events. ``Range'' is the signal angular range, the $\pi^{0}$ states are defined in the text, ``score'' is the score of the class of other \tautau{} decays, and ``$\rho\nu$ regions'' are the signal regions with a $\tau$ lepton classified as $\rho\nu$. The third row contains the events of the class of other \tautau{} decays for which the pair class with the highest score has a $\rho\nu$. The signal regions that differ by the charges of the two $\tau$ leptons are combined.}
+\caption{\label{tab:control}Control regions of the fit. The bins of a region are the combinations of the listed quantities that contain events. ``$\rho\nu$ regions'' are the signal regions with a $\tau$ lepton assigned to $\rho\nu$, and ``range'' distinguishes the solutions inside and outside the signal angular range. The $\pi^{0}$ states are defined in the text, and ``score'' is the score of the class of other \tautau{} decays. A ``pair'' is a pair of assigned modes, which combines the signal regions that differ by the charges of the two $\tau$ leptons. The third row contains the events of the class of other \tautau{} decays for which the pair class with the highest score has a $\rho\nu$.}
 \begin{ruledtabular}
 \begin{tabular}{llr}
 Events & Counted by & Bins \\
 \hline
-$\rho\nu$ regions, in range & year, region, $\pi^{0}$ state, score & 280 \\
-$\rho\nu$ regions, out of range & year, region, score & 64 \\
-Other \tautau{}, $\rho\nu$ pair & year, range, region & 32 \\
+$\rho\nu$ regions, in range & year, pair, $\pi^{0}$ state, score & 280 \\
+$\rho\nu$ regions, out of range & year, pair, score & 64 \\
+Other \tautau{}, $\rho\nu$ pair & year, range, pair & 32 \\
 Other events & year, range, class & 82 \\
-Class score below 0.5 & range, region & 20 \\
+Class score below 0.5 & range, pair & 20 \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -589,18 +642,31 @@ Class score below 0.5 & range, region & 20 \\
 \subsection{Fit}
 \label{sec:fit-model}
 
+The coefficients, the correction factors, and the parameters of the systematic uncertainties are determined together, in one fit to the bins of the signal regions and of the control regions.
+
 The fit has 2645 bins: 2167 bins of the observables in the signal regions and 478 bins of the control regions. In each signal region, one bin of every observable but the first is omitted, because the bins of an observable add up to the number of events of the region. In the nine signal regions without a $\rho\nu$, whose numbers of events are bins of a control region, one bin of the first observable is omitted as well. The parameters are the 15 coefficients, the 30 factors, and the nuisance parameters $\theta$ of the systematic uncertainties, which are described in Sec.~\ref{sec:systematics}.
 % results.json cells: kept 2645, signal 2167, control 478; 16 x 15 x 10 = 2400 signal cells, less 16 x 14 fullest bins and 9 more where the control cells fix a region total (extra_dropped); parameters 71 = 15 + 30 + 26.
 
-With $n$ the numbers of events observed in the bins, the parameters $p$ are the solution of
+With $n$ the numbers of events observed in the bins, the parameters $\alpha$ are the solution of
 \begin{equation}
-\left(\frac{\partial N}{\partial p}\right)^{T}V^{-1}\,(n-N)+\Delta=0 , \qquad V=V_{\mathrm{data}}+V_{\mathrm{sim}} ,
+\left(\frac{\partial N}{\partial\alpha}\right)^{T}V^{-1}\,(n-N)+\Delta=0 , \qquad V=V_{\mathrm{data}}+V_{\mathrm{sim}} ,
 \label{eq:estimating}
 \end{equation}
 where $V$ is the covariance matrix of the bins~\cite{wedderburn,mccullagh}, and each nuisance parameter contributes $-\theta$ from its Gaussian constraint. $V_{\mathrm{data}}$ is the covariance of the numbers of observed events. It is not diagonal: an event enters the 15 observables and one bin of a control region, and its 16 solutions are treated as fully correlated. The finite number of simulated events~\cite{barlow_beeston} is included as the covariance $V_{\mathrm{sim}}$. The term $\Delta$ corrects the bias that arises because the prediction and its dependence on the coefficients are calculated with the same simulated events. It increases the uncertainties of the coefficients by 0.3\% to 0.7\%, and by 1.2\% for \Cij{kk}. The expressions for $V$, for $\Delta$, and for the covariance of the fitted parameters are given in Appendix~\ref{app:fit}.
 % model.py (covariance, estimating equation, template noise, leverage). template_noise: errors_corrected / errors_uncorrected = 1.0025-1.0072 for 14 coefficients and 1.0124 for C_kk; largest attenuation eigenvalue 0.015.
 
-The fitted factors are given in Table~\ref{tab:factors}. The numbers of events of the classes are compared with the fitted prediction in Fig.~\ref{fig:class-yields}, and the distributions of the nine products $\cos\theta^{+}_{i}\cos\theta^{-}_{j}$ in Fig.~\ref{fig:fit-observables}. The correlations between the coefficients and the factors are at most 0.16. The value of the goodness-of-fit statistic of Appendix~\ref{app:fit} is 2556 for 2600 degrees of freedom, of which 2086 is from the 2167 bins of the signal regions and 466 from the 478 bins of the control regions. Its distribution is obtained from 2000 pseudo-experiments (Appendix~\ref{app:fit}), and the fraction of them with a larger value is 0.78. In the same pseudo-experiments the widths of the pull distributions of the coefficients are between 0.98 and 1.03, and their means are within 0.03 of zero, except for \Bp{k} and \Bm{k}, where they are 0.17 and 0.15. The fit is also applied to pseudo-experiments in which one coefficient is shifted by up to 1.7 times its uncertainty, 100 for each shift. The fitted values follow the injected ones with slopes between 0.88 and 1.05, with uncertainties of 0.03 to 0.05. For \Cij{kk} the shifts are limited to 0.2 times its uncertainty, and the slope is $0.9\pm0.3$.
+The uncertainty of each coefficient is divided into the contributions of the data, of the simulated events, and of each nuisance parameter as described in Appendix~\ref{app:fit}. The statistical uncertainty is the contribution of the data, which includes the uncertainties of the 30 correction factors. The contributions of the simulated events and of the nuisance parameters are systematic uncertainties and are discussed in Sec.~\ref{sec:systematics}.
+
+\subsection{Description of the data and validation of the fit}
+\label{sec:fit-validation}
+
+The fit is examined in three ways: the fitted correction factors and the description of the data, the goodness of fit, and the response of the fit in pseudo-experiments.
+
+The fitted factors are given in Table~\ref{tab:factors}. The correlations between the coefficients and the factors are at most 0.16. The numbers of events of the classes are compared with the fitted prediction in Fig.~\ref{fig:class-yields}, the distributions of the six components $\cos\theta^{\pm}_{i}$ in Fig.~\ref{fig:fit-single}, and the distributions of the nine products $\cos\theta^{+}_{i}\cos\theta^{-}_{j}$ in Fig.~\ref{fig:fit-observables}.
+
+The value of the goodness-of-fit statistic of Appendix~\ref{app:fit} is 2556 for 2600 degrees of freedom, of which 2086 is from the 2167 bins of the signal regions, 466 from the 478 bins of the control regions, and 4 from the constraints of the nuisance parameters. Its distribution is obtained from 2000 pseudo-experiments (Appendix~\ref{app:fit}), and the fraction of them with a larger value is 0.78.
+
+In the same pseudo-experiments the widths of the pull distributions of the coefficients are between 0.98 and 1.03, and their means are within 0.03 of zero, except for \Bp{k} and \Bm{k}, where they are 0.17 and 0.15. The fit is also applied to pseudo-experiments in which one coefficient is shifted by up to 1.7 times its uncertainty, 100 for each shift. The fitted values follow the injected ones with slopes between 0.88 and 1.05, with uncertainties of 0.03 to 0.05. For \Cij{kk} the shifts are limited to 0.2 times its uncertainty, and the slope is $0.9\pm0.3$.
 % results.json goodness_of_fit.all: chi2 2555.57, cells 2645, ndf 2600; toys p = 0.776 (standard_toys_20261209 validation_1_goodness_of_fit.json, 2000 toys). Injection: validation_3_linearity.json, slopes B+n 1.03, B+r 0.92, B+k 0.88, B-n 0.99, B-r 0.99, B-k 0.99, Cnn 0.97, Cnr 1.05, Cnk 1.00, Crn 1.00, Crr 1.00, Crk 1.02, Ckn 1.02, Ckr 1.03, Ckk 0.92 +- 0.31 (others +- 0.03-0.05); shifts toys.injection.shifts (-2, -1, 1, 2 sigma, scaled by 0.829 with the state; C_nn, C_rr, C_kk limited by the positivity of the state). Largest |correlation| coefficient-factor 0.158 (B+k, single photon above 8.67 GeV), next 0.147, 0.107 (results.json correlation). Reviewer 2027-01-01: B+k slope 0.883+-0.038 and B+r 0.917+-0.038; STATUS 2026-12-09 records the B_k offset as documented only. TODO Sec. IX: state how the B_k offset is treated. Pulls of 2000 toys at the fitted state: widths 0.98-1.03, means within 0.03 except B+k 0.17 and B-k 0.15 (validation_2_pulls.json).
 
 \begin{figure}
@@ -612,40 +678,49 @@ The fitted factors are given in Table~\ref{tab:factors}. The numbers of events o
 
 \begin{figure*}
 \centering
+\includegraphics[width=0.85\textwidth]{figures/fit/observables_single_tau.pdf}
+\caption{\label{fig:fit-single}Distributions of the six components $\cos\theta^{+}_{i}$ and $\cos\theta^{-}_{i}$, summed over the 16 signal regions, in the data and in the fitted prediction. The lower panels show the ratio of the data to the fitted prediction, with its uncertainty.}
+\end{figure*}
+% TODO (owner): restyle for the journal. Source: summary_7_observables_single_tau.{pdf,json}, final_results/pruned_28_sources/plots-observed-calibsyst (observed fit, pruned 28 sources). The observables are filled without the sign of Sec. II for the tau+.
+
+\begin{figure*}
+\centering
 \includegraphics[width=0.85\textwidth]{figures/fit/observables_correlations.pdf}
 \caption{\label{fig:fit-observables}Distributions of the nine products $\cos\theta^{+}_{i}\cos\theta^{-}_{j}$, summed over the 16 signal regions, in the data and in the fitted prediction. The lower panels show the ratio of the data to the fitted prediction, with its uncertainty.}
 \end{figure*}
 % TODO (owner): restyle for the journal. Source: summary_7_observables_correlations.{pdf,json}, same folder. The observables are filled without the sign of Sec. II for the tau+.
 
 \begin{table*}
-\caption{\label{tab:factors}Fitted correction factors of the simulation, with their total uncertainties. The first three rows of the $\pi^{0}$ reconstruction are odds relative to a $\pi^{0}$ from two photons, and the fourth is relative to the $\tau$ leptons for which a massless-neutrino solution exists. The factors of the last block multiply those of the years for the $\tau$ leptons indicated.}
+\caption{\label{tab:factors}Fitted correction factors of the simulation, with their total uncertainties. A factor of one corresponds to the simulation. The factors of the classifier response are labeled by the true mode and the assigned mode. The first three factors of the $\pi^{0}$ reconstruction are odds relative to a $\pi^{0}$ from two photons, and the fourth is relative to the $\tau$ leptons for which a massless-neutrino solution exists. The factors of the last block multiply those of the years for the $\tau$ leptons indicated.}
 \begin{ruledtabular}
-\begin{tabular}{lcccc}
-\multicolumn{5}{l}{Normalization} \\
-\quad \tautau{} & \multicolumn{4}{l}{$0.996\pm0.005$} \\
-\quad Other lepton pairs & \multicolumn{4}{l}{$0.94\pm0.07$} \\
+\begin{tabular}{lccccc}
+Factor & All years & 1992 & 1993 & 1994 & 1995 \\
 \hline
-\multicolumn{5}{l}{Classifier response (true mode $\to$ assigned mode)} \\
-\quad $e\to e$ & \multicolumn{4}{l}{$0.94\pm0.04$} \\
-\quad $\mu\to\mu$ & \multicolumn{4}{l}{$0.96\pm0.04$} \\
-\quad $\pi\to\pi$ & \multicolumn{4}{l}{$1.04\pm0.06$} \\
-\quad $\rho\to\rho$ & \multicolumn{4}{l}{$0.90\pm0.04$} \\
-\quad $\rho\to\pi$ & \multicolumn{4}{l}{$0.86\pm0.15$} \\
-\quad $a_{1}\to\rho$ & \multicolumn{4}{l}{$1.19\pm0.11$} \\
-\quad $e\to\pi$ & \multicolumn{4}{l}{$1.17\pm0.42$} \\
-\quad $\mu\to\pi$ & \multicolumn{4}{l}{$0.77\pm0.15$} \\
+\multicolumn{6}{l}{Normalization} \\
+\quad \tautau{} & $0.996\pm0.005$ & & & & \\
+\quad Other lepton pairs & $0.94\pm0.07$ & & & & \\
 \hline
-$\pi^{0}$ reconstruction & 1992 & 1993 & 1994 & 1995 \\
-\quad Merged & $0.57\pm0.09$ & $1.07\pm0.15$ & $1.00\pm0.10$ & $1.19\pm0.15$ \\
-\quad Single photon & $0.98\pm0.07$ & $1.15\pm0.09$ & $1.12\pm0.06$ & $1.07\pm0.07$ \\
-\quad No $\pi^{0}$ & $0.92\pm0.08$ & $1.10\pm0.11$ & $1.07\pm0.08$ & $1.02\pm0.09$ \\
-\quad No massless-$\nu$ solution & $0.94\pm0.11$ & $1.08\pm0.14$ & $1.09\pm0.08$ & $1.11\pm0.12$ \\
+\multicolumn{6}{l}{Classifier response (true mode $\to$ assigned mode)} \\
+\quad $e\to e$ & $0.94\pm0.04$ & & & & \\
+\quad $\mu\to\mu$ & $0.96\pm0.04$ & & & & \\
+\quad $\pi\to\pi$ & $1.04\pm0.06$ & & & & \\
+\quad $\rho\to\rho$ & $0.90\pm0.04$ & & & & \\
+\quad $\rho\to\pi$ & $0.86\pm0.15$ & & & & \\
+\quad $a_{1}\to\rho$ & $1.19\pm0.11$ & & & & \\
+\quad $e\to\pi$ & $1.17\pm0.42$ & & & & \\
+\quad $\mu\to\pi$ & $0.77\pm0.15$ & & & & \\
 \hline
-\multicolumn{5}{l}{$\pi^{0}$ reconstruction, all years} \\
-\quad Single photon, not $\rho\nu$ & \multicolumn{4}{l}{$1.06\pm0.10$} \\
-\quad No $\pi^{0}$, not $\rho\nu$ & \multicolumn{4}{l}{$1.15\pm0.27$} \\
-\quad Merged, $E_{\pi^{0}}>\qty{8.67}{\GeV}$ & \multicolumn{4}{l}{$0.71\pm0.05$} \\
-\quad Single photon, $E_{\pi^{0}}>\qty{8.67}{\GeV}$ & \multicolumn{4}{l}{$0.99\pm0.02$} \\
+\multicolumn{6}{l}{$\pi^{0}$ reconstruction, by year} \\
+\quad Merged & & $0.57\pm0.09$ & $1.07\pm0.15$ & $1.00\pm0.10$ & $1.19\pm0.15$ \\
+\quad Single photon & & $0.98\pm0.07$ & $1.15\pm0.09$ & $1.12\pm0.06$ & $1.07\pm0.07$ \\
+\quad No $\pi^{0}$ & & $0.92\pm0.08$ & $1.10\pm0.11$ & $1.07\pm0.08$ & $1.02\pm0.09$ \\
+\quad No massless-$\nu$ solution & & $0.94\pm0.11$ & $1.08\pm0.14$ & $1.09\pm0.08$ & $1.11\pm0.12$ \\
+\hline
+\multicolumn{6}{l}{$\pi^{0}$ reconstruction, all years} \\
+\quad Single photon, not $\rho\nu$ & $1.06\pm0.10$ & & & & \\
+\quad No $\pi^{0}$, not $\rho\nu$ & $1.15\pm0.27$ & & & & \\
+\quad Merged, $E_{\pi^{0}}>\qty{8.67}{\GeV}$ & $0.71\pm0.05$ & & & & \\
+\quad Single photon, $E_{\pi^{0}}>\qty{8.67}{\GeV}$ & $0.99\pm0.02$ & & & & \\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
@@ -654,30 +729,33 @@ $\pi^{0}$ reconstruction & 1992 & 1993 & 1994 & 1995 \\
 \section{Systematic uncertainties}
 \label{sec:systematics}
 
-Each source of systematic uncertainty is a nuisance parameter $\theta$ of the fit of Sec.~\ref{sec:extraction}, with a Gaussian constraint of unit width. The values $\theta=\pm1$ correspond to the prediction with the source changed by its uncertainty, and the prediction is interpolated between them and extrapolated beyond them~\cite{histfactory}. There are 26 nuisance parameters, and two further sources are taken from the literature. The uncertainty of each coefficient is divided into the contributions of the data, of the simulated events, and of each nuisance parameter as described in Appendix~\ref{app:fit}. The statistical uncertainty is the contribution of the data, which includes the uncertainties of the 30 correction factors. The contributions are summarized in Table~\ref{tab:systematics}.
+The systematic uncertainties are evaluated in the fit of Sec.~\ref{sec:extraction}. The finite number of simulated events is part of the covariance of the bins. Each of the other sources evaluated in this analysis is a nuisance parameter $\theta$ of the fit, with a Gaussian constraint of unit width. The values $\theta=\pm1$ correspond to the prediction with the source changed by its uncertainty, and the prediction is interpolated between them and extrapolated beyond them~\cite{histfactory}. There are 26 nuisance parameters, and two further sources are taken from the literature. The contribution of each source to the uncertainty of a coefficient follows from the division of the covariance of the fitted parameters (Sec.~\ref{sec:fit-model}). The sources are described in Sec.~\ref{sec:syst-sources}, in the order in which they enter the analysis, and their contributions in Sec.~\ref{sec:syst-summary}.
 % fit-config-pruned.yaml systematics.settings: constraint gaussian, interpolation norm 4 / shape 4 (HistFactory code 4, as in TRExFitter); 26 nuisance parameters + 2 external terms (results.json nuisance_values, fixed_terms.external). Decomposition: modes.error_decomposition (Pinto et al.); "Stat. is the share of the data (the free factors in it, as they have no constraint)", spinfit/README.md.
 
-\paragraph*{Simulated events.} The finite number of simulated events enters the fit through the covariance $V_{\mathrm{sim}}$ of Eq.~(\ref{eq:estimating}). It is the largest systematic uncertainty of the coefficients other than \Bp{k} and \Bm{k}.
+\subsection{Sources}
+\label{sec:syst-sources}
 
-\paragraph*{Calibration.} Nine sources describe the calibration of Sec.~\ref{sec:calibration}: the scale, the sagitta, the resolution, and the tails of the resolution of the track momentum, the radiative tail of the electron momentum, the energy in the HPC associated with the tracks, the scale and the energy dependence of the photon energy, and the ionization in the TPC. For each of them the selection, the classification, and the reconstruction of the $\tau$ directions are repeated on the simulation with the constants of that source changed by their total uncertainties, and the change of the predicted distributions gives the prediction at $\theta=\pm1$. The energy in the HPC, the photon energy, and the ionization are changed in both directions. The momentum scale, the sagitta, and the resolution are changed in one direction, and the opposite variation is taken as its mirror. For the tails of the momentum resolution and the radiative tail of the electron momentum, an alternative parametrization is used in the same way. The classifier and the model of the $\tau$ directions are not trained again.
+\paragraph*{Simulated events.} The finite number of simulated events enters the fit through the covariance $V_{\mathrm{sim}}$ of Eq.~(\ref{eq:estimating}). Its contribution is 15\% of the statistical uncertainty for each of the 15 coefficients.
+
+\paragraph*{Calibration.} Nine sources describe the calibration of Sec.~\ref{sec:calibration}: the scale, the sagitta, the resolution, and the tails of the resolution of the track momentum, the radiative tail of the electron momentum, the energy in the HPC associated with the tracks, the scale and the energy dependence of the photon energy, and the ionization in the TPC. For each of them the selection, the classification, and the reconstruction of the $\tau$ directions are repeated on the simulation with the constants of that source changed by their total uncertainties, and the change of the predicted distributions gives the prediction at $\theta=\pm1$. The classifier and the model of the $\tau$ directions are not trained again. The energy in the HPC, the photon energy, and the ionization are changed in both directions. The momentum scale, the sagitta, and the resolution are changed in one direction, and the opposite variation is taken as its mirror. For the tails of the momentum resolution and the radiative tail of the electron momentum, an alternative parametrization is used in the same way.
 % Sources of kind sample (spinfit/templates.py): momentum_scale, sagitta, momentum_resolution, momentum_tails, electron_tail (one-sided, mirrored), hpc_ele, dedx, photon_tilt (two-sided), hpc_photon (as run). Productions syst-<v>_{skim,predictions}_20261207 and syst-dedx_{up,down}_20261206 (docs/STATUS.md); constants Chen-Hua 4ba8b62; frozen models cls G ep17, nu A2 ep119.
 
 \paragraph*{Lepton identification.} The efficiencies of the electron and of the muon identification in the simulation are corrected with the factors of Sec.~\ref{sec:calibration}. The corrections are changed by their uncertainties, with one nuisance parameter for the electrons and one for the muons.
 % Sources el_id, mu_id (kind weights: id_weight_<group>_up / _down, two-sided).
 
-\paragraph*{Momentum dependence of the classification.} The correction factors of Sec.~\ref{sec:fit-factors} do not depend on the momentum of the particles. For each of the four assigned decay modes, a nuisance parameter changes the weight of the simulated $\tau$ leptons linearly in $x=p/E_{\mathrm{beam}}$, where $p$ is the momentum of the leading track, by $1+r\theta\,(x-\langle x\rangle)$. The values of $r$ are 0.26 for $e\nu\bar{\nu}$, 0.28 for $\mu\nu\bar{\nu}$, 0.08 for $\pi\nu$, and 0.07 for $\rho\nu$. They are the slopes of the ratio of the data to the fitted simulation for the events outside the signal angular range, with their uncertainties added in quadrature. These sources give the largest systematic uncertainty of \Bp{k} and \Bm{k}, for which the distributions of $\cos\theta^{\pm}_{k}$ are correlated with the momentum.
-% Sources id_slope_{e,mu,pi,rho} (kind slope, nuisance.py; relative 0.257, 0.276, 0.084, 0.074). Size: post-fit data/MC slope in the angular control region of the control fit (+) its error, years pooled (systematics_table_pruned_28.md rows 1-4: pi -0.057 +- 0.062, mu -0.270 +- 0.060, rho -0.048 +- 0.057, e -0.248 +- 0.066; debug-toys/slope_size.json; owner decisions 2026-11-24 and 2026-12-07).
-
 \paragraph*{Response of the classifier.} Of the 14 factors of the classifier response that are fixed to one (Sec.~\ref{sec:fit-factors}), six are changed by a factor of 1.5 in both directions: those of the assignments $\pi\to\rho$, $\pi\to e$, $\pi\to\mu$, $\rho\to e$, $\mu\to\rho$, and $K\to\rho$, where $K$ denotes the one-prong decays with a kaon. The same variation is applied to the ratio of the factor of $K\to\pi$ to the factor of the correct assignment of $\pi\nu$. The fitted factors of the classifier response in Table~\ref{tab:factors} are between 0.77 and 1.19, inside this range. The factors of the assignments between $e\nu\bar{\nu}$ and $\mu\nu\bar{\nu}$ and of the other one-prong decays assigned to a leptonic mode are kept at one.
 % Sources mig_pi_to_rho, mig_kaon_to_rho, mig_kaon_to_pi, mig_pi_to_mu, mig_pi_to_e, mig_rho_to_e, mig_mu_to_rho (kind factor, up 1.5, down 0.6667).
 
-\paragraph*{Background.} The $\mu^{+}\mu^{-}$, Bhabha, and $\gamma\gamma\to\ell^{+}\ell^{-}$ events have a common normalization factor. The contributions of the Bhabha and of the $\gamma\gamma\to\ell^{+}\ell^{-}$ events relative to it are changed by 50\%, with one nuisance parameter each.
+\paragraph*{Momentum dependence of the classification.} The correction factors of Sec.~\ref{sec:fit-factors} do not depend on the momentum of the particles. For each of the four assigned modes, a nuisance parameter changes the weight of the simulated $\tau$ leptons linearly in $\xi=p/E_{\mathrm{beam}}$, where $p$ is the momentum of the leading track, by $1+\beta\theta\,(\xi-\langle\xi\rangle)$. The values of $\beta$ are 0.26 for $e\nu\bar{\nu}$, 0.28 for $\mu\nu\bar{\nu}$, 0.08 for $\pi\nu$, and 0.07 for $\rho\nu$. They are the slopes of the ratio of the data to the fitted simulation for the events outside the signal angular range, with their uncertainties added in quadrature. Their effect is largest for \Bp{k} and \Bm{k}, for which the distributions of $\cos\theta^{\pm}_{k}$ are correlated with the momentum.
+% Sources id_slope_{e,mu,pi,rho} (kind slope, nuisance.py; relative 0.257, 0.276, 0.084, 0.074). Size: post-fit data/MC slope in the angular control region of the control fit (+) its error, years pooled (systematics_table_pruned_28.md rows 1-4: pi -0.057 +- 0.062, mu -0.270 +- 0.060, rho -0.048 +- 0.057, e -0.248 +- 0.066; debug-toys/slope_size.json; owner decisions 2026-11-24 and 2026-12-07).
+
+\paragraph*{Background.} The $\mu^{+}\mu^{-}$, Bhabha, and $\gamma\gamma\to\ell^{+}\ell^{-}$ events have a common normalization factor (Sec.~\ref{sec:fit-factors}). The contributions of the Bhabha and of the $\gamma\gamma\to\ell^{+}\ell^{-}$ events relative to it are changed by 50\%, with one nuisance parameter each.
 % Sources ll_composition_bhabha, ll_composition_yyll (kind process, relative 0.5; owner 2026-12-07).
 
 \paragraph*{Branching fractions.} The branching fraction of $\tau\to\pi\pi^{0}\nu$ is changed by its uncertainty of 0.35\%~\cite{pdg}.
 % Source br_rho (true_yield rho, relative 0.0035; 0.2549 +- 0.0009).
 
-\paragraph*{Modeling of the other decays.} The $\tau$ leptons that decay to $\pi2\pi^{0}\nu$ and to the other one-prong modes without a kaon are a background in the $\pi\nu$ and $\rho\nu$ classes, and their polarimeter vectors in Eq.~(\ref{eq:spin-weight}) depend on the model of the decay in the generator. The polarimeter vectors of these decays are scaled by $\pm7\%$. This corresponds to the largest uncertainty assigned to the modeling of the $a_{1}$ decays in the measurements of the $\tau$ polarization at LEP, 0.010 on the polarization measured in the $\tau\to a_{1}\nu$ channel~\cite{l3_pol}, relative to the polarization; the other experiments assigned 1\% to 5\%~\cite{delphi_pol,aleph_pol,opal_pol}. It is the largest systematic uncertainty of \witness{}, \steering{}, and \Bellx{\max}, and the second largest, after the simulated events, of \Cij{nn}, \Cij{rr}, and \Cij{kk}.
+\paragraph*{Modeling of the other decays.} The $\tau$ leptons that decay to $\pi2\pi^{0}\nu$ and to the other one-prong modes without a kaon are a background in the $\pi\nu$ and $\rho\nu$ classes, and their polarimeter vectors in Eq.~(\ref{eq:spin-weight}) depend on the model of the decay in the generator. The polarimeter vectors of these decays are scaled by $\pm7\%$. This corresponds to the largest uncertainty assigned to the modeling of the $a_{1}$ decays in the measurements of the $\tau$ polarization at LEP, 0.010 on the polarization measured in the $\tau\to a_{1}\nu$ channel~\cite{l3_pol}, relative to the polarization; the other experiments assigned 1\% to 5\%~\cite{delphi_pol,aleph_pol,opal_pol}.
 % Source a1_modelling (kind analyser, relative 0.07). systematics_table_pruned_28.md row 6: DELPHI EPJC 14 (2000) 585 Sec. 6.5 (~1%), OPAL EPJC 21 (2001) 1 Table 7 (~3.5%), ALEPH EPJC 20 (2001) 401 Table 2 (~5%), L3 PLB 429 (1998) 387 Sec. 4 (~7%).
 
 \paragraph*{Radiative corrections.} The uncertainty from initial-state radiation on the transverse spin correlations was evaluated in Ref.~\cite{aleph_transverse} as 0.002 for \CTT{} and 0.001 for \CTN{}. We assign these values to \Cij{nn} and \Cij{rr}, with opposite signs, and to \Cij{nr} and \Cij{rn}. The uncertainty from radiation in the $\tau$ decays on the polarization was evaluated in Refs.~\cite{delphi_pol,opal_pol,l3_pol}, with values up to 0.002. We assign the largest, 0.002~\cite{l3_pol}, to \Bp{k} and \Bm{k}, fully correlated. These two sources are added to the covariance of the coefficients and have no nuisance parameter.
@@ -686,11 +764,18 @@ Each source of systematic uncertainty is a nuisance parameter $\theta$ of the fi
 \paragraph*{Other sources.} The branching fractions of $\tau\to e\nu\bar{\nu}$, $\tau\to\mu\nu\bar{\nu}$, and $\tau\to\pi\nu$, the normalization of the hadronic background, and the factors of the assignments $\rho\to\mu$ and $e\to\rho$ were also varied. Each of them changes every coefficient by less than 3\% of its statistical uncertainty, and they are not included in the fit.
 % final_results/pruning/pruning_table.md (largest effect per quantity: 0.026 sigma_stat observed; rule: all of pre-fit impact, post-fit impact and share below 0.02 sigma_stat; closure 28 vs 34 sources: centrals <= 0.008 sigma_stat).
 
-The fitted values of the nuisance parameters are within 0.73 of zero. The fit reduces the uncertainties of eight nuisance parameters to less than half of their initial values, most strongly those of the momentum dependence for the leptonic decays, to 0.17 and 0.23. The total systematic uncertainty is between 15\% and 23\% of the statistical uncertainty for the coefficients other than \Bp{k} and \Bm{k}, and 53\% for these two. For \witness{}, \steering{}, and \Bellx{\max} it is 27\%, 28\%, and 25\% of the statistical uncertainty. The systematic uncertainties of \Bp{k} and \Bm{k} have a correlation of 0.93, those of \Cij{nn}, \Cij{rr}, and \Cij{kk} have correlations of magnitude 0.4, and all others are below 0.3.
+\subsection{Size of the uncertainties}
+\label{sec:syst-summary}
+
+The fitted values of the nuisance parameters are within 0.73 of zero. The fit reduces the uncertainties of eight nuisance parameters to less than half of their initial values, most strongly those of the momentum dependence for the leptonic decays, to 0.17 and 0.23.
+
+The contributions of the sources are summarized in Table~\ref{tab:systematics} and are given for each coefficient in Appendix~\ref{app:uncertainties}. The finite number of simulated events is the largest systematic uncertainty of the coefficients other than \Bp{k} and \Bm{k}. For \Bp{k} and \Bm{k} the largest systematic uncertainty is the momentum dependence of the classification. The modeling of the other decays is the largest systematic uncertainty of \witness{}, \steering{}, and \Bellx{\max}, and the second largest, after the simulated events, of \Cij{nn}, \Cij{rr}, and \Cij{kk}.
+
+The total systematic uncertainty is between 15\% and 23\% of the statistical uncertainty for the coefficients other than \Bp{k} and \Bm{k}, and 53\% for these two. For \witness{}, \steering{}, and \Bellx{\max} it is 27\%, 28\%, and 25\% of the statistical uncertainty. The systematic uncertainties of \Bp{k} and \Bm{k} have a correlation of 0.93, those of \Cij{nn}, \Cij{rr}, and \Cij{kk} have correlations of magnitude 0.4, and all others are below 0.3.
 % results.json nuisance_values: largest |theta| 0.725 (el_id); nuisance_errors below 0.5: id_slope_mu 0.17, id_slope_e 0.23, hpc_photon 0.30, ll_composition_bhabha 0.35, el_id 0.36, photon_tilt 0.40, dedx 0.44, momentum_resolution 0.44. Reviewer 2027-01-01: a1 versus simulated events: C_nn 0.0048 / 0.0077, C_rr 0.0056 / 0.0083, C_kk 0.0079 / 0.0081. LEP a1 modelling: L3 0.010 on P_tau (a1 channel, P_tau 0.148), ALEPH Table 2 0.70% on A_tau, OPAL Table 7 0.5%, DELPHI Sec. 6.5 0.0015. Decay radiation: L3 0.002 (pi nu), DELPHI 0.001, OPAL 0.1% (a1 channel). Owner 2027-01-01: the B_k pull offset of Sec. VIII is a fluctuation; no systematic. Not varied: a1 and kaon branching fractions, e<->mu, a1->e/mu, K->e/mu elements, beam energy, tau mass. systematics.json systematic.over_statistical (observed): B 0.15-0.16 (n, r), 0.53 (k); C 0.15-0.23; W 0.0257/0.0950, steering 0.0151/0.0546, chsh 0.0280/0.1099.
 
 \begin{table*}
-\caption{\label{tab:systematics}Uncertainties of the measured coefficients and of \witness{}, \steering{}, and \Bellx{\max}. For the coefficients the largest value of each group is given, so that the rows do not add up to the total in quadrature. The uncertainties of \steering{} and \Bellx{\max} are propagated linearly at the measured coefficients.}
+\caption{\label{tab:systematics}Uncertainties of the measured coefficients and of \witness{}, \steering{}, and \Bellx{\max}. The rows are the sources of Sec.~\ref{sec:syst-sources}. For the coefficients the largest value of each group is given, so that the rows do not add up to the total in quadrature. The uncertainties of \steering{} and \Bellx{\max} are propagated linearly at the measured coefficients.}
 \begin{ruledtabular}
 \begin{tabular}{lcccccc}
 Source & $B^{\pm}_{n}$, $B^{\pm}_{r}$ & $B^{\pm}_{k}$ & \Cij{ij} & \witness{} & \steering{} & \Bellx{\max} \\
@@ -698,8 +783,8 @@ Source & $B^{\pm}_{n}$, $B^{\pm}_{r}$ & $B^{\pm}_{k}$ & \Cij{ij} & \witness{} & 
 Simulated events & 0.003 & 0.003 & 0.009 & 0.014 & 0.008 & 0.017 \\
 Calibration & $<0.001$ & 0.003 & 0.003 & 0.007 & 0.004 & 0.007 \\
 Lepton identification & $<0.001$ & $<0.001$ & 0.001 & 0.003 & 0.002 & 0.003 \\
-Momentum dependence of the classification & $<0.001$ & 0.010 & 0.003 & 0.003 & 0.002 & 0.004 \\
 Response of the classifier & 0.001 & 0.003 & 0.003 & 0.006 & 0.004 & 0.006 \\
+Momentum dependence of the classification & $<0.001$ & 0.010 & 0.003 & 0.003 & 0.002 & 0.004 \\
 Background & $<0.001$ & $<0.001$ & 0.001 & 0.001 & 0.001 & 0.001 \\
 Branching fractions & $<0.001$ & $<0.001$ & 0.001 & 0.001 & 0.001 & 0.002 \\
 Modeling of the other decays & $<0.001$ & 0.001 & 0.008 & 0.018 & 0.011 & 0.020 \\
@@ -731,47 +816,80 @@ We thank the DELPHI Collaboration for making its data and software publicly avai
 \section{Statistical model of the fit}
 \label{app:fit}
 
-This appendix gives the expressions used in Sec.~\ref{sec:fit-model}. The index $e$ runs over the simulated events and $j$ over the bins.
+This appendix gives the expressions of the fit of Sec.~\ref{sec:fit-model}, in the order in which they are used in Sec.~\ref{sec:extraction}: the prediction, the covariance of the bins, the estimating equation and its correction for the finite number of simulated events, the covariance of the fitted parameters, the goodness-of-fit statistic, and the pseudo-experiments. The index $e$ runs over the simulated events and $b$ over the bins.
 
-\paragraph*{Prediction.} With $v_{e}=w_{e}g_{e}(\mu)$ and $R_{j}(c,\mu)=\sum_{e}v_{e}\,a_{e}(c)\,s_{ej}$, the prediction for a bin $j$ of an observable in a signal region is
+\paragraph*{Prediction.} With $v_{e}=w_{e}\omega_{e}(\mu)$, Eq.~(\ref{eq:prediction}) is $R_{b}(c,\mu)=\sum_{e}v_{e}\,a_{e}(c)\,s_{eb}$, and the prediction for a bin $b$ of an observable in a signal region is
 \begin{equation}
-N_{j}=R_{j}(c,\mu)\,\frac{T(c^{\mathrm{ref}},\mu)}{T(c,\mu)} ,
+N_{b}=R_{b}(c,\mu)\,\frac{R^{\mathrm{tot}}(c^{\mathrm{ref}},\mu)}{R^{\mathrm{tot}}(c,\mu)} ,
 \end{equation}
-where $T$ is the sum of $R_{j}$ over the bins of one observable of the region. It is a ratio of two linear functions of the coefficients. For a bin of a control region $N_{j}=R_{j}(c^{\mathrm{ref}},\mu)$.
+where $R^{\mathrm{tot}}$ is the sum of $R_{b}$ over the bins of one observable of the region. It is a ratio of two linear functions of the coefficients. For a bin of a control region $N_{b}=R_{b}(c^{\mathrm{ref}},\mu)$.
 
-\paragraph*{Covariance.} All entries of an event change together. With $t_{e}$ the vector of the contents $v_{e}s_{ej}$ of event $e$ in the bins, and $n_{e}$ the number of data events that it represents,
+\paragraph*{Covariance.} All entries of an event change together. With $t_{e}$ the vector of the contents $v_{e}s_{eb}$ of event $e$ in the bins, and $n_{e}$ the number of data events that it represents, the two terms of $V$ in Eq.~(\ref{eq:estimating}) are
 \begin{equation}
 V_{\mathrm{data}}=\sum_{e}\frac{t_{e}t_{e}^{T}}{n_{e}} , \qquad V_{\mathrm{sim}}=\sum_{e}t_{e}t_{e}^{T} .
 \end{equation}
-For events that fill a single bin these are the Poisson variances $\sum_{e}v_{e}$ and $\sum_{e}v_{e}^{2}$. The matrix $V$ is evaluated for the coefficients $c^{\mathrm{ref}}$ and the current factors, and $W=V^{-1}$.
+For events that fill a single bin these are the Poisson variances $\sum_{e}v_{e}$ and $\sum_{e}v_{e}^{2}$. The matrix $V$ is evaluated for the coefficients $c^{\mathrm{ref}}$ and the current factors, and $\Omega=V^{-1}$.
 
-\paragraph*{Estimating equation.} With $J=\partial N/\partial p$ and $\delta=c-c^{\mathrm{ref}}$, the fitted parameters solve
+\paragraph*{Estimating equation.} With $J=\partial N/\partial\alpha$ and $\delta=c-c^{\mathrm{ref}}$, the fitted parameters solve
 \begin{equation}
-G(p)=J^{T}W\,(n-N)+\psi+(\Psi-\Phi)\,\delta=0 ,
+G(\alpha)=J^{T}\Omega \,(n-N)+\psi+(\Psi-\Phi)\,\delta=0 ,
 \label{eq:app-estimating}
 \end{equation}
-so that $\Delta=\psi+(\Psi-\Phi)\,\delta$ in Eq.~(\ref{eq:estimating}). Each nuisance parameter adds $-(\theta-\theta_{0})$ from its constraint, with $\theta_{0}=0$ in the fit to the data. The equation is solved with the steps $p\to p+D^{-1}G$, with
+so that $\Delta=\psi+(\Psi-\Phi)\,\delta$ in Eq.~(\ref{eq:estimating}). Each nuisance parameter adds $-(\theta-\theta_{0})$ from its constraint, with $\theta_{0}=0$ in the fit to the data. The equation is solved with the steps $\alpha\to\alpha+A^{-1}G$, with
 \begin{equation}
-D=F-\Psi+\Phi , \qquad F=J^{T}WJ ,
+A=F-\Psi+\Phi , \qquad F=J^{T}\Omega J ,
 \end{equation}
-and the constraint of a nuisance parameter adds one to its diagonal element of $F$ and of $D$. Without the terms $\psi$, $\Psi$, and $\Phi$ this is the generalized least-squares estimate with a covariance matrix that depends on the parameters~\cite{wedderburn,mccullagh}.
+and the constraint of a nuisance parameter adds one to its diagonal element of $F$ and of $A$. Without the terms $\psi$, $\Psi$, and $\Phi$ this is the generalized least-squares estimate with a covariance matrix that depends on the parameters~\cite{wedderburn,mccullagh}.
 
-\paragraph*{Finite number of simulated events.} The derivatives of $N$ with respect to the coefficients are sums over the same simulated events as $N$, and their statistical fluctuations bias the fitted coefficients towards $c^{\mathrm{ref}}$. For a \tautau{} event in a signal region, let $d_{e}$ be its contribution to the normalized prediction, and $y_{e}$ the derivative of $\ln a_{e}$ with respect to the coefficients at $c^{\mathrm{ref}}$ minus its mean over the events of the region, weighted with their contents. The correction is
+\paragraph*{Finite number of simulated events.} The terms $\psi$, $\Psi$, and $\Phi$ are the correction $\Delta$ of Sec.~\ref{sec:fit-model}. The derivatives of $N$ with respect to the coefficients are sums over the same simulated events as $N$, and their statistical fluctuations bias the fitted coefficients towards $c^{\mathrm{ref}}$. For a \tautau{} event in a signal region, let $d_{e}$ be its contribution to the normalized prediction, and $y_{e}$ the derivative of $\ln a_{e}$ with respect to the coefficients at $c^{\mathrm{ref}}$ minus its mean over the events of the region, weighted with their contents. The correction is
 \begin{equation}
-\Psi=\sum_{e}(d_{e}^{T}Wd_{e})\,y_{e}y_{e}^{T} , \qquad \psi=\sum_{e}(d_{e}^{T}Wt_{e})\,y_{e} .
+\Psi=\sum_{e}(d_{e}^{T}\Omega d_{e})\,y_{e}y_{e}^{T} , \qquad \psi=\sum_{e}(d_{e}^{T}\Omega t_{e})\,y_{e} .
 \end{equation}
-The matrix $W$ is calculated with the same events, which gives a second term,
+The matrix $\Omega$ is calculated with the same events, which gives a second term,
 \begin{equation}
-\Phi=\sum_{e}\lambda_{e}\,(J^{T}Wt_{e}-q_{e}y_{e})\,y_{e}^{T} , \qquad \lambda_{e}=\frac{k_{e}q_{e}}{1-k_{e}\ell_{e}} ,
+\Phi=\sum_{e}\lambda_{e}\,(J^{T}\Omega t_{e}-u_{e}y_{e})\,y_{e}^{T} , \qquad \lambda_{e}=\frac{\kappa_{e}u_{e}}{1-\kappa_{e}\eta_{e}} ,
 \end{equation}
-with $q_{e}=d_{e}^{T}Wt_{e}$, $\ell_{e}=t_{e}^{T}Wt_{e}$, and $k_{e}=1+1/n_{e}$. The eigenvalues of $F^{-1}\Psi$ are the fractions of the information that the correction removes, and the largest is 0.015.
+with $u_{e}=d_{e}^{T}\Omega t_{e}$, $\eta_{e}=t_{e}^{T}\Omega t_{e}$, and $\kappa_{e}=1+1/n_{e}$. The eigenvalues of $F^{-1}\Psi$ are the fractions of the information that the correction removes, and the largest is 0.015.
 
-\paragraph*{Uncertainties.} $D$ is the response of Eq.~(\ref{eq:app-estimating}) to a change of the true parameters, and the covariance of the fitted parameters is $D^{-1}FD^{-T}$. Since $F$ is the sum of the terms of the data, of the simulated events, and of the constraint of each nuisance parameter, the covariance is divided into the corresponding parts without further fits~\cite{pinto_decomposition}.
+\paragraph*{Uncertainties.} $A$ is the response of Eq.~(\ref{eq:app-estimating}) to a change of the true parameters, and the covariance of the fitted parameters is $A^{-1}FA^{-T}$. Since $F$ is the sum of the terms of the data, of the simulated events, and of the constraint of each nuisance parameter, the covariance is divided into the corresponding parts without further fits~\cite{pinto_decomposition}. The part of the data is the statistical uncertainty, and the other parts are the systematic uncertainties of Sec.~\ref{sec:systematics}.
 
-\paragraph*{Goodness of fit.} The statistic is the sum of $(n-N)^{T}V^{-1}(n-N)$ for the bins of the signal regions, with $V$ restricted to these bins, of the Poisson deviance $2\sum_{j}[N_{j}-n_{j}+n_{j}\ln(n_{j}/N_{j})]$~\cite{baker_cousins} for the bins of the control regions, and of $\theta^{2}$ for the nuisance parameters. The number of degrees of freedom is the number of bins minus the numbers of coefficients and of factors.
+\paragraph*{Goodness of fit.} The statistic is the sum of $(n-N)^{T}V^{-1}(n-N)$ for the bins of the signal regions, with $V$ restricted to these bins, of the Poisson deviance $2\sum_{b}[N_{b}-n_{b}+n_{b}\ln(n_{b}/N_{b})]$~\cite{baker_cousins} for the bins of the control regions, and of $\theta^{2}$ for the nuisance parameters. The number of degrees of freedom is the number of bins minus the numbers of coefficients and of factors.
 
-\paragraph*{Pseudo-experiments.} In a pseudo-experiment each simulated event enters the data a number of times drawn from a Poisson distribution with mean $n_{e}$, with all its entries, and enters the simulation a number of times drawn from a Poisson distribution with mean one~\cite{efron}. The constraint of each nuisance parameter is centered on a value drawn from a Gaussian distribution of unit width around the fitted one. The event weights of Eq.~(\ref{eq:spin-weight}) require a positive density matrix, and the pseudo-experiments are generated with the fitted coefficients multiplied by 0.83, the largest common factor for which the matrix is positive. The goodness-of-fit statistic and the pulls are evaluated after one step from the fitted point, and the pseudo-experiments with shifted coefficients are fitted in full.
+\paragraph*{Pseudo-experiments.} The pseudo-experiments of Sec.~\ref{sec:fit-validation} are drawn from the simulated events. In a pseudo-experiment each simulated event enters the data a number of times drawn from a Poisson distribution with mean $n_{e}$, with all its entries, and enters the simulation a number of times drawn from a Poisson distribution with mean one~\cite{efron}. The constraint of each nuisance parameter is centered on a value drawn from a Gaussian distribution of unit width around the fitted one. The event weights of Eq.~(\ref{eq:spin-weight}) require a positive density matrix, and the pseudo-experiments are generated with the fitted coefficients multiplied by 0.83, the largest common factor for which the matrix is positive. The goodness-of-fit statistic and the pulls are evaluated after one step from the fitted point, and the pseudo-experiments with shifted coefficients are fitted in full.
 % toys.py (reference and goodness-of-fit toys at the depolarised fitted state, factor 0.829, spin.depolarised; one Gauss-Newton step; injection toys: full fit); model.py MAX_LEVERAGE limits k_e l_e to 0.5; DENSITY_FLOOR 0.02 limits f_e(c_ref) from below; Phi acts on the coefficient columns only. Owner to confirm the wording of the 0.83 factor.
+
+\section{Uncertainties of the coefficients}
+\label{app:uncertainties}
+
+Table~\ref{tab:systematics} gives, for each source of Sec.~\ref{sec:syst-sources}, the largest contribution within a group of coefficients. Table~\ref{tab:systematics-full} gives the contributions of the sources to the uncertainty of each of the 15 coefficients.
+
+\begin{table*}
+\caption{\label{tab:systematics-full}Uncertainties of the 15 coefficients, in units of $10^{-3}$: contributions of the sources of Sec.~\ref{sec:systematics}, total systematic uncertainty, statistical uncertainty, and total uncertainty. The columns of the sources are in the order of the rows of Table~\ref{tab:systematics}.}
+\begin{ruledtabular}
+\begin{tabular}{lcccccccccccc}
+Coefficient & Sim. & Calib. & Lepton ID & Class. & Mom. dep. & Bkg. & Br. fr. & Decays & Rad. & Syst. & Stat. & Total \\
+\hline
+\Bp{n} & 2.9 & 0.3 & $<0.1$ & 0.9 & 0.4 & $<0.1$ & 0.1 & $<0.1$ &  & 3.1 & 19.2 & 19.5 \\
+\Bp{r} & 3.0 & 0.2 & $<0.1$ & 0.2 & 0.1 & $<0.1$ & $<0.1$ & 0.1 &  & 3.0 & 19.8 & 20.1 \\
+\Bp{k} & 3.4 & 3.0 & 0.2 & 2.8 & 10.0 & 0.2 & $<0.1$ & 0.6 & 2.0 & 11.5 & 21.9 & 24.8 \\
+\Bm{n} & 2.9 & 0.3 & 0.1 & 1.0 & 0.5 & $<0.1$ & 0.1 & 0.1 &  & 3.1 & 19.2 & 19.4 \\
+\Bm{r} & 3.0 & 0.2 & $<0.1$ & 0.2 & $<0.1$ & $<0.1$ & $<0.1$ & $<0.1$ &  & 3.0 & 19.8 & 20.0 \\
+\Bm{k} & 3.4 & 2.9 & 0.2 & 2.9 & 10.1 & 0.2 & $<0.1$ & 0.4 & 2.0 & 11.6 & 22.0 & 24.9 \\
+\hline
+\Cij{nn} & 7.7 & 2.0 & 0.8 & 2.3 & 0.4 & 0.1 & 0.6 & 4.8 & 2.0 & 9.8 & 52.0 & 53.0 \\
+\Cij{nr} & 8.7 & 0.5 & 0.2 & 0.7 & 0.2 & $<0.1$ & $<0.1$ & 0.5 & 1.0 & 8.8 & 58.5 & 59.1 \\
+\Cij{nk} & 8.5 & 0.7 & 0.2 & 0.4 & 0.4 & 0.3 & $<0.1$ & 0.4 &  & 8.5 & 56.3 & 57.0 \\
+\Cij{rn} & 8.8 & 0.8 & 0.2 & 0.6 & 0.3 & $<0.1$ & $<0.1$ & 0.7 & 1.0 & 8.9 & 58.4 & 59.1 \\
+\Cij{rr} & 8.3 & 2.6 & 0.7 & 2.7 & 0.7 & 0.4 & 0.1 & 5.6 & 2.0 & 11.0 & 55.2 & 56.3 \\
+\Cij{rk} & 8.7 & 0.6 & 0.2 & 0.4 & 0.2 & 0.1 & $<0.1$ & 0.8 &  & 8.8 & 57.6 & 58.2 \\
+\Cij{kn} & 8.4 & 1.1 & 0.2 & 1.0 & 0.2 & 0.1 & 0.2 & 1.1 &  & 8.6 & 56.4 & 57.1 \\
+\Cij{kr} & 8.6 & 0.6 & 0.1 & 0.5 & 0.3 & 0.1 & 0.1 & 0.1 &  & 8.7 & 57.4 & 58.1 \\
+\Cij{kk} & 8.1 & 2.7 & 1.4 & 2.4 & 2.6 & 0.6 & 0.7 & 7.9 &  & 12.3 & 53.8 & 55.1 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+% Simulated events over statistical: 0.148-0.154 for the 15 coefficients (systematics.json groups.mc_stat / statistical.errors); Sec. IV quotes 0.15 with a pointer here.
+% Table tab:systematics-full: fit-observed-calibsyst/systematics.json (observed fit, pruned 28 sources): sqrt(diag) of groups[*].covariance, systematic.errors, statistical.errors, total.errors; the groups add up in quadrature to the total systematic.
 
 \bibliographystyle{apsrev4-2}
 \bibliography{references}

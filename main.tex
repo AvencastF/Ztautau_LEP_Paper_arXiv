@@ -301,7 +301,47 @@ Each simulated sample is divided into two statistically independent halves. One 
 % TODO: replace the delphi-edm4hep citation by the release of the version used here (commit e598c38) once it is published.
 The data and the simulated samples are converted from the long DSTs to EDM4hep~\cite{edm4hep} with the program delphi-edm4hep~\cite{delphi_edm4hep}, which was introduced in Refs.~\cite{bflux_measurement,bflux_afb}. The DSTs are read with DELPHI's analysis software, and the \DELANA{} reconstruction is not repeated.
 
-\section{Event selection and calibration}
+\section{Particle reconstruction and calibration}
+\label{sec:objects}
+
+The measurement and the calibration start from the same list of reconstructed particles, which is defined in this section. The event selection of Sec.~\ref{sec:selection} applies no requirement on the identity of a particle, and the particles of the list are passed to the models of Sec.~\ref{sec:reconstruction}, which also receive the electron and muon identification of DELPHI and the ionization measured in the TPC for each track. A cut-based identification of electrons, muons, and hadrons is used to define the control samples of the calibration, and the lepton identification efficiencies measured there are applied to the simulation as event weights (Sec.~\ref{sec:calibration}).
+% Source for Secs. V A and V B: tau_analysis origin/main edda787 (revision of the nominal skim, nominal_skim_20261207/provenance/run.json), configuration repro20261129-r8; analysis/physics.py (objects, drop_unknown, hemispheres, reduce_objects), analysis/photon_quality.py (working point delphi_98160, photon_indices), analysis/events.py (weight = ... * id_weight). Independent review of 2027-01-01.
+% TODO (owner / calibration team): the in-repository configs/calibration_control/common.yaml is based on r6 (neutral rule photon_or_cone); the README states that the nominal constants were derived on r7 (photon_cone) in the calibration repository (commit 5e2b202). "The same list" was not verified in that repository.
+
+\subsection{Charged particles and hemispheres}
+\label{sec:objects-charged}
+
+The particles are those reconstructed by DELPHI and stored on the long DSTs. They are read with SKELANA, the analysis package of the DELPHI software~\cite{delphi_software}, and we use the particles accepted by its default selection. A track is accepted if its momentum is larger than \SI{0.1}{\GeV}, if its relative momentum uncertainty is smaller than one, and if its impact parameters with respect to the interaction region are smaller than \SI{4}{cm} in the plane transverse to the beam and \SI{4}{cm}$/\sin\theta$ along the beam. A shower in the HPC that is not associated with a track is accepted if its energy is larger than \SI{0.3}{\GeV}. A charged particle is an accepted particle with one associated track, a charge of $\pm1$, and a measured momentum. A neutral particle is an accepted particle with no associated track and no charge.
+% Converter delphi-edm4hep src/PhdstHarness.cpp: IFLSTR = 11 (flag, do not remove), IFLCUT = 3; SKELANA defaults of table 3 (skelana.car, "April 99 tuning for 98 data"): TRKMOM 0.1, TRKRPH 4, TRKZET 4 (applied as TRKZET/sin(theta)), TRKERR 1, TRKLEN 0, EHPC 0.3, EFEMC 0.4, ESTIC 0.3. SKELANA also turns rejected tracks with calorimeter energy into neutral particles. analysis_base.yaml: accepted_flags [0].
+
+The impact parameters used in the analysis are those of the track at its point of closest approach to the origin of the DELPHI coordinate system, recalculated with respect to the position of the beam spot. For the data, this position is taken from the DELPHI database, in which it is stored for each run and file. Events without a valid beam spot are not used.
+% physics.objects (origin: beamspot); converter: IFLBSP = 2 (VDBSPT database, Event.cpp l.167). TODO: the treatment of the simulation (converter comment: generated interaction point with a Gaussian smearing) is not verified in the DELPHI code and is not stated here.
+
+The thrust axis of the event is calculated from the charged particles, and the plane perpendicular to it divides the event into two hemispheres. The charged particle with the highest momentum in a hemisphere is called the leading track of that hemisphere. Particles for which the selection gives no result, particles with a track but without a charge of $\pm1$, and accepted particles with an invalid momentum or energy are removed from the list. If such a particle has a track and would be one of the two leading tracks, the event is not used.
+% objects.unknown_particles: leading_tracks (physics.drop_unknown).
+
+\subsection{Photons and neutral particles}
+\label{sec:objects-neutral}
+
+The photons are defined with the photon identification of the DELPHI reconstruction, which is stored for each neutral particle. We accept the categories selected in the DELPHI study of photon and $\pi^{0}$ identification in $\tau$ decays~\cite{delphi_photon_note}, which used the long DSTs of the same years. They are of three kinds: showers in the HPC that are not associated with a track and have an electromagnetic profile, photons converted in the material of the detector and reconstructed from their tracks or from track elements in the OD, and single showers identified as the two merged photons of a $\pi^{0}$. A candidate of another category is also accepted if its energy is larger than \SI{6}{\GeV}, unless it is linked to an electron that radiated in front of the TPC, and so is a candidate to which the DELPHI reconstruction assigns a $\pi^{0}$. The energy of a photon, after the corrections of Sec.~\ref{sec:calibration}, is required to be larger than \SI{0.5}{\GeV}. Showers in the forward calorimeters are not used as photons.
+% delphi_98160: good codes 1, 11, 21, 23, 24, 50, 51, 53, 61, 101, or any code except 49 above 6 GeV; energy = |p| of the particle, strict >; photon_indices adds every merged-pi0 record and every particle with a PHOT_Pi0ID entry. Kept photons in the selected data (review, nominal skim): profile passed 72.9%, conversions 20.2%, merged pi0 5.1%, 6 GeV clause 1.5%, pi0 entry 0.3%.
+
+Two requirements of Ref.~\cite{delphi_photon_note} are not applied: the one on the distance between the shower and the extrapolation of the tracks to the HPC, and the lower limit of $2^{\circ}$ on the angle between the photon and the track. The merged $\pi^{0}$ are those of the DELPHI reconstruction and not the ones of the dedicated search of Ref.~\cite{delphi_photon_note}.
+
+A neutral particle is kept in the list only if it is a photon and if the angle between its momentum and the one of the leading track of its hemisphere is at most $20^{\circ}$. The same limit is applied to the photons of one-prong $\tau$ decays in Ref.~\cite{delphi_photon_note}, and DELPHI required the $\pi^{0}$ of $\tau\to\rho\nu$ candidates to be within $20^{\circ}$ of the charged particle~\cite{delphi_pol,delphi_hadronic_br}. All other neutral particles, which are HPC showers that fail the photon requirements and clusters in the other calorimeters, are removed.
+% objects.neutral_selection: {mode: photon_cone, cone_deg: 20}; cone inclusive. EPJC 14 Sec. 6.4: "within 20 degrees of the charged particle"; hep-ex/0603044: "angle between the charged-particle direction and the pi0 direction be less than 20 degrees"; note 98-160 Sec. 2.2.
+
+Photons at more than $20^{\circ}$ from the leading track almost never come from the $\tau$ decay. In the simulation they are photons radiated in the initial or the final state, or, at low energy, showers that are not produced by a photon. These far photons are removed from the list, but they carry information on the radiation in the event. For each hemisphere we therefore keep their number, their summed energy, and the energy, the polar angle, and the angle to the leading track of the most energetic one, and these quantities are used as inputs in Sec.~\ref{sec:reconstruction}.
+% far_photon_* columns (physics.reduce_objects); inputs of both models: far_photon_count, _energy, _lead_energy, _lead_angle, _lead_costheta (evenet-ztautau-delphi Ztautau/configs/converter.yaml, converter-neutrino.yaml). TODO: the origin fractions are from the study of 2026-11-30 on the samples before the generator fix; not re-derived on the nominal samples.
+
+The list of the charged particles and of the photons within the cones is the common starting point of the calibration described in Sec.~\ref{sec:calibration} and of the event selection of Sec.~\ref{sec:selection}. The tracking, ionization, calorimeter, and muon-chamber information associated with each particle is kept with it, and the part used by each model is given in Sec.~\ref{sec:reconstruction}. The corrections of the detector quantities of Sec.~\ref{sec:calibration} are applied before the list is built.
+
+\subsection{Calibration}
+\label{sec:calibration}
+
+% To be written by the calibration team.
+
+\section{Event selection}
 \label{sec:selection}
 
 \section{Reconstruction with the foundation model}

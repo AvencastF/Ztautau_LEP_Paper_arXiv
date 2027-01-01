@@ -90,7 +90,7 @@
 \item Abstract and Sec.~I (introduction): owner.
 \item Sec.~V\,C (calibration): calibration team. Sec.~IX relies on it for the sizes of the calibration and lepton-identification uncertainties.
 \item Sec.~VI: reason for the 1992 region requirement.
-\item Secs.~X (results), XI (discussion), XII (summary).
+\item Sec.~X (results): drafted and reviewed. Secs.~XI (discussion), XII (summary).
 \item Authors: order, departments, and addresses.
 \item Citation of the released version of the EDM4hep converter (Sec.~IV).
 \end{itemize}
@@ -98,19 +98,18 @@
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \item Restyle for the journal: the selection figures of Sec.~VI and Figs.~\ref{fig:class-yields}, \ref{fig:fit-single}, and \ref{fig:fit-observables} of Sec.~VIII.
 \item Nuisance-parameter pulls and impacts (Sec.~IX): redraw with the values of the full fit; the existing plots show the fit of the control regions.
-\item Results: the 15 coefficients against the SM reference; \witness{}, \steering{}, \Bellx{\max}, and \Bellx{\mathrm{avg}} against their thresholds; distributions of the pseudo-experiments for the significances.
+\item Results: redraw Figs.~\ref{fig:coefficients} and \ref{fig:null} (numbers printed in Fig.~\ref{fig:coefficients} differ from Table~\ref{tab:coefficients} in the last digit of two systematic uncertainties); a figure of \witness{}, \steering{}, \Bellx{\max}, and \Bellx{\mathrm{avg}} against their thresholds.
 \item Optional for Sec.~VII: confusion matrix of the classifier, resolution of the $\tau$ directions.
 \end{itemize}
 \noindent\textit{Tables}
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-\item Results: the 15 coefficients with statistical and systematic uncertainties, and their correlation matrix.
-\item Results: \witness{}, \steering{}, \Bellx{\max}, \Bellx{\mathrm{avg}}, \CTT{}, and \CTN{} with significances.
 \item Numbers of events used in the training and in the fit (Sec.~IV or VII).
 \end{itemize}
 \noindent\textit{Checks}
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \item Beam energy and interaction point of the simulation (Secs.~V, VI).
 \item Figure axes of the $\tau^{+}$ observables: sign convention of Sec.~II.
+\item Significance of \steering{}: no pseudo-experiments were run; the asymptotic value is quoted.
 \end{itemize}
 \endgroup
 \vspace{0.5em}\hrule\vspace{1.5em}
@@ -154,6 +153,7 @@ For $m_\tau\ll\sqrt{s}$ the vector and axial-vector couplings produce the two $\
 The axes are defined event by event, and the coefficients that we measure are averages over the scattering angle~\cite{fictitious_states}. If the averaged correlation matrix satisfies one of the criteria used in the following, the state satisfies it at some scattering angle.
 
 \subsection{Entanglement, steering, and Bell nonlocality}
+\label{sec:quantum}
 
 Quantum correlations appear in different forms. We consider three of them, entanglement, steering, and Bell nonlocality, which form a hierarchy~\cite{wiseman_steering},
 \begin{equation}
@@ -803,6 +803,113 @@ Statistical & 0.095 & 0.055 & 0.110 & 0.067 \\
 \section{Results}
 \label{sec:results}
 
+The results are the 15 coefficients of Eq.~(\ref{eq:rho}), the quantities of Sec.~\ref{sec:quantum} calculated from them, and the significances with which these quantities exceed their thresholds.
+
+\subsection{Spin density matrix}
+\label{sec:results-coefficients}
+
+The measured coefficients are given in Table~\ref{tab:coefficients} and shown in Fig.~\ref{fig:coefficients}, together with the values of the standard model. The latter are the coefficients $c^{\mathrm{ref}}$ of Sec.~\ref{sec:fit-prediction}, the averages over the generated \tautau{} pairs within the requirements of Sec.~\ref{sec:fit-observables}. Their statistical uncertainties are 0.001 for the $B^{\pm}_{i}$ and 0.002 for the \Cij{ij}. The correlations between the measured coefficients are at most 0.10 in magnitude, except for that of \Bp{k} and \Bm{k}, which is 0.50. The full matrix is given in Appendix~\ref{app:correlations}. The measured coefficients agree with those of the standard model, with a $\chi^{2}$ of 16.7 for 15 degrees of freedom ($p=0.34$), and \Cij{kk} is compatible with one within its uncertainty.
+% Table tab:coefficients and the chi2: fit-observed-calibsyst/results.json coefficient_values and reference.values (errors of the reference 0.001 for B, 0.002 for C, from the number of generated events), systematics.json statistical.errors, systematic.errors, total.covariance. chi2 = d^T (T + R)^-1 d = 16.72 with d = measured - reference, T the total covariance, R the covariance of the reference (16.75 without R); p = 0.34. Largest correlations of the total covariance: B+k,B-k 0.498; B+n,B-n 0.10; all others at most 0.08 in magnitude.
+
+\begin{table}
+\caption{\label{tab:coefficients}Measured coefficients of the spin density matrix with their statistical and systematic uncertainties, and the values of the standard model (SM).}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Coefficient & Value & Stat. & Syst. & SM \\
+\hline
+\Bp{n} & $-0.025$ & 0.019 & 0.003 & $\phantom{-}0.005$ \\
+\Bp{r} & $\phantom{-}0.020$ & 0.020 & 0.003 & $\phantom{-}0.003$ \\
+\Bp{k} & $\phantom{-}0.118$ & 0.022 & 0.012 & $\phantom{-}0.142$ \\
+\Bm{n} & $-0.014$ & 0.019 & 0.003 & $\phantom{-}0.005$ \\
+\Bm{r} & $-0.002$ & 0.020 & 0.003 & $-0.002$ \\
+\Bm{k} & $\phantom{-}0.095$ & 0.022 & 0.012 & $\phantom{-}0.141$ \\
+\Cij{nn} & $\phantom{-}0.732$ & 0.052 & 0.010 & $\phantom{-}0.769$ \\
+\Cij{nr} & $-0.064$ & 0.058 & 0.009 & $\phantom{-}0.012$ \\
+\Cij{nk} & $\phantom{-}0.010$ & 0.056 & 0.009 & $\phantom{-}0.002$ \\
+\Cij{rn} & $\phantom{-}0.072$ & 0.058 & 0.009 & $\phantom{-}0.009$ \\
+\Cij{rr} & $-0.689$ & 0.055 & 0.011 & $-0.768$ \\
+\Cij{rk} & $\phantom{-}0.061$ & 0.058 & 0.009 & $0.000$ \\
+\Cij{kn} & $\phantom{-}0.073$ & 0.056 & 0.009 & $\phantom{-}0.004$ \\
+\Cij{kr} & $-0.025$ & 0.057 & 0.009 & $0.000$ \\
+\Cij{kk} & $\phantom{-}1.061$ & 0.054 & 0.012 & $\phantom{-}0.997$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/fit/spin_coefficients.pdf}
+\caption{\label{fig:coefficients}Measured coefficients of the spin density matrix (Obs.) with their statistical (inner bars) and total (outer bars) uncertainties, and the values of the standard model (SM Ref.). The open points (Exp.) show the values of the standard model with the uncertainties expected for them.}
+\end{figure}
+% TODO (owner): redraw and restyle for the journal. Review 2027-01-01: the Obs. column of the figure prints the systematic of the expected fit (B+-k 0.011, C_rr 0.012; Table tab:coefficients 0.012, 0.011); the gray band is config.reference_uncertainties (generator scheme, absorptive term, ISR/FSR, mixing angle), which the paper does not describe; 'polarisation' spelling; decide whether the expected points stay. Source: final_results/pruned_28_sources_bell_20261210/plots-observed-calibsyst/summary_5_spin_coefficients.{pdf,json} (observed fit, pruned 28 sources, main-dev 069e53c; fit record equal to fit-observed-calibsyst to 1e-10).
+
+The transverse-transverse and transverse-normal correlations of Eq.~(\ref{eq:ctt}) are
+\begin{equation}
+\begin{aligned}
+\CTT&=0.895\pm0.049\,\text{(stat)}\pm0.011\,\text{(syst)} ,\\
+\CTN&=0.005\pm0.050\,\text{(stat)}\pm0.008\,\text{(syst)} ,
+\end{aligned}
+\end{equation}
+where $D=0.794$ is obtained from the simulation. The values of the standard model are 0.968 and 0.013.
+% results.json quantities C_TT: 0.8954, stat 0.0488, syst 0.0109, reference 0.9684; C_TN: 0.0051, stat 0.0502, syst 0.0076, reference 0.0133 (reference.transverse_dilution 0.7936).
+
+\subsection{Entanglement, steering, and Bell nonlocality}
+\label{sec:results-quantities}
+
+The quantities of Sec.~\ref{sec:quantum} are calculated from the measured coefficients. Their uncertainties are propagated from the covariance of the coefficients, with the contributions of Table~\ref{tab:systematics}. The results are
+\begin{equation}
+\begin{aligned}
+\witness&=1.483\pm0.095\,\text{(stat)}\pm0.026\,\text{(syst)} ,\\
+\steering&=1.468\pm0.055\,\text{(stat)}\pm0.015\,\text{(syst)} ,\\
+\Bellx{\max}&=2.643\pm0.110\,\text{(stat)}\pm0.028\,\text{(syst)} ,\\
+\Bellx{\mathrm{avg}}&=1.772\pm0.067\,\text{(stat)}\pm0.018\,\text{(syst)} ,\\
+\Bellx{kr}&=1.751\pm0.078\,\text{(stat)}\pm0.020\,\text{(syst)} ,\\
+\Bellx{kn}&=1.793\pm0.074\,\text{(stat)}\pm0.018\,\text{(syst)} .
+\end{aligned}
+\label{eq:results-quantities}
+\end{equation}
+They are compared with their thresholds and with the values of the standard model in Table~\ref{tab:quantities}. All quantities are above their thresholds.
+% results.json quantities (value, statistical, systematic, reference): W 1.4825, 0.0950, 0.0257, 1.5342; steering 1.4684, 0.0546, 0.0151, 1.4751; chsh 2.6430, 0.1099, 0.0280, 2.5199. B_avg: pruned_28_sources_bell_20261210/fit-observed-calibsyst/results.json quantity Bell_mean 1.7720, 0.0667, 0.0182, 1.7657 (same fit, tests added).
+
+\begin{table*}
+\caption{\label{tab:quantities}Measured quantities, their thresholds, the values of the standard model (SM), and the observed and expected significances with which the thresholds are exceeded. The first uncertainty is statistical and the second systematic. The significances of \Bellx{\max}, \Bellx{\mathrm{avg}}, and \Bellx{kr} are obtained from pseudo-experiments (Sec.~\ref{sec:results-significance}). For \witness{}, \steering{}, and \Bellx{kn} the distance from the threshold in units of the total uncertainty is given.}
+\begin{ruledtabular}
+\begin{tabular}{llccccc}
+ & & & & & \multicolumn{2}{c}{Significance ($\sigma$)} \\
+Property & Quantity & Threshold & Measured & SM & Observed & Expected \\
+\hline
+Entanglement & \witness{} & 0 & $1.483\pm0.095\pm0.026$ & 1.534 & 15.1 & 15.5 \\
+Steering & \steering{} & 1 & $1.468\pm0.055\pm0.015$ & 1.475 & 8.3 & 8.3 \\
+Bell nonlocality & \Bellx{\max} & 2 & $2.643\pm0.110\pm0.028$ & 2.520 & 5.20 & 4.46 \\
+ & \Bellx{\mathrm{avg}} & $\sqrt{2}$ & $1.772\pm0.067\pm0.018$ & 1.766 & 5.07 & 4.96 \\
+ & \Bellx{kr} & $\sqrt{2}$ & $1.751\pm0.078\pm0.020$ & 1.765 & 4.12 & 4.25 \\
+ & \Bellx{kn} & $\sqrt{2}$ & $1.793\pm0.074\pm0.018$ & 1.767 & 5.0 & 4.6 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Significance}
+\label{sec:results-significance}
+
+The significance with which a quantity exceeds its threshold is determined with the test statistic
+\begin{equation}
+q_{0}=\min_{c_{0}}\,(\hat{c}-c_{0})^{T}U^{-1}(\hat{c}-c_{0}) ,
+\label{eq:test-statistic}
+\end{equation}
+where $\hat{c}$ are the measured coefficients, $U$ is their covariance with the statistical and systematic uncertainties, and the minimum is taken over the coefficients $c_{0}$ for which the quantity does not exceed its threshold. The distribution of $q_{0}$ for a state at the threshold is obtained from pseudo-experiments (Appendix~\ref{app:fit}). They are generated with the coefficients $c_{0}$ at the minimum of Eq.~(\ref{eq:test-statistic}), and with the correction factors and the nuisance parameters at their values conditional on $c_{0}$, obtained from the covariance of the fitted parameters. Each pseudo-experiment is fitted with one step from the fitted point, and its $q_{0}$ is calculated with the same matrix $U$. The $p$-value is the fraction of the pseudo-experiments with a value of $q_{0}$ at least as large as the one of the data. It is expressed as a number of standard deviations of a one-sided Gaussian distribution. The expected significances are obtained in the same way from a fit in which the data of the signal regions are replaced by the prediction for the coefficients of the standard model, with the correction factors and the nuisance parameters determined by the control regions.
+
+The distributions are shown in Fig.~\ref{fig:null}, and the significances are given in Table~\ref{tab:quantities}. For \Bellx{\max} the data give $q_{0}=33.4$, and 5 of $5\times10^{7}$ pseudo-experiments have a value at least as large. This is a $p$-value of $1.0\times10^{-7}$ and a significance of 5.20 standard deviations. The finite number of pseudo-experiments gives a 95\% Clopper-Pearson interval of 5.04 to 5.40 for this value. The expected significance is 4.46 standard deviations. For \Bellx{\mathrm{avg}} the data give $q_{0}=26.7$, and 4 of $2\times10^{7}$ pseudo-experiments have a value at least as large. This is a $p$-value of $2.0\times10^{-7}$ and a significance of 5.07 standard deviations, for an expected one of 4.96. For \Bellx{kr} the data give $q_{0}=17.3$, and 192 of $10^{7}$ pseudo-experiments have a value at least as large, which is a significance of 4.12 standard deviations, for an expected one of 4.25. No pseudo-experiments were generated for \Bellx{kn}, which exceeds its threshold by 5.0 times its uncertainty. For \witness{} the data give $q_{0}=227$, and the largest value in 20\,000 pseudo-experiments is 16. \witness{} exceeds its threshold by 15.1 times its uncertainty, and \steering{} by 8.3 times.
+% Review 2027-01-01 (spinfit toys.py, spin.py, toy_jobs.py): nuisance parameters and factors of the null toys are the linear conditional values (ToyRefit.conditional_rest), not a refit; toy q with the fixed U of the data fit (fit covariance plus the two literature terms; pseudo-data not smeared by them); count is q >= q_data; witness null toys: largest q 15.9, fraction at zero 0.684, so the asymptotic distribution does not hold and 15.1 is quoted as (value - threshold)/sigma only; steering has no null toys (8.27 = (1.4684 - 1)/0.0566; Feldman-Cousins belt z 7.97). q_0 in the text is the q of the records and of the figure axis.
+% Owner 2027-01-01: report observed and expected significances; report all three fixed-axis combinations; C_kk compatible with one; no comment on the estimator bias of B_max and S. Records (pruned_28_sources_bell_20261210/fit-observed-calibsyst/results.json, significance_summary.json): Bell_kr 1.7509, 0.0785, 0.0198, SM 1.7648, q 17.309, 192 of 1e7 null toys, Z 4.117 (4.08 to 4.15); Bell_kn 1.7931, 0.0742, 0.0185, SM 1.7666, (value - sqrt 2)/0.0765 = 4.955, no toys. Expected (hybrid fit: signal-region data replaced by the prediction at the SM coefficients, factors and nuisance parameters of the control fit; toys of that fit): chsh 41 of 1e7, Z 4.460 (4.39 to 4.53); bell_mean 7 of 2e7, Z 4.961 (4.82 to 5.14); bell (kr) 105 of 1e7, Z 4.254 (4.21 to 4.30); distances: W 15.47, steering (1.4751 - 1)/0.0570 = 8.33, bell_kn 4.62.
+% Significances (standard construction, 2026-12-10; docs/STATUS.md section 3, final_results/pruned_28_sources_bell_20261210/significance_summary.json). chsh: q_data 33.418 (sqrt 5.781), 5 of 5e7 null toys (standard_toys_20261209/chsh_extension/chsh-combined.json: 1e7 + 2e7 + 2e7, counts 1, 1, 3), p = 1.0e-7 (95% 3.2e-8 to 2.3e-7), Z = 5.199 (5.040 to 5.405, Clopper-Pearson). bell_mean: q 26.745 (sqrt 5.172), 4 of 2e7 (pruned_28_sources_bell_20261210/toys-observed-calibsyst), Z = 5.069 (4.89 to 5.31). witness: q 226.97 (sqrt 15.065), 0 of 20000 (standard_toys_20261209/toys-observed-calibsyst). steering: no null toys; (1.4684 - 1)/0.0566 = 8.27 (results.json quantities, needs_toy_validation true). Null points: 'closest' for witness, chsh and bell_mean (tests[*].null_point_source). q uses the covariance of the fit plus the two literature terms (spinfit/README.md, "Terms that are not profiled"). 
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fit/null_distributions.pdf}
+\caption{\label{fig:null}Fraction of the pseudo-experiments generated at the threshold with a value of $\sqrt{q_{0}}$ at least as large as the one on the horizontal axis, for \witness{}, \Bellx{kr}, \Bellx{\mathrm{avg}}, and \Bellx{\max} (from left to right). The points with the vertical lines show the values of the data, which for \witness{} is beyond the range shown, and the scale on the right gives the significance. The dashed lines are a model of the tail, and the thin lines are the asymptotic distribution and the pseudo-experiments generated at two other states at the threshold.}
+\end{figure*}
+% TODO (owner): redraw and restyle: label W (the figure says W - 1), reduce the curves. Source: final_results/pruned_28_sources_bell_20261210/plots-observed-calibsyst/validation_4_null.{pdf,json}; the version with all 5e7 CHSH null toys and without B_avg is final_results/standard_toys_20261209/plots-observed-calibsyst-chsh5e7/validation_4_null.pdf.
+
 \section{Discussion}
 \label{sec:discussion}
 
@@ -858,7 +965,7 @@ with $u_{e}=d_{e}^{T}\Omega t_{e}$, $\eta_{e}=t_{e}^{T}\Omega t_{e}$, and $\kapp
 
 \paragraph*{Goodness of fit.} The statistic is the sum of $(n-N)^{T}V^{-1}(n-N)$ for the bins of the signal regions, with $V$ restricted to these bins, of the Poisson deviance $2\sum_{b}[N_{b}-n_{b}+n_{b}\ln(n_{b}/N_{b})]$~\cite{baker_cousins} for the bins of the control regions, and of $\theta^{2}$ for the nuisance parameters. The number of degrees of freedom is the number of bins minus the numbers of coefficients and of factors.
 
-\paragraph*{Pseudo-experiments.} The pseudo-experiments of Sec.~\ref{sec:fit-validation} are drawn from the simulated events. In a pseudo-experiment each simulated event enters the data a number of times drawn from a Poisson distribution with mean $n_{e}$, with all its entries, and enters the simulation a number of times drawn from a Poisson distribution with mean one~\cite{efron}. The constraint of each nuisance parameter is centered on a value drawn from a Gaussian distribution of unit width around the fitted one. The event weights of Eq.~(\ref{eq:spin-weight}) require a positive density matrix, and the pseudo-experiments are generated with the fitted coefficients multiplied by 0.83, the largest common factor for which the matrix is positive. The goodness-of-fit statistic and the pulls are evaluated after one step from the fitted point, and the pseudo-experiments with shifted coefficients are fitted in full.
+\paragraph*{Pseudo-experiments.} The pseudo-experiments of Sec.~\ref{sec:fit-validation} are drawn from the simulated events. In a pseudo-experiment each simulated event enters the data a number of times drawn from a Poisson distribution with mean $n_{e}$, with all its entries, and enters the simulation a number of times drawn from a Poisson distribution with mean one~\cite{efron}. The constraint of each nuisance parameter is centered on a value drawn from a Gaussian distribution of unit width around the fitted one. The event weights of Eq.~(\ref{eq:spin-weight}) require a positive density matrix, and the pseudo-experiments are generated with the fitted coefficients multiplied by 0.83, the largest common factor for which the matrix is positive. The goodness-of-fit statistic and the pulls are evaluated after one step from the fitted point, and the pseudo-experiments with shifted coefficients are fitted in full. The pseudo-experiments of Sec.~\ref{sec:results-significance} are generated in the same way with the coefficients $c_{0}$, whose density matrix is positive, and with the constraints centered on the conditional values of the nuisance parameters.
 % toys.py (reference and goodness-of-fit toys at the depolarised fitted state, factor 0.829, spin.depolarised; one Gauss-Newton step; injection toys: full fit); model.py MAX_LEVERAGE limits k_e l_e to 0.5; DENSITY_FLOOR 0.02 limits f_e(c_ref) from below; Phi acts on the coefficient columns only. Owner to confirm the wording of the 0.83 factor.
 
 \section{Uncertainties of the coefficients}
@@ -893,6 +1000,38 @@ Coefficient & MC stat. & Calib. & Lepton ID & Class. & Mom. dep. & Bkg. & Br. fr
 \end{table*}
 % Simulated events over statistical: 0.148-0.154 for the 15 coefficients (systematics.json groups.mc_stat / statistical.errors); Sec. IV quotes 0.15 with a pointer here.
 % Table tab:systematics-full: fit-observed-calibsyst/systematics.json (observed fit, pruned 28 sources): sqrt(diag) of groups[*].covariance, systematic.errors, statistical.errors, total.errors; the groups add up in quadrature to the total systematic.
+
+
+\section{Correlations of the coefficients}
+\label{app:correlations}
+
+Table~\ref{tab:correlations} gives the correlations between the measured coefficients, with the statistical and systematic uncertainties.
+
+\begin{table*}
+\caption{\label{tab:correlations}Correlations between the 15 measured coefficients, in percent, from the covariance with the statistical and systematic uncertainties.}
+\begin{ruledtabular}
+\begin{tabular}{lrrrrrrrrrrrrrrr}
+ & \Bp{n} & \Bp{r} & \Bp{k} & \Bm{n} & \Bm{r} & \Bm{k} & \Cij{nn} & \Cij{nr} & \Cij{nk} & \Cij{rn} & \Cij{rr} & \Cij{rk} & \Cij{kn} & \Cij{kr} & \Cij{kk} \\
+\hline
+\Bp{n} & 100 &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+\Bp{r} & $0$ & 100 &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+\Bp{k} & $-1$ & $0$ & 100 &  &  &  &  &  &  &  &  &  &  &  &  \\
+\Bm{n} & $10$ & $0$ & $0$ & 100 &  &  &  &  &  &  &  &  &  &  &  \\
+\Bm{r} & $0$ & $-8$ & $0$ & $0$ & 100 &  &  &  &  &  &  &  &  &  &  \\
+\Bm{k} & $0$ & $0$ & $50$ & $1$ & $0$ & 100 &  &  &  &  &  &  &  &  &  \\
+\Cij{nn} & $-2$ & $0$ & $1$ & $3$ & $0$ & $0$ & 100 &  &  &  &  &  &  &  &  \\
+\Cij{nr} & $0$ & $-1$ & $0$ & $0$ & $2$ & $-1$ & $0$ & 100 &  &  &  &  &  &  &  \\
+\Cij{nk} & $6$ & $0$ & $0$ & $-1$ & $0$ & $1$ & $0$ & $0$ & 100 &  &  &  &  &  &  \\
+\Cij{rn} & $0$ & $-2$ & $1$ & $0$ & $0$ & $1$ & $0$ & $-7$ & $0$ & 100 &  &  &  &  &  \\
+\Cij{rr} & $0$ & $0$ & $0$ & $0$ & $-1$ & $0$ & $-6$ & $-1$ & $0$ & $0$ & 100 &  &  &  &  \\
+\Cij{rk} & $0$ & $6$ & $1$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ & 100 &  &  &  \\
+\Cij{kn} & $-1$ & $0$ & $-1$ & $6$ & $0$ & $0$ & $0$ & $-1$ & $3$ & $-1$ & $0$ & $0$ & 100 &  &  \\
+\Cij{kr} & $0$ & $0$ & $0$ & $1$ & $6$ & $1$ & $-1$ & $-1$ & $0$ & $0$ & $-1$ & $2$ & $0$ & 100 &  \\
+\Cij{kk} & $0$ & $0$ & $5$ & $0$ & $1$ & $6$ & $0$ & $0$ & $-2$ & $1$ & $-5$ & $1$ & $0$ & $1$ & 100 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+% Table tab:correlations: fit-observed-calibsyst/systematics.json total.covariance (equal to results.json covariance), rounded to percent.
 
 \bibliographystyle{apsrev4-2}
 \bibliography{references}

@@ -37,6 +37,9 @@
 \newcommand{\BHWIDE}{\textsc{bhwide}}
 \newcommand{\DELSIM}{\textsc{delsim}}
 \newcommand{\GEANT}{\textsc{geant}}
+\newcommand{\KKMCee}{\textsc{kkmc}ee}
+\newcommand{\PHOTOS}{\textsc{photos}}
+\newcommand{\DELANA}{\textsc{delana}}
 \newcommand{\EveNet}{EveNet}
 % ---------------------------------------------------------------------------
 
@@ -219,9 +222,6 @@ This analysis uses the data collected by DELPHI from 1992 to 1995 at center-of-m
 The identification of the $\tau$ decay products uses the tracking detectors, the barrel calorimeters, and the muon chambers for every event. The DELPHI measurement of the $\tau$ hadronic branching ratios, which used the data of the same years, required the VD, TPC, HPC, MUB, and HCAL to be fully operational~\cite{delphi_hadronic_br}. The thresholds and the list of runs of that selection are not published, and we follow the same principle with our own definition. DELPHI recorded the status of each subdetector for every file of a run, as a fraction of its nominal efficiency, and these records formed the basis of the run selection in the DELPHI analyses~\cite{delphi_detector,delphi_runquality}. They are part of the DELPHI analysis software~\cite{delphi_software}. A file of a run is used if it has a valid luminosity record, if the VD and the TPC were at more than 80\% of their nominal efficiency, and if the HPC, the HCAL, and the MUB were at more than 65\%. The selection depends only on the status of the detector.
 
 The luminosity was measured by DELPHI with small-angle Bhabha scattering, in the Small Angle Tagger in 1992 and 1993 and in the Small angle TIle Calorimeter from 1994~\cite{delphi_detector}. The integrated luminosity of each file is taken from the DELPHI luminosity files of the same software. The files with a valid luminosity record correspond to \SI{138.5}{\invpb}, and the selected files to \SI{132.1}{\invpb}, of which \SI{95.1}{\invpb} were recorded at the $Z$ peak~\footnote{The energy point at the $Z$ peak contains all data with $90.3<\sqrts<\SI{92.3}{\GeV}$. It includes the data taken near \SI{91.3}{\GeV} before the scan of 1993 and \SI{0.2}{\invpb} taken at \SI{91.8}{\GeV} in 1995. For 1992 the luminosity files give a single beam energy.}. This is comparable to the \SI{135}{\invpb} of Ref.~\cite{delphi_hadronic_br}. The luminosity-weighted mean center-of-mass energy and the integrated luminosity of the selected files are given in Table~\ref{tab:data} for each year and energy point. The same list of files defines the luminosity to which the simulated samples are normalized.
-
-% TODO: replace the delphi-edm4hep citation by the release of the version used here (commit e598c38) once it is published; cite EDM4hep itself in Sec. IV.
-The data and the simulated samples are converted from the long DSTs to EDM4hep with the program delphi-edm4hep~\cite{delphi_edm4hep}, which was introduced in Refs.~\cite{bflux_measurement,bflux_afb}. The DSTs are read with DELPHI's own analysis software with its standard settings, and the event reconstruction is not repeated.
 % Energies and luminosities: tau_analysis configs/samples/<year>-repro20261129.yaml (SATLUM92/93 and STILUM94/95 files, status 0; RUNQUALI files, rule of 2026-11-10: VD, TPC >= 4; HPC, HCAB, MUB >= 3).
 % Run-quality and luminosity files: identical (sha256, 2027-01-01) to dat/ of https://gitlab.cern.ch/delphi/dstana for all files recorded in tau_analysis configs/run_points/<year>.json.
 % 138.5 pb^-1: docs/PROJECT_GUIDE.md, 2026-10-25 (status-0 sums of the eight points).
@@ -248,6 +248,58 @@ Total & & 132.1\\
 
 \section{Simulated samples}
 \label{sec:simulation}
+
+The DELPHI open data release contains the detector simulation and the reconstruction programs of the collaboration, and all simulated samples of this analysis are produced with them from present-day event generators. The samples are listed in Table~\ref{tab:samples}.
+% Source for this section: long_production/docs/MC_PRODUCTION_20261129.md (Secs. 2-6 and 12) and long_production/docs/NOMINAL.md; generator cards in long_production/configs/cards/.
+
+\begin{table*}[t]
+\caption{\label{tab:samples}Simulated samples. The number of events passed through the detector simulation is the sum over the four years and the energy points of Table~\ref{tab:data}. The Bhabha samples consist of weighted events.}
+\begin{ruledtabular}
+\begin{tabular}{llcl}
+Process & Generator & Events ($10^{6}$) & Comment\\
+\colrule
+\multicolumn{4}{l}{\textit{Signal}}\\
+$\eetautau$ & \KKMCee{} 5.01, \TAUOLA & 14.4 & Spin correlations in $\tau$ decays; polarimeter vectors stored\\
+$\eetautau$, $\tau^{\pm}\to\pi^{\pm}\nu$ & \KKMCee{} 5.01, \TAUOLA & \phantom{0}1.8 & Both $\tau\to\pi\nu$, selected at generator level\\
+\multicolumn{4}{l}{\textit{Background}}\\
+$\ee\to\mu^{+}\mu^{-}$ & \KKMCee{} 5.01 & \phantom{0}4.6 & \\
+$\ee\to\ee$ & \BHWIDE{} 1.05 & 10.8 & Both leptons at $5^{\circ}<\theta<175^{\circ}$\\
+$\ee\to\ee$, forward & \BHWIDE{} 1.05 & \phantom{0}0.4 & One lepton scattered by $0.5^{\circ}$--$5^{\circ}$\\
+$\ee\to q\bar{q}$ & \PYTHIA{} 8.315 & \phantom{0}6.3 & $q=u,d,s,c,b$\\
+$\gamma\gamma\to\text{hadrons}$ & \PYTHIA{} 8.315 & \phantom{0}2.8 & Resolved photons; $Q^{2}<\SI{1}{GeV^2}$, $W_{\gamma\gamma}>\SI{5}{\GeV}$\\
+$\gamma\gamma\to\ell^{+}\ell^{-}$ & \PYTHIA{} 8.315 & \phantom{0}0.3 & $\ell=e,\mu,\tau$; same requirements\\
+\multicolumn{4}{l}{\textit{Alternative signal}}\\
+$\eetautau$ & \PYTHIA{} 8.315 & 14.4 & Spin correlations in $\tau$ decays\\
+$\eetautau$ & \PYTHIA{} 8.315 & 14.4 & Unpolarized and uncorrelated $\tau$ decays\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Event generators}
+
+The signal process $\eetautau$ is generated with \KKMCee{} 5.01~\cite{kkmcee,kkmc}. It includes initial-state radiation, final-state radiation, and their interference in the coherent exclusive exponentiation at second order~\cite{ceex}, and the electroweak corrections of the \textsc{dizet} library, version 6.45~\cite{dizet645}. The $\tau$ leptons are decayed by \TAUOLA~\cite{tauola,tauola24,tauola31}, and the complete spin effects, longitudinal and transverse, are implemented from the spin amplitudes of the production process~\cite{ceex_spin}. Radiative corrections are included in the leptonic decays~\cite{tauola_leptonic}, and photon radiation in the hadronic decays is generated by \PHOTOS~\cite{photos,photospp}. The remaining unstable hadrons are decayed by \PYTHIA{} 8.315~\cite{pythia83}. The polarimeter vector calculated by \TAUOLA{} for each $\tau$ decay is stored; for the $\pi\nu$ and $\rho\nu$ decays it is the vector of Sec.~\ref{sec:formalism}. A second sample contains only the events in which both $\tau$ leptons decay to $\pi\nu$, selected at generator level.
+% KKMCee switches in the production logs: KeyELW 1, KeyISR 1, KeyFSR 1, KeyINT 2, KeyGPS 1, KeyBES 0, KeyPhts 1, itdkRC 1 (review of 2027-01-01, from the files on CFS).
+% Versions inside the KKMCee release used (key4hep 2026-04-08): DIZET 6.45, TAUOLA 3.1, PHOTOS 3.64.
+
+The background from $\ee\to\mu^{+}\mu^{-}$ is generated with \KKMCee{} and the one from Bhabha scattering with version 1.05 of \BHWIDE~\cite{bhwide}, which produces weighted events. The main Bhabha sample requires both leptons at polar angles between $5^{\circ}$ and $175^{\circ}$. Two additional samples contain the events in which one lepton is scattered by $0.5^{\circ}$ to $5^{\circ}$ from its beam direction and the other by $10^{\circ}$ to $170^{\circ}$. The energy of each lepton is required to be larger than \SI{1}{\GeV} in all Bhabha samples. The process $\ee\to q\bar{q}$ and the two-photon processes are generated with \PYTHIA{} 8.315 in its default tune~\cite{monash}. The two-photon samples contain the collisions of quasi-real photons with a virtuality $Q^{2}<\SI{1}{GeV^2}$ and an invariant mass $W_{\gamma\gamma}>\SI{5}{\GeV}$: the production of lepton pairs, and the nondiffractive production of hadrons by two resolved photons. Two-photon events outside this phase space are removed by the requirements on the visible energy and on the transverse momentum of Sec.~\ref{sec:selection}. After the selection the two-photon background is below 1\% of the selected events, and the simulated phase space is sufficient. Four-fermion processes are not simulated.
+% Preselected events, all years (nominal_skim_20261207 cutflow.csv, region inclusive_1p1p, last cut): data 52,243; simulation 52,183.6 = tau tau 50,156.7 + mu mu 892.5 + Bhabha 780.9 + two-photon leptons 341.9 + q qbar 11.6; two-photon hadrons and forward Bhabha 0.
+
+Two alternative samples of $\eetautau$ are generated with \PYTHIA{} 8.315. In the first one the $\tau$ decays include the spin correlations~\cite{pythia_tau}, and in the second one the $\tau$ leptons are decayed as unpolarized and uncorrelated. They are used in Sec.~\ref{sec:reconstruction} to test the dependence of the reconstruction on the spin correlations of the sample used for the training.
+
+\subsection{Detector simulation and reconstruction}
+
+Of the generated events, 90\% are passed through \DELSIM, DELPHI's detector simulation~\cite{delsim,delsim_ref}, with the description of the detector of each year. They are then reconstructed with DELPHI's reconstruction program \DELANA~\cite{delphi_detector} and written to long DSTs with the software versions of the final processing of the data of each year. The position and the size of the interaction region in the simulation are set for each year to the values measured in the data. The status of the detector within a year is not simulated, and the spread of the beam energy is not included.
+
+The events are generated at the mean center-of-mass energy of each energy point of Table~\ref{tab:data}, and the number of events of each sample at each point is proportional to the number expected in the data. The simulated signal sample corresponds to about 90 times the data. Each sample is normalized to the integrated luminosity of Table~\ref{tab:data} with the cross section calculated by its generator. The $\tau$ branching fractions of the signal samples are corrected to the measured values~\cite{pdg} with an event weight that leaves the total cross section unchanged. In the channel in which both $\tau$ leptons decay to $\pi\nu$, the two signal samples are combined and weighted according to their equivalent luminosities.
+
+Each simulated sample is divided into two statistically independent parts. One part is used to train the models of Sec.~\ref{sec:reconstruction}, and the other one is used for their evaluation and for all distributions of the measurement. The statistical uncertainty of the simulated samples is included in the fit and amounts to about 0.15 of the statistical uncertainty of the data (Sec.~\ref{sec:systematics}), and larger samples are therefore not needed.
+% Events passed through the simulation and converted (manifests on CFS, read 2027-01-01): tau tau 14,445,896; pi pi 1,796,397; mu mu 4,635,887; Bhabha 10,793,696; forward Bhabha 197,100 + 194,400; q qbar 6,333,371; two-photon hadrons 2,772,898; two-photon leptons 315,900; PYTHIA tau tau 14,447,691 and 14,444,473.
+% Branching fractions (measured, generator): pi nu 0.1082, 0.1108; pi pi0 nu 0.2549, 0.2542; e 0.1782, 0.1789; mu 0.1739, 0.1736 (tau_analysis analysis/truth.py TAU_BR). TODO: confirm the PDG edition.
+% Simulation statistics 0.15 sigma_stat: final fit, as on the seminar deck (slides/uncertainties.md). TODO: state the training fraction in Sec. VI.
+% Signal: simulated / expected = 88.6 with the luminosities of Table I (162,985 expected events).
+
+% TODO: replace the delphi-edm4hep citation by the release of the version used here (commit e598c38) once it is published.
+The data and the simulated samples are converted from the long DSTs to EDM4hep~\cite{edm4hep} with the program delphi-edm4hep~\cite{delphi_edm4hep}, which was introduced in Refs.~\cite{bflux_measurement,bflux_afb}. The DSTs are read with DELPHI's analysis software, and the \DELANA{} reconstruction is not repeated.
 
 \section{Event selection and calibration}
 \label{sec:selection}

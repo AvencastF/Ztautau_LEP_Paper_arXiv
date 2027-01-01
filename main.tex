@@ -90,7 +90,7 @@
 \item Abstract and Sec.~I (introduction): owner.
 \item Sec.~V\,C (calibration): calibration team. Sec.~IX relies on it for the sizes of the calibration and lepton-identification uncertainties.
 \item Sec.~VI: reason for the 1992 region requirement.
-\item Sec.~XI (summary).
+\item Sec.~XI (summary): drafted; whether to claim a first observation follows the abstract and introduction.
 \item Authors: order, departments, and addresses.
 \item Citation of the released version of the EDM4hep converter (Sec.~IV).
 \end{itemize}
@@ -853,7 +853,7 @@ The transverse-transverse and transverse-normal correlations are calculated from
 \CTN&=0.005\pm0.050\,\text{(stat)}\pm0.008\,\text{(syst)} ,
 \end{aligned}
 \end{equation}
-where $D=0.794$ is obtained from the simulation. The values of the standard model are 0.968 and 0.013. ALEPH measured $\CTT=1.06\pm0.13\,\text{(stat)}\pm0.05\,\text{(syst)}$ and $\CTN=0.08\pm0.13\,\text{(stat)}\pm0.04\,\text{(syst)}$~\cite{aleph_transverse}, and DELPHI measured $\CTT=0.87\pm0.20\,\text{(stat)}\,^{+0.10}_{-0.12}\,\text{(syst)}$~\cite{delphi_transverse}. Our results agree with these measurements, with total uncertainties smaller by a factor of 2.8 than those of ALEPH.
+where $D=0.794$ is obtained from the simulation. The values of the standard model are 0.968 and 0.013. ALEPH measured $\CTT=1.06\pm0.13\,\text{(stat)}\pm0.05\,\text{(syst)}$ and $\CTN=0.08\pm0.13\,\text{(stat)}\pm0.04\,\text{(syst)}$~\cite{aleph_transverse}, and DELPHI measured $\CTT=0.87\pm0.20\,\text{(stat)}\,^{+0.10}_{-0.12}\,\text{(syst)}$~\cite{delphi_transverse}. Our results agree with these measurements, with total uncertainties smaller than those of ALEPH by factors of 2.8 for \CTT{} and 2.7 for \CTN{}.
 % ALEPH PLB 405 (1997) 191, Eq. after Table 2 of the full text (Zotero SZJMZIUP): C_TT = 1.06 +- 0.13 (stat) +- 0.05 (syst), C_TN = 0.08 +- 0.13 (stat) +- 0.04 (syst); the systematic digits are read from an OCR text ('O.OS', 'O.OLt') and agree with the totals 0.14 used in the project's plots. DELPHI PLB 404 (1997) 194, abstract and Eq. (16) (Zotero BUS7MRBP): C_TT = 0.87 +- 0.20 (stat) +0.10 -0.12 (syst). Ratio of total uncertainties to ALEPH: C_TT 0.139/0.0500 = 2.8, C_TN 0.136/0.0508 = 2.7.
 % results.json quantities C_TT: 0.8954, stat 0.0488, syst 0.0109, reference 0.9684; C_TN: 0.0051, stat 0.0502, syst 0.0076, reference 0.0133 (reference.transverse_dilution 0.7936).
 
@@ -916,6 +916,20 @@ The distributions are shown in Fig.~\ref{fig:null}, and the significances are gi
 
 \section{Summary}
 \label{sec:summary}
+
+We have measured the full spin density matrix of \tautau{} pairs produced in $e^{+}e^{-}$ collisions on and near the $Z$ resonance, with \SI{132}{\invpb} of open data recorded by the DELPHI detector from 1992 to 1995. The coefficients are averages over the scattering angle for $|\cos\Theta|<0.588$. The decay modes of the two $\tau$ leptons are classified and their directions are reconstructed with two models based on the \EveNet{} foundation model, and the 15 coefficients of the matrix are extracted with a fit to the distributions of the polarimeter vectors of the $\tau$ decays. The simulated response of the classifier and the reconstruction of the $\pi^{0}$ are corrected with factors that are free parameters of the same fit and are determined mainly by control regions in the data. The measured coefficients agree with those of the standard model, with a $\chi^{2}$ of 16.7 for 15 degrees of freedom. The transverse spin correlations are $\CTT=0.895\pm0.049\,\text{(stat)}\pm0.011\,\text{(syst)}$ and $\CTN=0.005\pm0.050\,\text{(stat)}\pm0.008\,\text{(syst)}$. They agree with the LEP measurements~\cite{aleph_transverse,delphi_transverse}, with total uncertainties smaller than those of ALEPH by factors of 2.8 and 2.7.
+
+From the measured coefficients we obtain
+\begin{equation}
+\begin{aligned}
+\witness&=1.483\pm0.095\,\text{(stat)}\pm0.026\,\text{(syst)} ,\\
+\steering&=1.468\pm0.055\,\text{(stat)}\pm0.015\,\text{(syst)} ,\\
+\Bellx{\max}&=2.643\pm0.110\,\text{(stat)}\pm0.028\,\text{(syst)} ,
+\end{aligned}
+\end{equation}
+which are above the thresholds of 0, 1, and 2 for entanglement, steering, and Bell nonlocality. Bell nonlocality is observed with a significance of 5.2 standard deviations, for 4.5 expected. The measured spin correlations therefore satisfy the criteria for entanglement, steering, and Bell nonlocality, the three levels of the hierarchy of quantum correlations, in a single measurement. Since Bell nonlocal states are steerable and entangled, the three levels are established with this significance. This independent analysis was made possible by the release of the DELPHI data and software by the DELPHI Collaboration in 2024.
+% Review 2027-01-01: 'of the same state' removed (the coefficients are averages over the scattering angle, Sec. II); factors 'determined mainly by control regions' as in Sec. VIII C; 132.1 pb^-1 from Sec. III; ratios to ALEPH 2.8 (C_TT) and 2.7 (C_TN).
+% Summary: every number is the one of Sec. X (Tables tab:coefficients, tab:quantities; Secs. sec:results-transverse, sec:results-significance). No claim of a first observation here until the owner fixes the wording of the abstract and introduction (2027-01-01).
 
 
 

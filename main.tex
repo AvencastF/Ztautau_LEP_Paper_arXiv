@@ -166,6 +166,7 @@ where $m_1$ and $m_2$ are the two largest eigenvalues of $C^{\mathsf T}C$. A sta
 In a collider experiment the spin correlations are obtained from the momenta of the decay products, with the decays described by quantum mechanics, and the measurement axes are not chosen by the experimenter. The three criteria are therefore statements about the quantum state of the \tautau{} pair and do not constitute a test of local hidden-variable theories~\cite{abel_bell,abel_interpretation}.
 
 \subsection{The decay method}
+\label{sec:decay-method}
 
 The density matrix is reconstructed with the decay method~\cite{tau_ml}: the directions of the decay products of a $\tau$ lepton are correlated with its spin. In the rest frame of a $\tau^{\pm}$ with spin vector $\mathbf{s}$, the decay rate is proportional to $1+\mathbf{h}^{\pm}\cdot\mathbf{s}$~\cite{tsai,tauola}, where the polarimeter vector $\mathbf{h}^{\pm}$ is a function of the momenta of the decay products. Polarimeter vectors were used at LEP in the measurement of the $\tau$ polarization~\cite{davier_optimal,aleph_pol} and in the search for $CP$ violation in \Ztautau{}~\cite{opal_cp}.
 
@@ -186,7 +187,7 @@ H^{\mu}=m_{\tau}\,\frac{2(q\cdot N)\,q^{\mu}-q^{2}N^{\mu}}{2(q\cdot N)(q\cdot P)
 \end{equation}
 Here $P$ and $N$ are the four-momenta of the $\tau$ lepton and of the neutrino, and $q=p_{\pi}-p_{\pi^{0}}$; the mass difference of the two pions is neglected. In both channels the polarimeter vector has unit length, so that the spin analyzing power is maximal~\cite{davier_optimal}. In the leptonic decays, $\tau\to e\nu\bar{\nu}$ and $\tau\to\mu\nu\bar{\nu}$, the two neutrinos are not observed. Averaging over them gives $\mathbf{h}^{\mp}=\pm g(x)\,\hat{p}_{\ell}$, where $\hat{p}_{\ell}$ is the direction of the charged lepton and $x$ is its energy in the $\tau$ rest frame divided by the maximum energy. For a massless lepton $g(x)=(1-2x)/(3-2x)$, with an average of $-1/3$, and the sensitivity of the leptonic decays is correspondingly smaller.
 
-In all channels the polarimeter vectors are defined in the $\tau$ rest frames, and therefore the momenta of the neutrinos are needed. Their reconstruction is described in Sec.~\ref{sec:reconstruction}, and the extraction of the coefficients from the measured distributions in Sec.~\ref{sec:extraction}.
+In all channels the polarimeter vectors are defined in the $\tau$ rest frames, and therefore the momenta of the $\tau$ leptons are needed. Their reconstruction is described in Sec.~\ref{sec:reconstruction}, and the extraction of the coefficients from the measured distributions in Sec.~\ref{sec:extraction}.
 
 \subsection{Transverse spin correlations}
 
@@ -292,7 +293,7 @@ Of the generated events, 90\% are passed through \DELSIM, DELPHI's detector simu
 
 The events are generated at the mean center-of-mass energy of each energy point of Table~\ref{tab:data}, and the number of events of each sample at each point is proportional to the number expected in the data. The simulated signal sample corresponds to about 90 times the data. Each sample is normalized to the integrated luminosity of Table~\ref{tab:data} with the cross section calculated by its generator. The $\tau$ branching fractions of the generator differ from the measured ones; the largest difference, for $\tau\to\pi\nu$, is 2.4\%. The signal samples are therefore corrected to the values of the Particle Data Group~\cite{pdg}: 10.82\% for $\pi\nu$, 25.49\% for $\pi\pi^{0}\nu$, 17.82\% for $e\nu\bar{\nu}$, and 17.39\% for $\mu\nu\bar{\nu}$, with all other decays treated as one class. The weight of an event is the product of the ratios of the measured and the generated branching fractions of its two $\tau$ decays, normalized such that the total cross section is unchanged. In the channel in which both $\tau$ leptons decay to $\pi\nu$, the two signal samples are combined and weighted according to their equivalent luminosities.
 
-Each simulated sample is divided into two statistically independent halves. One half is used to train the models of Sec.~\ref{sec:reconstruction}, and the other one is used for their evaluation and for all distributions of the measurement. The statistical uncertainty of the simulated samples is included in the fit and amounts to about 0.15 of the statistical uncertainty of the data (Sec.~\ref{sec:systematics}).
+Each simulated sample used in the training is divided into two statistically independent halves. One half is used to train the models of Sec.~\ref{sec:reconstruction}, and the other one is used for their evaluation and for all distributions of the measurement. The statistical uncertainty of the simulated samples is included in the fit and amounts to about 0.15 of the statistical uncertainty of the data (Sec.~\ref{sec:systematics}).
 % Events passed through the simulation and converted (manifests on CFS, read 2027-01-01): tau tau 14,445,896; pi pi 1,796,397; mu mu 4,635,887; Bhabha 10,793,696; forward Bhabha 197,100 + 194,400; q qbar 6,333,371; two-photon hadrons 2,772,898; two-photon leptons 315,900; PYTHIA tau tau 14,447,691 and 14,444,473.
 % Branching fractions (measured, generator): pi nu 0.1082, 0.1108; pi pi0 nu 0.2549, 0.2542; e 0.1782, 0.1789; mu 0.1739, 0.1736 (tau_analysis analysis/truth.py TAU_BR). PDG 2024 per docs/PROJECT_GUIDE.md (2026-11-28 table, artifacts/generator-ew-study-20261128).
 % Simulation statistics 0.15 sigma_stat: final fit, as on the seminar deck (slides/uncertainties.md). TODO: give the exact training, validation and held-out numbers in Sec. VI.
@@ -419,6 +420,78 @@ The momentum and the polar angle of the leading tracks of the selected events ar
 
 \section{Reconstruction with the foundation model}
 \label{sec:reconstruction}
+
+Two quantities are needed for each selected event to apply the decay method of Sec.~\ref{sec:decay-method}: the decay mode of each $\tau$ lepton, which determines its polarimeter vector, and the directions of the two $\tau$ leptons, which define their rest frames and the helicity basis. Both are obtained with models based on \EveNet~\cite{evenet}. The first model classifies the decay modes of the $\tau$ pair, and the second one generates the directions of the two $\tau$ leptons. The approach extends the one of Ref.~\cite{tau_ml}, where a generative model reconstructed the neutrinos of $\tau$ pairs in simulated collisions at the LHC.
+% Sources: evenet-ztautau-delphi (models of record trained at 3c14f62; origin/main c2f5f57), Ztautau/configs/converter.yaml (classifier, input set G), converter-neutrino.yaml (neutrino head A2), train-classification.yaml, train-neutrino.yaml, predict.yaml; run folders /pscratch/sd/a/avencast/Ztautau/ml-runs/nominal_{cls,nu}-ckpt_20261204 (logs, eval-ordered/, eval-nu/); tau_analysis main-dev spinfit/convert (use in the fit). Fact sheet of 2027-01-01.
+
+\subsection{Model and training}
+\label{sec:ml-model}
+
+\EveNet{} is a foundation model for collider events~\cite{evenet}. An event is treated as an unordered set of particles, which is processed by a point-edge transformer, and task-specific heads are attached to this common body: among them a classification head and a generative head based on diffusion, which generates particles that are not observed. The model was pretrained on about 500 million simulated proton-proton collisions at \SI{13}{TeV}. We start from the pretrained model and train all its parameters on the simulated samples of Sec.~\ref{sec:simulation}, separately for the two tasks. The layers that are absent in the pretrained model or have other dimensions are newly initialized: the input layers of the event quantities and of the detector quantities of a particle, the output layers of the heads and, in the model of the $\tau$ directions, the embedding of the class and the layers through which the event quantities modulate the generative head. Each of the two models has 20 million parameters.
+% Owner 2027-01-01: the checkpoint checkpoints.20M.ablation.4.newcls (epoch 29) is the Full model published in Ref. evenet.
+% Checkpoint checkpoints.20M.ablation.4.newcls epoch 29; classifier 19,873,340 and neutrino model 20,027,052 trainable parameters, none frozen (rank_0.log).
+
+The inputs are the particles of the list of Sec.~\ref{sec:objects}, up to 12 per hemisphere, and quantities of the whole event. For the classifier, each particle is described by its energy, direction, and charge, the electron and muon identification of DELPHI, the ionization in the TPC compared with the expectation for an electron, a muon, and a pion, the impact parameter in the transverse plane, the number and the summed energy of the associated showers in the electromagnetic calorimeter, the distance of a neutral shower to the nearest track, and whether an energy above \SI{1}{\GeV} is associated in the hadron calorimeter. The event quantities are the thrust axis, the visible energy and mass, the missing momentum and its polar angle, the acollinearity and the acoplanarity of the two leading tracks, the difference of their impact parameters along the beam, the separation of their points of closest approach along the normal to the plane of the two tracks, the opening angle between each leading track and its $\tau$ lepton for a $\tau\to\pi\nu$ decay, $p_{\mathrm{rad}}$, \sqrts, and the quantities of the far photons of Sec.~\ref{sec:objects-neutral}. For the model of the $\tau$ directions, each particle is described by its energy, direction, and charge only; the event quantities are the same, with the transverse impact parameters of the two leading tracks in addition. Events with a visible energy or a visible mass above \SI{140}{\GeV}, nine in the data, are not used.
+% Classifier: 25 per-particle and 26 event inputs (converter.yaml, nominal_reference.yaml); neutrino model: 7 per-particle slots (kinematics, charge) and 28 event inputs (the 26 plus the beam-spot d0 of the two leading tracks). max_particles 24, 12 per hemisphere. Conversion bounds evis, pt, visible mass <= 140 GeV remove 9 of 52 243 data events.
+
+The simulated events of the $\tau^{+}\tau^{-}$, $\mu^{+}\mu^{-}$, Bhabha, and $\gamma\gamma\to\ell^{+}\ell^{-}$ samples that pass the selection of Sec.~\ref{sec:selection} are used. Of the half reserved for the training (Sec.~\ref{sec:simulation}), 2.09 million events are used to optimize the parameters and 0.52 million to monitor the training and to choose the final model, which is the one with the smallest loss on the latter. Both models are trained with the AdamW optimizer~\cite{adamw} and a cosine schedule, with base learning rates of $5\times10^{-4}$ for the heads and of $1.5\times10^{-4}$ for the pretrained body, multiplied by the square root of the number of graphics processing units, which is 4 for the classifier and 16 for the model of the $\tau$ directions. The trainings are run at the National Energy Research Scientific Computing Center. All results in the following are obtained with the other half of the simulated events.
+% Split: hash of the event identity, 2,606,831 held-out and 2,609,672 training rows, of which 2,087,553 training and 522,119 validation (logs). Classifier: best epoch 17 of up to 25, validation loss 0.5366, 4 A100 GPUs, 48 min. Neutrino model: best epoch 119 of up to 200, validation loss 0.2110, 16 A100 GPUs, 1 h 35 min. Rates as applied (PET in the optimizer group of the global embedding, 1.5e-4).
+
+\subsection{Classification of the decay modes}
+\label{sec:ml-classifier}
+
+The classifier assigns each event to one of 18 classes. Sixteen classes are the ordered pairs of the decay modes of the $\tau^{+}$ and of the $\tau^{-}$, with the four modes $e\nu\bar{\nu}$, $\mu\nu\bar{\nu}$, $\pi\nu$, and $\rho\nu$, where $\rho\nu$ denotes the decay to one charged pion, one $\pi^{0}$, and a neutrino. One class contains the $\tau^{+}\tau^{-}$ events in which at least one $\tau$ lepton decays to another final state, and one class the $\mu^{+}\mu^{-}$, Bhabha, and two-photon events. The classes are defined from the generated decays. The model is trained with a cross-entropy loss with class weights.
+% 18 classes (converter.yaml:203-221); truth label from generator ancestry (tau_analysis analysis/truth.py, converter/targets.py); class-balanced cross-entropy with unit event weights.
+
+An event is assigned to the class with the highest score. The efficiency and the purity of this assignment are given in Table~\ref{tab:classifier}. For the sixteen pair classes the efficiency is between 71\% and 93\%. It is the same for the two charge orderings of a pair within 3\%, and at most 0.2\% of the events of a class are assigned to the class with the two charges exchanged. The purity is above 90\% for the $e\mu$ and $\mu\mu$ classes and between 57\% and 85\% for the other classes, with the exception of the $\pi\pi$ class. This class has the smallest branching fraction and receives events of the $\pi\rho$ classes and of other $\tau$ decays, and its purity is 36\%. Events assigned to one of the sixteen pair classes with a score of at least 0.5 enter the signal categories of the measurement, and the other events enter control categories (Sec.~\ref{sec:extraction}).
+% eval-ordered/classes.csv, symmetry.csv, mirror.csv (held-out half, simulation weighted to the data luminosity, prediction nominal_predictions_20261204). Use in the fit: spinfit/convert/skim.py, configs/fit/nominal.yaml (score >= 0.5).
+
+\begin{table}
+\caption{\label{tab:classifier}Efficiency and purity of the assignment of the simulated events to the classes of the $\tau^{+}\tau^{-}$ decay modes, in percent. The first mode is the one of the $\tau^{+}$. The efficiency is the fraction of the selected events of a class that are assigned to it, and the purity is the fraction of the events assigned to a class that belong to it.}
+\begin{ruledtabular}
+\begin{tabular}{lcclcc}
+Class & Eff. & Pur. & Class & Eff. & Pur. \\
+\hline
+$e\,e$ & 92.2 & 84.8 & $\mu\,\pi$ & 83.3 & 72.0 \\
+$e\,\mu$ & 93.2 & 94.0 & $\pi\,\mu$ & 80.9 & 72.9 \\
+$\mu\,e$ & 93.3 & 93.5 & $\mu\,\rho$ & 86.7 & 74.3 \\
+$e\,\pi$ & 81.9 & 70.9 & $\rho\,\mu$ & 86.5 & 74.2 \\
+$\pi\,e$ & 80.8 & 71.9 & $\pi\,\pi$ & 90.6 & 35.9 \\
+$e\,\rho$ & 86.5 & 74.1 & $\pi\,\rho$ & 71.2 & 58.3 \\
+$\rho\,e$ & 86.9 & 73.0 & $\rho\,\pi$ & 73.4 & 57.1 \\
+$\mu\,\mu$ & 92.6 & 91.8 & $\rho\,\rho$ & 77.9 & 60.2 \\
+Other $\tau^{+}\tau^{-}$ & 50.4 & 88.9 & & & \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Reconstruction of the $\tau$ directions}
+\label{sec:ml-neutrino}
+
+The energy of each $\tau$ lepton is taken to be the beam energy, and its momentum is then known once its direction is known. The model generates, for each of the two $\tau$ leptons, the differences in polar and in azimuthal angle between its direction and the one of its leading track. It is conditioned on the particles of the event, on the event quantities, and on the class of the event, which is the generated one in the training and the one assigned by the classifier in the application to the data and to the simulation. The model is trained on the events of the sixteen pair classes. The generative head is a diffusion model~\cite{evenet}, and the directions are sampled in ten steps.
+% Targets (delta theta, delta phi) per tau, laboratory frame (converter/targets.py); class_label true; v-parameterisation, MSE loss, DDIM sampler with eta = 1, 10 steps at prediction (predict.yaml); E_tau = sqrt(s)/2 and m_tau = 1.77686 GeV imposed downstream (spinfit/convert/skim.py); the two taus are not forced back to back.
+
+For each event, 16 pairs of directions are generated. Each of them defines the momenta of the two $\tau$ leptons, the rest frame of the pair, the helicity basis, and the rest frames of the two $\tau$ leptons, in which the polarimeter vectors are calculated (Sec.~\ref{sec:extraction}). For a $\tau\to\rho\nu$ decay the momentum of the neutrino is the difference between the momenta of the $\tau$ lepton and of the two pions. The 16 solutions of an event enter all distributions of the measurement with a weight of $1/16$ each.
+% predict.yaml draws 16; spinfit: every draw one entry of weight 1/16, the 16 entries of an event fully correlated.
+
+The angle between the generated and the true $\tau$ direction is given in Table~\ref{tab:direction}, where each of the 16 solutions is one entry. It is compared with the analytic solution for two back-to-back $\tau$ leptons with the beam energy and one massless neutrino each, which has a two-fold ambiguity and exists for 66\% of the events. The median angle of the model is about $1^{\circ}$ for all decay modes, a factor of 1.6 to 1.8 smaller than for one of the two analytic solutions. For the leptonic decays it is also smaller than for the analytic solution closer to the true direction, and for the hadronic decays it is between the two. The generated $\tau$ lepton is on the same side of the plane of the two leading tracks as the true one for 72\% of the solutions.
+% eval-nu/summary.md, metrics.json (held-out half, 2,586,046 events): entries = solutions with weight w/16, grouped by the true mode of the leg. Analytic rows: events with a real analytic solution only (1,714,701 of 2,585,172, 66%); 'one solution' = stored solution 0. Ratios one solution / model: 1.82, 1.84, 1.77, 1.57. Side accuracy 0.721 (analytic solution 0: 0.593). Review 2027-01-01: the model row could be recomputed on the same 66% of the events.
+
+\begin{table}
+\caption{\label{tab:direction}Median angle, in degrees, between the reconstructed and the true direction of a $\tau$ lepton in the simulation, for the decay modes of the $\tau$ lepton. The analytic solution exists for 66\% of the events and is given for one of its two solutions and for the solution closer to the true direction.}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Method & $e\nu\bar{\nu}$ & $\mu\nu\bar{\nu}$ & $\pi\nu$ & $\rho\nu$ \\
+\hline
+Analytic, one solution & 2.08 & 1.94 & 1.45 & 1.44 \\
+Analytic, closer solution & 1.40 & 1.27 & 0.64 & 0.79 \\
+Model & 1.14 & 1.05 & 0.82 & 0.92 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The model of the $\tau$ directions is trained on simulated events with the spin correlations of the standard model. Two further models of the $\tau$ directions are trained with the same procedure on the \PYTHIA{} samples of Sec.~\ref{sec:simulation}, one with spin correlations and one with unpolarized and uncorrelated $\tau$ decays, and are applied to the nominal samples with the nominal classifier. The expected uncertainties of the 15 coefficients agree within 1\% for the three models.
+% Spin-prior test (STATUS "Closed", 2026-12-06/07): expected significances spin-off / Pythia SM / nominal: W 15.6 / 15.6 / 15.7, CHSH 4.7 / 4.7 / 4.7, steering 8.4 / 8.4 / 8.5.
 
 \section{Extraction of the spin density matrix}
 \label{sec:extraction}

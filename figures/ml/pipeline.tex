@@ -1,0 +1,131 @@
+% Schematic of the two EveNet models (Sec. VII). Compiled with main.tex through
+% \input (standalone package); it also compiles alone to a PDF for a journal:
+%   pdflatex pipeline.tex   (in figures/ml)
+% Drawn at the final size (two-column width, 17.8 cm) in the font of the paper.
+% Data flow checked against evenet/network/evenet_model.py (review 2027-01-01):
+% event quantities are embedded and enter after the point-edge transformer; in (b)
+% two noised tau tokens pass through the transformer together with the particles.
+\documentclass[10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+
+
+\begin{document}
+\definecolor{cls}{RGB}{38,84,150}     % classifier
+\definecolor{nu}{RGB}{150,72,30}      % model of the tau directions
+% marker of a component with newly initialized layers
+\providecommand{\newmark}[1]{\fill (#1.north west) -- ++(0.22,0) -- ++(-0.22,-0.22) -- cycle;}
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >={Stealth[length=1.7mm,width=1.4mm]},
+    line width=0.45pt,
+    lab/.style={draw, fill=black!8, anchor=west, minimum width=27mm, minimum height=7mm,
+                inner sep=0pt, font=\footnotesize\bfseries},
+    cont/.style={draw, anchor=west, minimum width=33mm, minimum height=7mm, inner sep=0pt},
+    emb/.style={draw, fill=white, minimum width=17mm, minimum height=7mm, inner sep=0pt},
+    pet/.style={draw, fill=black!8, align=center, minimum width=20mm, inner sep=0pt},
+    hd/.style={draw, align=center, minimum width=21mm, inner sep=0pt},
+    ttl/.style={anchor=south west, inner sep=0pt, font=\small},
+    otl/.style={inner sep=0pt, font=\small\bfseries},
+    frm/.style={draw=black!55, densely dashed, rounded corners=2pt, line width=0.4pt},
+    frl/.style={anchor=south east, inner sep=0pt, text=black!70},
+  ]
+  \def\xe{7.25}    % embedding column
+  \def\xp{9.50}    % transformer column
+  \def\xh{11.90}   % head column
+  \def\fl{6.20} \def\fr{13.15}   % frame
+
+  % =============================================================== (a)
+  \def\ya{5.55}
+  \draw[frm] (\fl,\ya-0.98) rectangle (\fr,\ya+0.98);
+  \node[frl] at (\fr,\ya+1.06) {pretrained EveNet, all parameters retrained};
+
+  \node[lab]  (pa)  at (0,\ya+0.48) {Particles};
+  \node[cont] (pac) at (pa.east) {$E$, $\vec{p}$, charge, $e/\mu$ ID, \dots};
+  \node[lab]  (ea)  at (0,\ya-0.48) {Event quantities};
+  \node[cont] (eac) at (ea.east) {$E_{\mathrm{vis}}$, far photons, \dots};
+  \node[ttl] at ($(pa.north west)+(0,0.16)$) {(a)\ \ Classification of the decay modes};
+
+  \node[emb] (epa) at (\xe,\ya+0.48) {Embedding};
+  \node[emb] (eea) at (\xe,\ya-0.48) {Embedding};
+  \node[pet, minimum height=8.6mm] (ta) at (\xp,\ya+0.48) {Point-edge\\ transformer};
+  \node[hd, draw=cls, fill=cls!12, minimum height=16.6mm] (h1) at (\xh,\ya) {Classification\\ head};
+  \newmark{epa}\newmark{eea}\newmark{h1}
+  \draw[->] (pac) -- (epa);
+  \draw[->] (eac) -- (eea);
+  \draw[->] (epa) -- (ta);
+  \draw[->] (ta.east) -- (ta.east -| h1.west);
+  \draw[->] (eea.east) -- (eea.east -| h1.west);
+  \draw[->] (h1.east) -- ++(0.55,0);
+
+  % class scores: 4 x 4 pair classes (rows tau+, columns tau-) and the two other classes
+  \def\gs{0.35}
+  \begin{scope}[shift={($(h1.east)+(1.62,0.66)$)}]
+    \node[otl, text=cls, anchor=south west] at (-0.40,0.16) {Class scores};
+    \fill[cls!12] (0,0) rectangle (4*\gs,-4*\gs);
+    \fill[cls] (3*\gs,-2*\gs) rectangle ++(\gs,-\gs);
+    \draw[draw=cls, line width=0.3pt, step=\gs] (0,-4*\gs) grid (4*\gs,0);
+    \foreach \r/\t in {0/e,1/\mu,2/\pi,3/\rho}
+      \node[anchor=east, inner sep=0pt] at (-0.08,-\r*\gs-0.5*\gs) {$\t$};
+    \foreach \c/\t in {0/e,1/\mu,2/\pi,3/\rho}
+      \node[anchor=base, inner sep=0pt] at (\c*\gs+0.5*\gs,-4*\gs-0.28) {$\t$};
+    \node[rotate=90, anchor=south, inner sep=0pt] at (-0.38,-2*\gs) {$\tau^{+}$ decay};
+    \node[anchor=north, inner sep=0pt] at (2*\gs,-4*\gs-0.40) {$\tau^{-}$ decay};
+    \coordinate (gb) at (2*\gs,-3*\gs);
+    \foreach \r/\t in {1/{other $\tau\tau$},2/{$\ell\ell$}} {
+      \filldraw[draw=cls, line width=0.3pt, fill=cls!12] (4*\gs+0.16,-\r*\gs+0.5*\gs-0.06) rectangle ++(\gs,-\gs);
+      \node[anchor=west, inner sep=0pt] at (5*\gs+0.24,-\r*\gs-0.06) {\t};
+    }
+    \coordinate (gr) at (4*\gs+0.16+0.5*\gs,-2.5*\gs-0.06);
+  \end{scope}
+
+  % =============================================================== (b)
+  \def\yb{1.55}
+  \draw[frm] (\fl,\yb-1.43) rectangle (\fr,\yb+1.43);
+
+  \node[lab]  (pb)  at (0,\yb+0.93) {Particles};
+  \node[cont] (pbc) at (pb.east) {$E$, $\vec{p}$, charge};
+  \node[lab]  (nb)  at (0,\yb) {Noise};
+  \node[cont] (nbc) at (nb.east) {two angles for each $\tau$};
+  \node[lab]  (eb)  at (0,\yb-0.93) {Event quantities};
+  \node[cont] (ebc) at (eb.east) {$E_{\mathrm{vis}}$, lead.\ track $d_{0}$, \dots};
+  \node[ttl] at ($(pb.north west)+(0,0.16)$) {(b)\ \ Reconstruction of the $\tau$ directions};
+
+  \node[emb] (enb) at (\xe,\yb) {Embedding};
+  \node[emb] (eeb) at (\xe,\yb-0.93) {Embedding};
+  \node[pet, minimum height=16.3mm] (tb) at (\xp,\yb+0.465) {Point-edge\\ transformer};
+  \node[hd, draw=nu, fill=nu!12, minimum height=25.6mm] (h2) at (\xh,\yb) {Generative\\ head\\ {\scriptsize (diffusion)}};
+  \newmark{enb}\newmark{eeb}\newmark{h2}
+  \draw[->] (pbc.east) -- (pbc.east -| tb.west);
+  \draw[->] (nbc) -- (enb);
+  \draw[->] (ebc) -- (eeb);
+  \draw[->] (enb.east) -- (enb.east -| tb.west);
+  \draw[->] (tb.east) -- (tb.east -| h2.west);
+  \draw[->] (eeb.east) -- (eeb.east -| h2.west);
+  \draw[->] (h2.east) -- ++(0.55,0);
+
+  % tau directions: leading track and the generated directions
+  \begin{scope}[shift={($(h2.east)+(0.85,-0.55)$)}]
+    \node[otl, text=nu, anchor=south west] at (0,1.62) {$\tau$ directions};
+    \draw[line width=0.7pt] (0,0) -- (6:2.50);
+    \draw[draw=nu, densely dashed] (0,0) -- (34:2.05);
+    \foreach \a/\d in {27/2.05,31/2.22,34/1.98,36/2.30,38/2.10,40/1.90,33/2.42,
+                       30/1.86,42/2.18,37/2.48,32/1.68,44/1.98,25/2.32,39/1.72,
+                       29/2.52,35/2.16}
+      \fill[nu] (\a:\d) circle (0.8pt);
+    \draw[line width=0.3pt] (6:1.00) arc (6:34:1.00);
+    \node[anchor=west, inner sep=0pt] at (24:1.12) {$\Delta\theta,\,\Delta\phi$};
+    \node[anchor=north east, inner sep=0pt] at ($(6:2.50)+(0,-0.24)$) {leading track};
+    \node[anchor=north west, inner sep=0pt, text=nu] at (0,-0.50) {10 steps, 16 samples};
+  \end{scope}
+
+  % =============================================================== class condition, legend
+  \draw[->, draw=cls] (gb) ++(0,-1.42) coordinate (gc) -- ++(0,-0.40) -| (h2.north)
+    node[pos=0.25, above, inner sep=2pt, text=cls] {assigned class};
+  \fill (\fl,\yb-1.62) -- ++(0.22,0) -- ++(-0.22,-0.22) -- cycle;
+  \node[anchor=west, inner sep=0pt] at (\fl+0.32,\yb-1.73) {contains newly initialized layers};
+\end{tikzpicture}
+\end{document}

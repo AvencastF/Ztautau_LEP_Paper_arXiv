@@ -1,6 +1,9 @@
 \documentclass[reprint,superscriptaddress,nofootinbib,amsmath,amssymb,aps,floatfix,prx]{revtex4-2}
 \usepackage[T1]{fontenc}
 \usepackage{graphicx,bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{standalone}
 \usepackage{siunitx}
 \usepackage[hidelinks]{hyperref}
 
@@ -421,8 +424,14 @@ The momentum and the polar angle of the leading tracks of the selected events ar
 \section{Reconstruction with the foundation model}
 \label{sec:reconstruction}
 
-Two quantities are needed for each selected event to apply the decay method of Sec.~\ref{sec:decay-method}: the decay mode of each $\tau$ lepton, which determines its polarimeter vector, and the directions of the two $\tau$ leptons, which define their rest frames and the helicity basis. Both are obtained with models based on \EveNet~\cite{evenet}. The first model classifies the decay modes of the $\tau$ pair, and the second one generates the directions of the two $\tau$ leptons. The approach extends the one of Ref.~\cite{tau_ml}, where a generative model reconstructed the neutrinos of $\tau$ pairs in simulated collisions at the LHC.
+Two quantities are needed for each selected event to apply the decay method of Sec.~\ref{sec:decay-method}: the decay mode of each $\tau$ lepton, which determines its polarimeter vector, and the directions of the two $\tau$ leptons, which define their rest frames and the helicity basis. Both are obtained with models based on \EveNet~\cite{evenet}. The first model classifies the decay modes of the $\tau$ pair, and the second one generates the directions of the two $\tau$ leptons. The two models are shown in Fig.~\ref{fig:ml-pipeline}. The approach extends the one of Ref.~\cite{tau_ml}, where a generative model reconstructed the neutrinos of $\tau$ pairs in simulated collisions at the LHC.
 % Sources: evenet-ztautau-delphi (models of record trained at 3c14f62; origin/main c2f5f57), Ztautau/configs/converter.yaml (classifier, input set G), converter-neutrino.yaml (neutrino head A2), train-classification.yaml, train-neutrino.yaml, predict.yaml; run folders /pscratch/sd/a/avencast/Ztautau/ml-runs/nominal_{cls,nu}-ckpt_20261204 (logs, eval-ordered/, eval-nu/); tau_analysis main-dev spinfit/convert (use in the fit). Fact sheet of 2027-01-01.
+
+\begin{figure*}
+\centering
+\input{figures/ml/pipeline.tex}
+\caption{\label{fig:ml-pipeline}The two models of this section. Each starts from the pretrained \EveNet{} model~\cite{evenet}, and all its parameters are retrained; the marked components contain newly initialized layers. The event quantities enter after the point-edge transformer. In (b) the directions of the two $\tau$ leptons are generated from noise in ten diffusion steps, conditioned on the class assigned in (a), which is the generated class in the training, and 16 samples are drawn per event.}
+\end{figure*}
 
 \subsection{Model and training}
 \label{sec:ml-model}

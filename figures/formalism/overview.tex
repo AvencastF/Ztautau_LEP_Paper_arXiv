@@ -1,0 +1,97 @@
+% Overview of the measurement (Fig. 1): (a) production and decay of the tau pair with the
+% polarimeter vectors and the helicity basis; (b) the tau+ rest frame with the same axes.
+% Compiled with main.tex through \input (standalone package); it also compiles
+% alone to a PDF:  pdflatex overview.tex
+% Conventions of Sec. II: k along the tau+, z along the electron beam, Theta the
+% angle of the tau- to z, r = (z + k cos Theta)/sin Theta, n = r x k (out of the page). Panel (b) is the triad of (a) rotated by 130 degrees in the plane.
+% The decay in (b) is evaluated from Eq. (rho-polarimeter) in the tau rest frame for a pion
+% emitted at 60 degrees to the rho direction in the rho rest frame (m_rho = 0.775 GeV):
+% relative to the neutrino, pi+ at 153, pi0 at -110, H at 106 degrees, h+ = -H; the decay is
+% drawn in the r-k plane, rotated by 134 degrees, with lengths proportional to the momenta
+% (0.72, 0.68, 0.33 GeV for nubar, pi+, pi0).
+\documentclass[10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\begin{document}
+\definecolor{axis}{RGB}{38,84,150}     % helicity axes, correlations
+\definecolor{pol}{RGB}{150,72,30}      % polarimeter vectors
+\begin{tikzpicture}[
+    font=\small,
+    >={Stealth[length=2.0mm,width=1.6mm]},
+    line width=0.5pt,
+    tau/.style={circle, draw, fill=white, inner sep=0pt, minimum size=5.4mm, line width=0.6pt},
+    ax/.style={->, draw=axis, line width=0.9pt},
+    axl/.style={text=axis, inner sep=1.5pt},
+    prod/.style={->, draw=black!75, line width=0.5pt},
+    hv/.style={->, draw=pol, line width=1.2pt},
+    ttl/.style={anchor=south west, inner sep=0pt},
+  ]
+  \def\Th{40}
+  % =============================================================== (a) production and decay
+  \coordinate (O) at (3.75,3.05);
+  \coordinate (tm) at ($(O)+({180-\Th}:2.15)$);
+  \coordinate (tp) at ($(O)+({-\Th}:2.45)$);
+  % beams
+  \draw[black!75, line width=0.7pt] (0.2,3.05) -- (7.3,3.05);
+  \draw[->, black!75, line width=0.7pt] (7.3,3.05) -- (5.9,3.05);
+  \draw[->, black!75, line width=0.7pt] (0.2,3.05) -- (1.6,3.05);
+  \node[anchor=north, inner sep=3pt] at (6.85,3.05) {$e^{-}$};
+  \node[anchor=north, inner sep=3pt] at (0.65,3.05) {$e^{+}$};
+  \draw[ax] (7.0,3.42) -- (5.9,3.42) node[axl, pos=0.5, above] {$\hat{z}$};
+  % tau pair with its spins
+  \draw[line width=0.6pt] (tm) -- (tp);
+  \node[circle, draw, fill=white, inner sep=1.2pt] at (O) {$Z$};
+  \draw[line width=0.4pt] ($(O)+(180:0.95)$) arc (180:{180-\Th}:0.95);
+  \node[inner sep=1pt] at ($(O)+({180-0.5*\Th}:1.25)$) {$\Theta$};
+  \node[tau] (bm) at (tm) {};
+  \node[tau] (bp) at (tp) {};
+  \draw[->, line width=1.0pt] ($(tm)+(0,-0.19)$) -- ($(tm)+(0,0.19)$);
+  \draw[->, line width=1.0pt] ($(tp)+(0,0.19)$) -- ($(tp)+(0,-0.19)$);
+  \node[anchor=south west, inner sep=2pt] at ($(tm)+(0.22,0.12)$) {$\tau^{-}$};
+  \node[anchor=south west, inner sep=2pt] at ($(tp)+(0.22,0.12)$) {$\tau^{+}$};
+  % decay of the tau-: pi- nu, h- along the pion
+  \draw[prod] (bm) -- ++(170:1.55) node[left, inner sep=2pt] {$\pi^{-}$};
+  \draw[prod, densely dashed] (bm) -- ++(118:1.05) node[above, inner sep=2pt] {$\nu_{\tau}$};
+  \draw[hv] ($(tm)+(170:0.27)+(0,0.13)$) -- ++(170:0.85) node[above, pos=0.55, inner sep=2.5pt, text=pol] {$\mathbf{h}^{-}$};
+  % decay of the tau+: pi+ pi0 nu
+  \draw[prod] (bp) -- ++(-78:1.00) node[below, inner sep=2pt] {$\pi^{+}$};
+  \draw[prod] (bp) -- ++(-42:1.00) node[right, inner sep=2pt] {$\pi^{0}$};
+  \draw[prod, densely dashed] (bp) -- ++(8:0.90) node[right, inner sep=2pt] {$\bar{\nu}_{\tau}$};
+  \draw[hv] ($(tp)+(-118:0.27)$) -- ++(-118:0.85) node[left, pos=0.7, inner sep=2.5pt, text=pol] {$\mathbf{h}^{+}$};
+  % helicity basis
+  \coordinate (B) at ($(O)+({-\Th}:1.05)$);   % on the line of the tau+
+  \draw[ax] (B) -- ++({-\Th}:0.80) node[axl, above right, pos=0.6] {$\hat{k}$};
+  \draw[ax] (B) -- ++({-90-\Th}:0.80) node[axl, below] {$\hat{r}$};
+  % n out of the page: a dot in a circle at the common vertex
+  \draw[draw=axis, fill=white, line width=0.7pt] (B) circle (0.115);
+  \fill[axis] (B) circle (1.1pt);
+  \node[axl, anchor=south] at ($(B)+(0.02,0.13)$) {$\hat{n}$};
+
+  \node[ttl] at (0.2,5.95) {(a)\ \ $\tau^{+}\tau^{-}$ rest frame};
+  \draw[black!55, densely dashed, line width=0.4pt] (tp) circle (1.42);
+
+  % =============================================================== (b) tau+ rest frame
+  % the same triad, rotated in the plane so that k points up: r to the right, n towards the viewer
+  \coordinate (C) at (13.6,3.05);
+  \def\R{2.65}
+  \draw[black!55, densely dashed, line width=0.4pt] ($(tp)+(72:1.42)$) -- ($(C)+(103:\R)$);
+  \draw[black!55, densely dashed, line width=0.4pt] ($(tp)+(-72:1.42)$) -- ($(C)+(-103:\R)$);
+  \draw[fill=white, draw=black!70, dashed, line width=0.7pt] (C) circle (\R);
+  \node[ttl] at (10.0,5.95) {(b)\ \ $\tau^{+}$ rest frame};
+  \coordinate (P) at ($(C)+(-0.35,-0.80)$);
+  \draw[ax] (P) -- ++(2.30,0)       node[axl, right] {$\hat{r}$};
+  \draw[ax] (P) -- ++(0,2.30)       node[axl, above] {$\hat{k}$};
+  \draw[ax] (P) -- ++(-1.10,-0.86)  node[axl, below left] {$\hat{n}$};
+  % decay tau+ -> pi+ pi0 nubar and its polarimeter vector
+  \draw[prod, densely dashed] (P) -- ++(134:1.42) node[above left, inner sep=1pt] {$\bar{\nu}_{\tau}$};
+  \draw[prod] (P) -- ++(-73:1.35) node[right, inner sep=3pt, pos=0.85] {$\pi^{+}$};
+  \draw[prod] (P) -- ++(24:0.66) node[right, inner sep=2pt] {$\pi^{0}$};
+  \draw[hv] (P) -- ++(60:1.95) node[right, inner sep=3pt, text=pol] {$\mathbf{h}^{+}$};
+  \draw[pol, line width=0.4pt] ($(P)+(90:1.05)$) arc (90:60:1.05);
+  \node[text=pol, inner sep=1pt] at ($(P)+(75:1.32)$) {$\theta^{+}_{k}$};
+  \fill (P) circle (1.5pt);
+  \node[inner sep=0pt, text=pol] at ($(C)+(0.55,-\R-0.40)$) {$\cos\theta^{+}_{i}=\mathbf{h}^{+}\!\cdot\hat{e}_{i}$};
+\end{tikzpicture}
+\end{document}

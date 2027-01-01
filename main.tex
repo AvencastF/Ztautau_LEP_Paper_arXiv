@@ -654,6 +654,64 @@ $\pi^{0}$ reconstruction & 1992 & 1993 & 1994 & 1995 \\
 \section{Systematic uncertainties}
 \label{sec:systematics}
 
+Each source of systematic uncertainty is a nuisance parameter $\theta$ of the fit of Sec.~\ref{sec:extraction}, with a Gaussian constraint of unit width. The values $\theta=\pm1$ correspond to the prediction with the source changed by its uncertainty, and the prediction is interpolated between them and extrapolated beyond them~\cite{histfactory}. There are 26 nuisance parameters, and two further sources are taken from the literature. The uncertainty of each coefficient is divided into the contributions of the data, of the simulated events, and of each nuisance parameter as described in Appendix~\ref{app:fit}. The statistical uncertainty is the contribution of the data, which includes the uncertainties of the 30 correction factors. The contributions are summarized in Table~\ref{tab:systematics}.
+% fit-config-pruned.yaml systematics.settings: constraint gaussian, interpolation norm 4 / shape 4 (HistFactory code 4, as in TRExFitter); 26 nuisance parameters + 2 external terms (results.json nuisance_values, fixed_terms.external). Decomposition: modes.error_decomposition (Pinto et al.); "Stat. is the share of the data (the free factors in it, as they have no constraint)", spinfit/README.md.
+
+\paragraph*{Simulated events.} The finite number of simulated events enters the fit through the covariance $V_{\mathrm{sim}}$ of Eq.~(\ref{eq:estimating}). It is the largest systematic uncertainty of the coefficients other than \Bp{k} and \Bm{k}.
+
+\paragraph*{Calibration.} Nine sources describe the calibration of Sec.~\ref{sec:calibration}: the scale, the sagitta, the resolution, and the tails of the resolution of the track momentum, the radiative tail of the electron momentum, the energy in the HPC associated with the tracks, the scale and the energy dependence of the photon energy, and the ionization in the TPC. For each of them the selection, the classification, and the reconstruction of the $\tau$ directions are repeated on the simulation with the constants of that source changed by their total uncertainties, and the change of the predicted distributions gives the prediction at $\theta=\pm1$. The energy in the HPC, the photon energy, and the ionization are changed in both directions. The momentum scale, the sagitta, and the resolution are changed in one direction, and the opposite variation is taken as its mirror. For the tails of the momentum resolution and the radiative tail of the electron momentum, an alternative parametrization is used in the same way. The classifier and the model of the $\tau$ directions are not trained again.
+% Sources of kind sample (spinfit/templates.py): momentum_scale, sagitta, momentum_resolution, momentum_tails, electron_tail (one-sided, mirrored), hpc_ele, dedx, photon_tilt (two-sided), hpc_photon (as run). Productions syst-<v>_{skim,predictions}_20261207 and syst-dedx_{up,down}_20261206 (docs/STATUS.md); constants Chen-Hua 4ba8b62; frozen models cls G ep17, nu A2 ep119.
+
+\paragraph*{Lepton identification.} The efficiencies of the electron and of the muon identification in the simulation are corrected with the factors of Sec.~\ref{sec:calibration}. The corrections are changed by their uncertainties, with one nuisance parameter for the electrons and one for the muons.
+% Sources el_id, mu_id (kind weights: id_weight_<group>_up / _down, two-sided).
+
+\paragraph*{Momentum dependence of the classification.} The correction factors of Sec.~\ref{sec:fit-factors} do not depend on the momentum of the particles. For each of the four assigned decay modes, a nuisance parameter changes the weight of the simulated $\tau$ leptons linearly in $x=p/E_{\mathrm{beam}}$, where $p$ is the momentum of the leading track, by $1+r\theta\,(x-\langle x\rangle)$. The values of $r$ are 0.26 for $e\nu\bar{\nu}$, 0.28 for $\mu\nu\bar{\nu}$, 0.08 for $\pi\nu$, and 0.07 for $\rho\nu$. They are the slopes of the ratio of the data to the fitted simulation for the events outside the signal angular range, with their uncertainties added in quadrature. These sources give the largest systematic uncertainty of \Bp{k} and \Bm{k}, for which the distributions of $\cos\theta^{\pm}_{k}$ are correlated with the momentum.
+% Sources id_slope_{e,mu,pi,rho} (kind slope, nuisance.py; relative 0.257, 0.276, 0.084, 0.074). Size: post-fit data/MC slope in the angular control region of the control fit (+) its error, years pooled (systematics_table_pruned_28.md rows 1-4: pi -0.057 +- 0.062, mu -0.270 +- 0.060, rho -0.048 +- 0.057, e -0.248 +- 0.066; debug-toys/slope_size.json; owner decisions 2026-11-24 and 2026-12-07).
+
+\paragraph*{Response of the classifier.} Of the 14 factors of the classifier response that are fixed to one (Sec.~\ref{sec:fit-factors}), six are changed by a factor of 1.5 in both directions: those of the assignments $\pi\to\rho$, $\pi\to e$, $\pi\to\mu$, $\rho\to e$, $\mu\to\rho$, and $K\to\rho$, where $K$ denotes the one-prong decays with a kaon. The same variation is applied to the ratio of the factor of $K\to\pi$ to the factor of the correct assignment of $\pi\nu$. The fitted factors of the classifier response in Table~\ref{tab:factors} are between 0.77 and 1.19, inside this range. The factors of the assignments between $e\nu\bar{\nu}$ and $\mu\nu\bar{\nu}$ and of the other one-prong decays assigned to a leptonic mode are kept at one.
+% Sources mig_pi_to_rho, mig_kaon_to_rho, mig_kaon_to_pi, mig_pi_to_mu, mig_pi_to_e, mig_rho_to_e, mig_mu_to_rho (kind factor, up 1.5, down 0.6667).
+
+\paragraph*{Background.} The $\mu^{+}\mu^{-}$, Bhabha, and $\gamma\gamma\to\ell^{+}\ell^{-}$ events have a common normalization factor. The contributions of the Bhabha and of the $\gamma\gamma\to\ell^{+}\ell^{-}$ events relative to it are changed by 50\%, with one nuisance parameter each.
+% Sources ll_composition_bhabha, ll_composition_yyll (kind process, relative 0.5; owner 2026-12-07).
+
+\paragraph*{Branching fractions.} The branching fraction of $\tau\to\pi\pi^{0}\nu$ is changed by its uncertainty of 0.35\%~\cite{pdg}.
+% Source br_rho (true_yield rho, relative 0.0035; 0.2549 +- 0.0009).
+
+\paragraph*{Modeling of the other decays.} The $\tau$ leptons that decay to $\pi2\pi^{0}\nu$ and to the other one-prong modes without a kaon are a background in the $\pi\nu$ and $\rho\nu$ classes, and their polarimeter vectors in Eq.~(\ref{eq:spin-weight}) depend on the model of the decay in the generator. The polarimeter vectors of these decays are scaled by $\pm7\%$. This corresponds to the largest uncertainty assigned to the modeling of the $a_{1}$ decays in the measurements of the $\tau$ polarization at LEP, 0.010 on the polarization measured in the $\tau\to a_{1}\nu$ channel~\cite{l3_pol}, relative to the polarization; the other experiments assigned 1\% to 5\%~\cite{delphi_pol,aleph_pol,opal_pol}. It is the largest systematic uncertainty of \witness{}, \steering{}, and \Bellx{\max}, and the second largest, after the simulated events, of \Cij{nn}, \Cij{rr}, and \Cij{kk}.
+% Source a1_modelling (kind analyser, relative 0.07). systematics_table_pruned_28.md row 6: DELPHI EPJC 14 (2000) 585 Sec. 6.5 (~1%), OPAL EPJC 21 (2001) 1 Table 7 (~3.5%), ALEPH EPJC 20 (2001) 401 Table 2 (~5%), L3 PLB 429 (1998) 387 Sec. 4 (~7%).
+
+\paragraph*{Radiative corrections.} The uncertainty from initial-state radiation on the transverse spin correlations was evaluated in Ref.~\cite{aleph_transverse} as 0.002 for \CTT{} and 0.001 for \CTN{}. We assign these values to \Cij{nn} and \Cij{rr}, with opposite signs, and to \Cij{nr} and \Cij{rn}. The uncertainty from radiation in the $\tau$ decays on the polarization was evaluated in Refs.~\cite{delphi_pol,opal_pol,l3_pol}, with values up to 0.002. We assign the largest, 0.002~\cite{l3_pol}, to \Bp{k} and \Bm{k}, fully correlated. These two sources are added to the covariance of the coefficients and have no nuisance parameter.
+% External terms isr and decay_radiation (results.json fixed_terms.external). ALEPH PLB 405 (1997) 191 Table 3 row ISR; L3 PLB 429 (1998) 387 Sec. 4, DELPHI EPJC 14 (2000) 585 Tables 5 and 8, OPAL EPJC 21 (2001) 1 Table 7 (larger value taken).
+
+\paragraph*{Other sources.} The branching fractions of $\tau\to e\nu\bar{\nu}$, $\tau\to\mu\nu\bar{\nu}$, and $\tau\to\pi\nu$, the normalization of the hadronic background, and the factors of the assignments $\rho\to\mu$ and $e\to\rho$ were also varied. Each of them changes every coefficient by less than 3\% of its statistical uncertainty, and they are not included in the fit.
+% final_results/pruning/pruning_table.md (largest effect per quantity: 0.026 sigma_stat observed; rule: all of pre-fit impact, post-fit impact and share below 0.02 sigma_stat; closure 28 vs 34 sources: centrals <= 0.008 sigma_stat).
+
+The fitted values of the nuisance parameters are within 0.73 of zero. The fit reduces the uncertainties of eight nuisance parameters to less than half of their initial values, most strongly those of the momentum dependence for the leptonic decays, to 0.17 and 0.23. The total systematic uncertainty is between 15\% and 23\% of the statistical uncertainty for the coefficients other than \Bp{k} and \Bm{k}, and 53\% for these two. For \witness{}, \steering{}, and \Bellx{\max} it is 27\%, 28\%, and 25\% of the statistical uncertainty. The systematic uncertainties of \Bp{k} and \Bm{k} have a correlation of 0.93, those of \Cij{nn}, \Cij{rr}, and \Cij{kk} have correlations of magnitude 0.4, and all others are below 0.3.
+% results.json nuisance_values: largest |theta| 0.725 (el_id); nuisance_errors below 0.5: id_slope_mu 0.17, id_slope_e 0.23, hpc_photon 0.30, ll_composition_bhabha 0.35, el_id 0.36, photon_tilt 0.40, dedx 0.44, momentum_resolution 0.44. Reviewer 2027-01-01: a1 versus simulated events: C_nn 0.0048 / 0.0077, C_rr 0.0056 / 0.0083, C_kk 0.0079 / 0.0081. LEP a1 modelling: L3 0.010 on P_tau (a1 channel, P_tau 0.148), ALEPH Table 2 0.70% on A_tau, OPAL Table 7 0.5%, DELPHI Sec. 6.5 0.0015. Decay radiation: L3 0.002 (pi nu), DELPHI 0.001, OPAL 0.1% (a1 channel). Owner 2027-01-01: the B_k pull offset of Sec. VIII is a fluctuation; no systematic. Not varied: a1 and kaon branching fractions, e<->mu, a1->e/mu, K->e/mu elements, beam energy, tau mass. systematics.json systematic.over_statistical (observed): B 0.15-0.16 (n, r), 0.53 (k); C 0.15-0.23; W 0.0257/0.0950, steering 0.0151/0.0546, chsh 0.0280/0.1099.
+
+\begin{table*}
+\caption{\label{tab:systematics}Uncertainties of the measured coefficients and of \witness{}, \steering{}, and \Bellx{\max}. For the coefficients the largest value of each group is given, so that the rows do not add up to the total in quadrature. The uncertainties of \steering{} and \Bellx{\max} are propagated linearly at the measured coefficients.}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+Source & $B^{\pm}_{n}$, $B^{\pm}_{r}$ & $B^{\pm}_{k}$ & \Cij{ij} & \witness{} & \steering{} & \Bellx{\max} \\
+\hline
+Simulated events & 0.003 & 0.003 & 0.009 & 0.014 & 0.008 & 0.017 \\
+Calibration & $<0.001$ & 0.003 & 0.003 & 0.007 & 0.004 & 0.007 \\
+Lepton identification & $<0.001$ & $<0.001$ & 0.001 & 0.003 & 0.002 & 0.003 \\
+Momentum dependence of the classification & $<0.001$ & 0.010 & 0.003 & 0.003 & 0.002 & 0.004 \\
+Response of the classifier & 0.001 & 0.003 & 0.003 & 0.006 & 0.004 & 0.006 \\
+Background & $<0.001$ & $<0.001$ & 0.001 & 0.001 & 0.001 & 0.001 \\
+Branching fractions & $<0.001$ & $<0.001$ & 0.001 & 0.001 & 0.001 & 0.002 \\
+Modeling of the other decays & $<0.001$ & 0.001 & 0.008 & 0.018 & 0.011 & 0.020 \\
+Radiative corrections & & 0.002 & 0.002 & 0.004 & 0.002 & 0.002 \\
+\hline
+Total systematic & 0.003 & 0.012 & 0.012 & 0.026 & 0.015 & 0.028 \\
+Statistical & 0.020 & 0.022 & 0.058 & 0.095 & 0.055 & 0.110 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+% Table tab:systematics: fit-observed-calibsyst/systematics.json (observed fit, pruned 28 sources), groups[*].covariance; coefficients: largest sqrt(diag) within B_n/B_r, B_k, C_ij; W, steering, chsh by linear propagation at the fitted coefficients (reproduces the record: W 0.0257, steering 0.0151, chsh 0.0280; stat 0.0950, 0.0546, 0.1099). Unrounded rows (Bnr, Bk, Cmax, W, S, Bmax): mc_stat 0.0030 0.0034 0.0088 0.0143 0.0082 0.0166; calibration 0.0003 0.0030 0.0027 0.0066 0.0039 0.0069; lepton ID 0.0001 0.0002 0.0014 0.0028 0.0017 0.0033; slopes 0.0005 0.0101 0.0026 0.0029 0.0020 0.0043; migration 0.0010 0.0029 0.0027 0.0064 0.0037 0.0062; background 0.0000 0.0002 0.0006 0.0010 0.0006 0.0012; branching 0.0001 0.0000 0.0007 0.0014 0.0009 0.0017; a1 0.0001 0.0006 0.0079 0.0184 0.0109 0.0196; external 0 0.0020 0.0020 0.0040 0.0019 0.0024; systematic 0.0031 0.0116 0.0123 0.0257 0.0151 0.0280; statistical 0.0198 0.0220 0.0585 0.0950 0.0546 0.1099.
+
 \section{Results}
 \label{sec:results}
 

@@ -98,13 +98,13 @@
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \item Restyle for the journal: the selection figures of Sec.~VI and Figs.~\ref{fig:class-yields}, \ref{fig:fit-single}, and \ref{fig:fit-observables} of Sec.~VIII.
 \item Nuisance-parameter pulls and impacts (Sec.~IX): redraw with the values of the full fit; the existing plots show the fit of the control regions.
-\item Results: the 15 coefficients against the SM reference; \witness{}, \steering{}, and \Bellx{\max} against their thresholds; distributions of the pseudo-experiments for the significances.
+\item Results: the 15 coefficients against the SM reference; \witness{}, \steering{}, \Bellx{\max}, and \Bellx{\mathrm{avg}} against their thresholds; distributions of the pseudo-experiments for the significances.
 \item Optional for Sec.~VII: confusion matrix of the classifier, resolution of the $\tau$ directions.
 \end{itemize}
 \noindent\textit{Tables}
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \item Results: the 15 coefficients with statistical and systematic uncertainties, and their correlation matrix.
-\item Results: \witness{}, \steering{}, \Bellx{\max}, \CTT{}, and \CTN{} with significances.
+\item Results: \witness{}, \steering{}, \Bellx{\max}, \Bellx{\mathrm{avg}}, \CTT{}, and \CTN{} with significances.
 \item Numbers of events used in the training and in the fit (Sec.~IV or VII).
 \end{itemize}
 \noindent\textit{Checks}
@@ -657,7 +657,7 @@ With $n$ the numbers of events observed in the bins, the parameters $\alpha$ are
 where $V$ is the covariance matrix of the bins~\cite{wedderburn,mccullagh}, and each nuisance parameter contributes $-\theta$ from its Gaussian constraint. $V_{\mathrm{data}}$ is the covariance of the numbers of observed events. It is not diagonal: an event enters the 15 observables and one bin of a control region, and its 16 solutions are treated as fully correlated. The finite number of simulated events~\cite{barlow_beeston} is included as the covariance $V_{\mathrm{sim}}$. The term $\Delta$ corrects the bias that arises because the prediction and its dependence on the coefficients are calculated with the same simulated events. It increases the uncertainties of the coefficients by 0.3\% to 0.7\%, and by 1.2\% for \Cij{kk}. The expressions for $V$, for $\Delta$, and for the covariance of the fitted parameters are given in Appendix~\ref{app:fit}.
 % model.py (covariance, estimating equation, template noise, leverage). template_noise: errors_corrected / errors_uncorrected = 1.0025-1.0072 for 14 coefficients and 1.0124 for C_kk; largest attenuation eigenvalue 0.015.
 
-The uncertainty of each coefficient is divided into the contributions of the data, of the simulated events, and of each nuisance parameter as described in Appendix~\ref{app:fit}. The statistical uncertainty is the contribution of the data, which includes the uncertainties of the 30 correction factors. The contributions of the simulated events and of the nuisance parameters are systematic uncertainties and are discussed in Sec.~\ref{sec:systematics}.
+The uncertainty of each coefficient is divided into the contributions of the data, of the simulated events, and of each nuisance parameter as described in Appendix~\ref{app:fit}. The statistical uncertainty is the contribution of the data, which includes the uncertainties of the 30 correction factors. The contribution of the simulated events is the MC statistical uncertainty. It and the contributions of the nuisance parameters are systematic uncertainties and are discussed in Sec.~\ref{sec:systematics}.
 
 \subsection{Description of the data and validation of the fit}
 \label{sec:fit-validation}
@@ -731,13 +731,13 @@ Factor & All years & 1992 & 1993 & 1994 & 1995 \\
 \section{Systematic uncertainties}
 \label{sec:systematics}
 
-The systematic uncertainties are evaluated in the fit of Sec.~\ref{sec:extraction}. The finite number of simulated events is part of the covariance of the bins. Each of the other sources evaluated in this analysis is a nuisance parameter $\theta$ of the fit, with a Gaussian constraint of unit width. The values $\theta=\pm1$ correspond to the prediction with the source changed by its uncertainty, and the prediction is interpolated between them and extrapolated beyond them~\cite{histfactory}. There are 26 nuisance parameters, and two further sources are taken from the literature. The contribution of each source to the uncertainty of a coefficient follows from the division of the covariance of the fitted parameters (Sec.~\ref{sec:fit-model}). The sources are described in Sec.~\ref{sec:syst-sources}, in the order in which they enter the analysis, and their contributions in Sec.~\ref{sec:syst-summary}.
+The systematic uncertainties are evaluated in the fit of Sec.~\ref{sec:extraction}. The MC statistical uncertainty, from the finite number of simulated events, is part of the covariance of the bins. Each of the other sources evaluated in this analysis is a nuisance parameter $\theta$ of the fit, with a Gaussian constraint of unit width. The values $\theta=\pm1$ correspond to the prediction with the source changed by its uncertainty, and the prediction is interpolated between them and extrapolated beyond them~\cite{histfactory}. There are 26 nuisance parameters, and two further sources are taken from the literature. The contribution of each source to the uncertainty of a coefficient follows from the division of the covariance of the fitted parameters (Sec.~\ref{sec:fit-model}). The sources are described in Sec.~\ref{sec:syst-sources}, in the order in which they enter the analysis, and their contributions in Sec.~\ref{sec:syst-summary}.
 % fit-config-pruned.yaml systematics.settings: constraint gaussian, interpolation norm 4 / shape 4 (HistFactory code 4, as in TRExFitter); 26 nuisance parameters + 2 external terms (results.json nuisance_values, fixed_terms.external). Decomposition: modes.error_decomposition (Pinto et al.); "Stat. is the share of the data (the free factors in it, as they have no constraint)", spinfit/README.md.
 
 \subsection{Sources}
 \label{sec:syst-sources}
 
-\paragraph*{Simulated events.} The finite number of simulated events enters the fit through the covariance $V_{\mathrm{sim}}$ of Eq.~(\ref{eq:estimating}). Its contribution is 15\% of the statistical uncertainty for each of the 15 coefficients.
+\paragraph*{MC statistical uncertainty.} The finite number of simulated events enters the fit through the covariance $V_{\mathrm{sim}}$ of Eq.~(\ref{eq:estimating}). Its contribution is 15\% of the statistical uncertainty for each of the 15 coefficients.
 
 \paragraph*{Calibration.} Nine sources describe the calibration of Sec.~\ref{sec:calibration}: the scale, the sagitta, the resolution, and the tails of the resolution of the track momentum, the radiative tail of the electron momentum, the energy in the HPC associated with the tracks, the scale and the energy dependence of the photon energy, and the ionization in the TPC. For each of them the selection, the classification, and the reconstruction of the $\tau$ directions are repeated on the simulation with the constants of that source changed by their total uncertainties, and the change of the predicted distributions gives the prediction at $\theta=\pm1$. The classifier and the model of the $\tau$ directions are not trained again. The energy in the HPC, the photon energy, and the ionization are changed in both directions. The momentum scale, the sagitta, and the resolution are changed in one direction, and the opposite variation is taken as its mirror. For the tails of the momentum resolution and the radiative tail of the electron momentum, an alternative parametrization is used in the same way.
 % Sources of kind sample (spinfit/templates.py): momentum_scale, sagitta, momentum_resolution, momentum_tails, electron_tail (one-sided, mirrored), hpc_ele, dedx, photon_tilt (two-sided), hpc_photon (as run). Productions syst-<v>_{skim,predictions}_20261207 and syst-dedx_{up,down}_20261206 (docs/STATUS.md); constants Chen-Hua 4ba8b62; frozen models cls G ep17, nu A2 ep119.
@@ -771,32 +771,33 @@ The systematic uncertainties are evaluated in the fit of Sec.~\ref{sec:extractio
 
 The fitted values of the nuisance parameters are within 0.73 of zero. The fit reduces the uncertainties of eight nuisance parameters to less than half of their initial values, most strongly those of the momentum dependence for the leptonic decays, to 0.17 and 0.23.
 
-The contributions of the sources are summarized in Table~\ref{tab:systematics} and are given for each coefficient in Appendix~\ref{app:uncertainties}. The finite number of simulated events is the largest systematic uncertainty of the coefficients other than \Bp{k} and \Bm{k}. For \Bp{k} and \Bm{k} the largest systematic uncertainty is the momentum dependence of the classification. The modeling of the other decays is the largest systematic uncertainty of \witness{}, \steering{}, and \Bellx{\max}, and the second largest, after the simulated events, of \Cij{nn}, \Cij{rr}, and \Cij{kk}.
+The contributions of the sources to the uncertainties of \witness{}, \steering{}, \Bellx{\max}, and \Bellx{\mathrm{avg}} are given in Table~\ref{tab:systematics}, and those to each coefficient in Appendix~\ref{app:uncertainties}. The MC statistical uncertainty is the largest systematic uncertainty of the coefficients other than \Bp{k} and \Bm{k}. For \Bp{k} and \Bm{k} the largest systematic uncertainty is the momentum dependence of the classification. The modeling of the other decays is the largest systematic uncertainty of \witness{}, \steering{}, \Bellx{\max}, and \Bellx{\mathrm{avg}}, and the second largest, after the MC statistical uncertainty, of \Cij{nn}, \Cij{rr}, and \Cij{kk}.
 
-The total systematic uncertainty is between 15\% and 23\% of the statistical uncertainty for the coefficients other than \Bp{k} and \Bm{k}, and 53\% for these two. For \witness{}, \steering{}, and \Bellx{\max} it is 27\%, 28\%, and 25\% of the statistical uncertainty. The systematic uncertainties of \Bp{k} and \Bm{k} have a correlation of 0.93, those of \Cij{nn}, \Cij{rr}, and \Cij{kk} have correlations of magnitude 0.4, and all others are below 0.3.
+The total systematic uncertainty is between 15\% and 23\% of the statistical uncertainty for the coefficients other than \Bp{k} and \Bm{k}, and 53\% for these two. For \witness{}, \steering{}, \Bellx{\max}, and \Bellx{\mathrm{avg}} it is 27\%, 28\%, 25\%, and 27\% of the statistical uncertainty. The systematic uncertainties of \Bp{k} and \Bm{k} have a correlation of 0.93, those of \Cij{nn}, \Cij{rr}, and \Cij{kk} have correlations of magnitude 0.4, and all others are below 0.3.
 % results.json nuisance_values: largest |theta| 0.725 (el_id); nuisance_errors below 0.5: id_slope_mu 0.17, id_slope_e 0.23, hpc_photon 0.30, ll_composition_bhabha 0.35, el_id 0.36, photon_tilt 0.40, dedx 0.44, momentum_resolution 0.44. Reviewer 2027-01-01: a1 versus simulated events: C_nn 0.0048 / 0.0077, C_rr 0.0056 / 0.0083, C_kk 0.0079 / 0.0081. LEP a1 modelling: L3 0.010 on P_tau (a1 channel, P_tau 0.148), ALEPH Table 2 0.70% on A_tau, OPAL Table 7 0.5%, DELPHI Sec. 6.5 0.0015. Decay radiation: L3 0.002 (pi nu), DELPHI 0.001, OPAL 0.1% (a1 channel). Owner 2027-01-01: the B_k pull offset of Sec. VIII is a fluctuation; no systematic. Not varied: a1 and kaon branching fractions, e<->mu, a1->e/mu, K->e/mu elements, beam energy, tau mass. systematics.json systematic.over_statistical (observed): B 0.15-0.16 (n, r), 0.53 (k); C 0.15-0.23; W 0.0257/0.0950, steering 0.0151/0.0546, chsh 0.0280/0.1099.
 
-\begin{table*}
-\caption{\label{tab:systematics}Uncertainties of the measured coefficients and of \witness{}, \steering{}, and \Bellx{\max}. The rows are the sources of Sec.~\ref{sec:syst-sources}. For the coefficients the largest value of each group is given, so that the rows do not add up to the total in quadrature. The uncertainties of \steering{} and \Bellx{\max} are propagated linearly at the measured coefficients.}
+\begin{table}
+\caption{\label{tab:systematics}Uncertainties of \witness{}, \steering{}, \Bellx{\max}, and \Bellx{\mathrm{avg}}. The rows are the sources of Sec.~\ref{sec:syst-sources}. The uncertainties of \steering{} and \Bellx{\max} are propagated linearly at the measured coefficients.}
 \begin{ruledtabular}
-\begin{tabular}{lcccccc}
-Source & $B^{\pm}_{n}$, $B^{\pm}_{r}$ & $B^{\pm}_{k}$ & \Cij{ij} & \witness{} & \steering{} & \Bellx{\max} \\
+\begin{tabular}{lcccc}
+Source & \witness{} & \steering{} & \Bellx{\max} & \Bellx{\mathrm{avg}} \\
 \hline
-Simulated events & 0.003 & 0.003 & 0.009 & 0.014 & 0.008 & 0.017 \\
-Calibration & $<0.001$ & 0.003 & 0.003 & 0.007 & 0.004 & 0.007 \\
-Lepton identification & $<0.001$ & $<0.001$ & 0.001 & 0.003 & 0.002 & 0.003 \\
-Response of the classifier & 0.001 & 0.003 & 0.003 & 0.006 & 0.004 & 0.006 \\
-Momentum dependence of the classification & $<0.001$ & 0.010 & 0.003 & 0.003 & 0.002 & 0.004 \\
-Background & $<0.001$ & $<0.001$ & 0.001 & 0.001 & 0.001 & 0.001 \\
-Branching fractions & $<0.001$ & $<0.001$ & 0.001 & 0.001 & 0.001 & 0.002 \\
-Modeling of the other decays & $<0.001$ & 0.001 & 0.008 & 0.018 & 0.011 & 0.020 \\
-Radiative corrections & & 0.002 & 0.002 & 0.004 & 0.002 & 0.002 \\
+MC stat.\ unc. & 0.014 & 0.008 & 0.017 & 0.010 \\
+Calibration & 0.007 & 0.004 & 0.007 & 0.005 \\
+Lepton identification & 0.003 & 0.002 & 0.003 & 0.002 \\
+Response of the classifier & 0.006 & 0.004 & 0.006 & 0.004 \\
+Momentum dependence & 0.003 & 0.002 & 0.004 & 0.003 \\
+Background & 0.001 & 0.001 & 0.001 & 0.001 \\
+Branching fractions & 0.001 & 0.001 & 0.002 & 0.001 \\
+Modeling of the other decays & 0.018 & 0.011 & 0.020 & 0.013 \\
+Radiative corrections & 0.004 & 0.002 & 0.002 & 0.002 \\
 \hline
-Total systematic & 0.003 & 0.012 & 0.012 & 0.026 & 0.015 & 0.028 \\
-Statistical & 0.020 & 0.022 & 0.058 & 0.095 & 0.055 & 0.110 \\
+Total systematic & 0.026 & 0.015 & 0.028 & 0.018 \\
+Statistical & 0.095 & 0.055 & 0.110 & 0.067 \\
 \end{tabular}
 \end{ruledtabular}
-\end{table*}
+\end{table}
+% Owner 2027-01-01: Table tab:systematics shows only W, S, B_max, B_avg; the coefficient columns (Bnr, Bk, Cmax in the unrounded rows below) are in Table tab:systematics-full. B_avg = |C_kk + (C_nn - C_rr)/2| = 1.7720 at the fitted coefficients, exact linear propagation of groups[*].covariance (same code reproduces the W column): mc_stat 0.0101, calibration 0.0046, lepton ID 0.0021, migration 0.0043, slopes 0.0027, background 0.0008, branching 0.0011, a1 0.0131, external 0.0020; systematic 0.0182 (= quadrature sum), statistical 0.0667, ratio 0.273. Not stored in the record (its 'Bell' is B_kr = 1.7509).
 % Table tab:systematics: fit-observed-calibsyst/systematics.json (observed fit, pruned 28 sources), groups[*].covariance; coefficients: largest sqrt(diag) within B_n/B_r, B_k, C_ij; W, steering, chsh by linear propagation at the fitted coefficients (reproduces the record: W 0.0257, steering 0.0151, chsh 0.0280; stat 0.0950, 0.0546, 0.1099). Unrounded rows (Bnr, Bk, Cmax, W, S, Bmax): mc_stat 0.0030 0.0034 0.0088 0.0143 0.0082 0.0166; calibration 0.0003 0.0030 0.0027 0.0066 0.0039 0.0069; lepton ID 0.0001 0.0002 0.0014 0.0028 0.0017 0.0033; slopes 0.0005 0.0101 0.0026 0.0029 0.0020 0.0043; migration 0.0010 0.0029 0.0027 0.0064 0.0037 0.0062; background 0.0000 0.0002 0.0006 0.0010 0.0006 0.0012; branching 0.0001 0.0000 0.0007 0.0014 0.0009 0.0017; a1 0.0001 0.0006 0.0079 0.0184 0.0109 0.0196; external 0 0.0020 0.0020 0.0040 0.0019 0.0024; systematic 0.0031 0.0116 0.0123 0.0257 0.0151 0.0280; statistical 0.0198 0.0220 0.0585 0.0950 0.0546 0.1099.
 
 \section{Results}
@@ -863,13 +864,13 @@ with $u_{e}=d_{e}^{T}\Omega t_{e}$, $\eta_{e}=t_{e}^{T}\Omega t_{e}$, and $\kapp
 \section{Uncertainties of the coefficients}
 \label{app:uncertainties}
 
-Table~\ref{tab:systematics} gives, for each source of Sec.~\ref{sec:syst-sources}, the largest contribution within a group of coefficients. Table~\ref{tab:systematics-full} gives the contributions of the sources to the uncertainty of each of the 15 coefficients.
+Table~\ref{tab:systematics-full} gives the contributions of the sources of Sec.~\ref{sec:syst-sources} to the uncertainty of each of the 15 coefficients.
 
 \begin{table*}
 \caption{\label{tab:systematics-full}Uncertainties of the 15 coefficients, in units of $10^{-3}$: contributions of the sources of Sec.~\ref{sec:systematics}, total systematic uncertainty, statistical uncertainty, and total uncertainty. The columns of the sources are in the order of the rows of Table~\ref{tab:systematics}.}
 \begin{ruledtabular}
 \begin{tabular}{lcccccccccccc}
-Coefficient & Sim. & Calib. & Lepton ID & Class. & Mom. dep. & Bkg. & Br. fr. & Decays & Rad. & Syst. & Stat. & Total \\
+Coefficient & MC stat. & Calib. & Lepton ID & Class. & Mom. dep. & Bkg. & Br. fr. & Decays & Rad. & Syst. & Stat. & Total \\
 \hline
 \Bp{n} & 2.9 & 0.3 & $<0.1$ & 0.9 & 0.4 & $<0.1$ & 0.1 & $<0.1$ &  & 3.1 & 19.2 & 19.5 \\
 \Bp{r} & 3.0 & 0.2 & $<0.1$ & 0.2 & 0.1 & $<0.1$ & $<0.1$ & 0.1 &  & 3.0 & 19.8 & 20.1 \\

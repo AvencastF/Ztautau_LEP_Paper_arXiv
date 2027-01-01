@@ -197,6 +197,55 @@ where $D=\langle\sin^{2}\Theta/(1+\cos^{2}\Theta)\rangle$ is the average over th
 \section{DELPHI detector and open data}
 \label{sec:data}
 
+\subsection{The DELPHI detector}
+
+DELPHI was one of the four general-purpose detectors at LEP and collected data from 1989 to 2000. A detailed description of the detector and of its performance can be found in Refs.~\cite{delphi_nim,delphi_detector}. Only the components relevant for this analysis are summarized here, following the description of Ref.~\cite{delphi_pol}. In the DELPHI reference frame the $z$ axis is along the direction of the electron beam, the polar angle is defined with respect to this axis, and $\phi$ is the azimuthal angle around it.
+
+% Numbers in this subsection: DELPHI, Eur. Phys. J. C 14 (2000) 585, Sec. 3 and Secs. 4.1, 4.5 (delphi_pol); field: NIM A 378 Sec. 1; trigger: EPJC 46 Sec. 8.6
+In the barrel region, charged particles were reconstructed in a solenoidal magnetic field of \SI{1.23}{T}~\cite{delphi_detector} with four cylindrical detectors. The Vertex Detector (VD) consisted of three layers of silicon microstrip modules at radii of 6.3, 9.0, and \SI{11.0}{cm} from the beam axis; from 1994 the inner and the outer layers were equipped with double-sided modules, which added a measurement of the $z$ coordinate. The Inner Detector (ID), between radii of 12 and \SI{28}{cm}, contained a jet chamber that measured 24 $r\phi$ coordinates. The Time Projection Chamber (TPC), extending from 30 to \SI{122}{cm} in radius, was the main tracking device and provided up to 16 space points per track, together with the ionization measured on 192 wires. The TPC had boundary regions between its read-out sectors every $60^{\circ}$ in $\phi$, and a cathode plane at a polar angle of $90^{\circ}$. The Outer Detector (OD) consisted of five layers of drift cells at a radius of \SI{2}{m} and covered polar angles from $43^{\circ}$ to $137^{\circ}$. For particles with the beam momentum, other than electrons, the precision on the transverse momentum was $\Delta(1/p_{T})=\SI{0.0008}{GeV^{-1}}$~\cite{delphi_pol}.
+
+The identification of the $\tau$ decay products relied on the ionization in the TPC, on the calorimeters, and on the muon chambers. The barrel electromagnetic calorimeter was the High density Projection Chamber (HPC), which covered polar angles from $43^{\circ}$ to $137^{\circ}$. It was 18 radiation lengths deep at perpendicular incidence, sampled the showers in nine layers, and had an energy resolution of 6.5\% for electrons of \SI{45.6}{\GeV}. The Hadron Calorimeter (HCAL) was installed in the iron return yoke of the magnet, outside the solenoid, and was read out in four longitudinal segments. The barrel Muon Chambers (MUB) consisted of two layers of drift chambers, the first one after \SI{90}{cm} of iron and the second one outside the hadron calorimeter. The DELPHI trigger~\cite{delphi_trigger} was highly efficient for $\tau$ final states: an efficiency of $(99.98\pm0.01)\%$ was measured for events within the polar-angle acceptance in the data of 1992 to 1995~\cite{delphi_hadronic_br}.
+
+\subsection{Open data}
+
+In August 2024 the DELPHI Collaboration released its entire data collection for public use~\cite{delphi_release}, under the data preservation, re-use, and open access policy of Ref.~\cite{delphi_policy}. The release contains the raw data of 1990 to 2000, the reconstructed data of 1991 to 2000, the simulated samples of the collaboration, and the original software, including the detector simulation and the reconstruction programs. The detector simulation can therefore be run again with present-day event generators, as described in Sec.~\ref{sec:simulation}. The DELPHI open data have been used for measurements in hadronic $Z$ decays, e.g., Refs.~\cite{alliance_thrust,alliance_charge,bflux_measurement,bflux_afb}. The present work is an independent analysis of these data and is not a result of the DELPHI Collaboration.
+
+\subsection{Data sample}
+
+This analysis uses the data collected by DELPHI from 1992 to 1995 at center-of-mass energies between 89 and \SI{93}{\GeV}, on or near the $Z$ resonance. In 1992 and 1994 LEP operated at the $Z$ peak, and in 1993 and 1995 it also operated at about \SI{1.8}{\GeV} below and above the peak (Sec.~1.1.1 of Ref.~\cite{lep_ew}). We use DELPHI's final processing of the leptonic events of each year, in the long format of DELPHI's data summary tapes (DSTs)~\cite{delphi_longdst}. The data are available on the CERN Open Data portal~\cite{delphi_lolept92,delphi_lolept93,delphi_lolept94,delphi_lolept95}, under the collaboration's open-access policy~\cite{delphi_policy}. The four samples contain about 2.4 million events.
+% Records: lolept92_e2 (521,173 events), lolept93_d2 (572,429), lolept94_c2 (828,851), lolept95_d2 (472,921); CERN Open Data portal, read 2027-01-01.
+% Download manifest: long_production/data_conversion/1992-1995-20260923/manifest.json
+
+The identification of the $\tau$ decay products uses the tracking detectors, the barrel calorimeters, and the muon chambers for every event. The DELPHI measurement of the $\tau$ hadronic branching ratios, which used the data of the same years, required the VD, TPC, HPC, MUB, and HCAL to be fully operational~\cite{delphi_hadronic_br}. The thresholds and the list of runs of that selection are not published, and we follow the same principle with our own definition. DELPHI recorded the status of each subdetector for every file of a run, as a fraction of its nominal efficiency, and these records formed the basis of the run selection in the DELPHI analyses~\cite{delphi_detector,delphi_runquality}. They are part of the DELPHI analysis software~\cite{delphi_software}. A file of a run is used if it has a valid luminosity record, if the VD and the TPC were at more than 80\% of their nominal efficiency, and if the HPC, the HCAL, and the MUB were at more than 65\%. The selection depends only on the status of the detector.
+
+The luminosity was measured by DELPHI with small-angle Bhabha scattering, in the Small Angle Tagger in 1992 and 1993 and in the Small angle TIle Calorimeter from 1994~\cite{delphi_detector}. The integrated luminosity of each file is taken from the DELPHI luminosity files of the same software. The files with a valid luminosity record correspond to \SI{138.5}{\invpb}, and the selected files to \SI{132.1}{\invpb}, of which \SI{95.1}{\invpb} were recorded at the $Z$ peak~\footnote{The energy point at the $Z$ peak contains all data with $90.3<\sqrts<\SI{92.3}{\GeV}$. It includes the data taken near \SI{91.3}{\GeV} before the scan of 1993 and \SI{0.2}{\invpb} taken at \SI{91.8}{\GeV} in 1995. For 1992 the luminosity files give a single beam energy.}. This is comparable to the \SI{135}{\invpb} of Ref.~\cite{delphi_hadronic_br}. The luminosity-weighted mean center-of-mass energy and the integrated luminosity of the selected files are given in Table~\ref{tab:data} for each year and energy point. The same list of files defines the luminosity to which the simulated samples are normalized.
+
+% TODO: replace the delphi-edm4hep citation by the release of the version used here (commit e598c38) once it is published; cite EDM4hep itself in Sec. IV.
+The data and the simulated samples are converted from the long DSTs to EDM4hep with the program delphi-edm4hep~\cite{delphi_edm4hep}, which was introduced in Refs.~\cite{bflux_measurement,bflux_afb}. The DSTs are read with DELPHI's own analysis software with its standard settings, and the event reconstruction is not repeated.
+% Energies and luminosities: tau_analysis configs/samples/<year>-repro20261129.yaml (SATLUM92/93 and STILUM94/95 files, status 0; RUNQUALI files, rule of 2026-11-10: VD, TPC >= 4; HPC, HCAB, MUB >= 3).
+% Run-quality and luminosity files: identical (sha256, 2027-01-01) to dat/ of https://gitlab.cern.ch/delphi/dstana for all files recorded in tau_analysis configs/run_points/<year>.json.
+% 138.5 pb^-1: docs/PROJECT_GUIDE.md, 2026-10-25 (status-0 sums of the eight points).
+
+\begin{table}[b]
+\caption{\label{tab:data}Data sample used in this analysis: luminosity-weighted mean center-of-mass energy and integrated luminosity of the selected data for each year and energy point.}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Year & $\sqrts$ (GeV) & $\mathcal{L}$ (\si{\invpb})\\
+\colrule
+1992 & 91.28 & 22.9\\
+1993 & 89.43 & \phantom{0}9.6\\
+     & 91.22 & 15.2\\
+     & 93.02 & \phantom{0}9.9\\
+1994 & 91.20 & 43.6\\
+1995 & 89.44 & \phantom{0}8.4\\
+     & 91.30 & 13.5\\
+     & 92.97 & \phantom{0}9.1\\
+\colrule
+Total & & 132.1\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
 \section{Simulated samples}
 \label{sec:simulation}
 
@@ -222,6 +271,10 @@ where $D=\langle\sin^{2}\Theta/(1+\cos^{2}\Theta)\rangle$ is the average over th
 \label{sec:summary}
 
 
+
+\begin{acknowledgments}
+We thank the DELPHI Collaboration for making its data and software publicly available, and its data-preservation team for their support. We especially thank Dietrich Liko and Ulrich Schwickerath for their guidance on the DELPHI open data. We thank Sanghyun Ko for the software used in the analysis of the DELPHI open data, and Tao Han and Kun Cheng for helpful discussions.
+\end{acknowledgments}
 
 \bibliographystyle{apsrev4-2}
 \bibliography{references}
